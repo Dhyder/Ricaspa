@@ -1,15 +1,33 @@
-const CACHE = "rica-spa-v1";
-const APP_SHELL = ["/", "/manifest.webmanifest", "/icons/icon-192.svg", "/icons/icon-512.svg"];
-self.addEventListener("install", event => { event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(APP_SHELL)).then(() => self.skipWaiting())); });
-self.addEventListener("activate", event => { event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
-self.addEventListener("fetch", event => {
-  if (event.request.method !== "GET") return;
-  const url = new URL(event.request.url);
-  if (url.origin !== self.location.origin) return;
-  event.respondWith(fetch(event.request).then(response => {
-    if (response.ok && (event.request.destination === "document" || url.pathname.startsWith("/assets/") || url.pathname.startsWith("/dashboard/assets/"))) {
-      const copy = response.clone(); caches.open(CACHE).then(cache => cache.put(event.request, copy));
-    }
-    return response;
-  }).catch(() => caches.match(event.request).then(cached => cached || caches.match("/"))));
+const CACHE_NAME = "rica-spa-offline-v2";
+const OFFLINE_URL = "/offline.html";
+const PUBLIC_PAGES = new Set(["/", "/index", "/index.html", "/vouchers", "/vouchers.html"]);
+
+self.addEventListener("install", (event) => {
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    await cache.add(new Request(OFFLINE_URL, { cache: "reload" }));
+    await self.skipWaiting();
+  })());
+});
+
+self.addEventListener("activate", (event) => {
+  event.waitUntil((async () => {
+    const names = await caches.keys();
+    await Promise.all(names
+      .filter((name) => name === "rica-spa-v1" || (name.startsWith("rica-spa-offline-") && name !== CACHE_NAME))
+      .map((name) => caches.delete(name)));
+    await self.clients.claim();
+  })());
+});
+
+self.addEventListener("fetch", (event) => {
+  const request = event.request;
+  const url = new URL(request.url);
+  if (request.method !== "GET" || request.mode !== "navigate"
+      || url.origin !== self.location.origin || !PUBLIC_PAGES.has(url.pathname)) return;
+
+  event.respondWith(fetch(request).catch(async () => {
+    const cache = await caches.open(CACHE_NAME);
+    return (await cache.match(OFFLINE_URL)) || Response.error();
+  }));
 });

@@ -35,7 +35,10 @@
 
   <!-- Favicons -->
   <link href="assets/img/favicon.png" rel="icon">
-  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+  <link href="/icons/icon-180.png" rel="apple-touch-icon">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#173d31">
+  <script src="/assets/js/install-app.js" defer></script>
 
   <!-- Fonts -->
   <link href="https://fonts.googleapis.com" rel="preconnect">
@@ -1212,6 +1215,10 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
       </div>
     </div>
 
+    <div class="container pb-3" data-app-install hidden>
+      <button class="btn btn-outline-light" type="button" aria-controls="app-install-help" aria-expanded="false">Install Rica Spa</button>
+      <p id="app-install-help" class="mt-2 mb-0" aria-live="polite" hidden></p>
+    </div>
   </footer>
 
   <!-- Scroll Top -->
