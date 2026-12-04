@@ -37,8 +37,9 @@
 - [ ] After verification, remove the test event code and confirm normal Events Manager reporting.
 - [ ] Confirm campaign/Ads Manager reports the required funnel events and that Purchase value/currency warnings disappear.
 
-- [x] Add PWA manifest, branded install icons, and service worker code. **Not yet deployment-verified; PNG icon variants and browser install testing remain to be completed.**
-- [ ] Add an install UX (`beforeinstallprompt`) where supported and verify installability on Chrome/Android/iOS.
+- [x] Add PWA manifest, branded install icons, and service worker code. Added 192px and 512px PNG variants and a 180px Apple touch icon.
+- [x] Add an install button for supported browsers and Add to Home Screen guidance for iPhone/iPad.
+- [ ] Verify install, standalone launch, shortcuts, and offline behavior on a Cloudflare Pages preview with Android Chrome and iPhone Safari.
 - [ ] SEO: replace important `#book-a-session` sitelink targets with a crawlable booking URL whose destination is the booking form, not the working-hours section. Preserve fragment support only as a compatibility layer.
 - [ ] Remove obsolete PHP form files once references are rechecked.
 - [ ] Confirm card-payment support directly with IntaSend before marketing it.

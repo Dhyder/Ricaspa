@@ -1,7 +1,7 @@
 # AI HANDOFF — RICA SPA
 
 > Durable baton-pass memory for any AI coding agent continuing this repository.
-> Last updated: 2026-09-01 for `richa-spa-admin-v2`.
+> Last updated: 2026-12-04 for `richa-spa-admin-v2`.
 > `mignon` is the current production/source-of-truth branch. `richa-spa-admin-v2` is a working branch created directly from the latest `mignon`.
 > Treat the repository and Git history as the source of truth; do not assume previous chat history is available.
 
@@ -40,9 +40,15 @@ Important files:
 2. Finish Sign In 2 / Sign Up 2 Rica Spa styling and authenticated-user display.
 3. Add superuser employee management: approve, disable, role changes, audit history.
 4. Verify TikTok `Schedule` after a successful booking and `Purchase` only after confirmed payment. The base pixel being present is not sufficient.
-5. Finish PWA manifest/service worker/install UX and verify deployed icon sizes.
+5. Verify the customer PWA in a Cloudflare Pages preview on Android Chrome and iPhone Safari, then check the offline notice and online booking/voucher routes.
 6. Replace important `#book-a-session` SEO links with a crawlable booking URL whose destination is the booking form.
 7. Update this handoff and `TRACKER.md` after every meaningful implementation batch.
+
+## Customer mobile app
+
+- The homepage and gift voucher page share the install interface. The manifest includes 192px and 512px PNG icons, and both pages link to a 180px Apple touch icon.
+- The service worker caches only the offline notice and uses it when public home or voucher navigation fails to reach the network. Booking, voucher checkout and staff routes use their existing network requests.
+- Next action: verify install, standalone launch, shortcuts, offline notice, and online navigation on the Cloudflare Pages preview.
 
 ## Critical production verification
 
