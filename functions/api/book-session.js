@@ -1,3 +1,4 @@
+import { bookingTimes } from "../../assets/js/booking-hours.js";
 // POST /api/book-session
 import { escapeHtml } from "../_lib/voucherCore.js";
 import { recordBooking, markNotifyEmailState, markConfirmationEmailState } from "../_lib/bookingLedger.js";
@@ -21,7 +22,7 @@ export async function onRequestPost(context) {
   const turnstileToken = (form.get("cf-turnstile-response") || "").toString();
   const turnstileResult = await verifyTurnstile(env, turnstileToken, ip);
   if (!turnstileResult.ok) {
-    if (turnstileResult.reason === "missing-token") return ok("OK");
+    if (turnstileResult.reason === "missing-token") return ok("Please complete the verification check, or book via WhatsApp.");
     return ok("Verification check failed or expired — please refresh the page and try again.");
   }
 
@@ -35,6 +36,10 @@ export async function onRequestPost(context) {
   if (!name || !email || !phone || !date || !time) return ok("Please fill in your name, email, phone, date and time.");
   if (!isValidEmail(email)) return ok("That email address doesn't look right — please check it and try again.");
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !/^\d{2}:\d{2}$/.test(time)) return ok("Date/time format wasn't recognized — please use the date and time pickers and try again.");
+
+  if (!bookingTimes(date, service).includes(time)) {
+    return ok("Choose a valid start time within Rica Spa's working hours. Same-day requests need at least one hour's notice.");
+  }
 
   const ref = generateBookingRef();
   try { await recordBooking(env, ref, { name, email, phone, service, date, time, message }); } catch (err) { console.error("recordBooking failed", ref, String(err)); }

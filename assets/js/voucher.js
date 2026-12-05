@@ -1,3 +1,5 @@
+import { SERVICES } from "./voucher-services.js";
+
 // Rica Spa — Voucher form logic
 (function () {
   const formView = document.getElementById('voucherFormView');
@@ -97,30 +99,14 @@
   // --- Normal form flow ---------------------------------------------------
   const form = document.getElementById('voucherForm');
 
-  const SERVICES = [
-    { name: 'Swedish Massage (1 Hour)', price: 3000 },
-    { name: 'Deep Tissue Massage (1 Hour)', price: 4000 },
-    { name: 'Sports & Thai Massage', price: 5000 },
-    { name: 'Foam Massage (1 Hour)', price: 4000 },
-    { name: 'Aromatherapy Massage', price: 5000, priceDisplay: 'KES 5,000 – 8,000' },
-    { name: 'Hot Stone Massage (90 Minutes)', price: 6000 },
-    { name: 'Prenatal Massage', price: 5000 },
-    { name: 'Four Hands Massage', price: 6000 },
-    { name: 'Back Massage (30 Minutes)', price: 2500 },
-    { name: 'Foot Massage (20 Minutes)', price: 2000 },
-    { name: 'Head Massage (20 Minutes)', price: 2000 },
-    { name: 'Steam Bath', price: 2000 },
-    { name: 'Moroccan Bath Ritual', price: 12000 },
-  ];
-
   let currentType = 'amount';
 
   const serviceSelect = document.getElementById('serviceSelect');
-  SERVICES.forEach((s) => {
+  Object.entries(SERVICES).forEach(([name, price]) => {
     const opt = document.createElement('option');
-    opt.value = s.name;
-    opt.dataset.price = s.price;
-    opt.textContent = `${s.name} — ${s.priceDisplay || 'KES ' + s.price.toLocaleString()}`;
+    opt.value = name;
+    opt.dataset.price = price;
+    opt.textContent = name + " — KES " + price.toLocaleString("en-KE");
     serviceSelect.appendChild(opt);
   });
 

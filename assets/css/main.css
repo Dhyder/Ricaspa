@@ -159,8 +159,14 @@ h6 {
   z-index: 997;
 }
 
+#header > .container {
+  column-gap: 0.75rem;
+}
+
 .header .logo {
+  flex: 0 0 auto;
   line-height: 1;
+  white-space: nowrap;
 }
 
 .header .logo img {
@@ -189,6 +195,8 @@ h6 {
   font-size: 14px;
   padding: 8px 26px;
   margin: 0;
+  flex: 0 0 auto;
+  white-space: nowrap;
   border-radius: 50px;
   transition: 0.3s;
 }
@@ -199,14 +207,13 @@ h6 {
   background: color-mix(in srgb, var(--accent-color), transparent 15%);
 }
 
-@media (max-width: 1200px) {
+@media (max-width: 1199.98px) {
   .header .logo {
     order: 1;
   }
 
   .header .btn-getstarted {
     order: 2;
-    margin: 0 15px 0 0;
     padding: 6px 20px;
   }
 
@@ -230,6 +237,10 @@ h6 {
 --------------------------------------------------------------*/
 /* Navmenu - Desktop */
 @media (min-width: 1200px) {
+  #header > .container {
+    column-gap: 1.5rem;
+  }
+
   .navmenu {
     padding: 0;
   }
@@ -249,7 +260,7 @@ h6 {
   .navmenu a,
   .navmenu a:focus {
     color: var(--nav-color);
-    padding: 18px 15px;
+    padding: 18px clamp(8px, 0.9vw, 15px);
     font-size: 16px;
     font-family: var(--nav-font);
     font-weight: 400;
@@ -336,7 +347,7 @@ h6 {
 }
 
 /* Navmenu - Mobile */
-@media (max-width: 1199px) {
+@media (max-width: 1199.98px) {
   .mobile-nav-toggle {
     color: var(--nav-color);
     font-size: 28px;
@@ -797,6 +808,10 @@ section,
 
 .hero .hero-container .content-col .content-wrapper {
   max-width: 570px;
+}
+
+[data-reservations-open][hidden] {
+  display: none;
 }
 
 .hero .hero-container .content-col .status-badge {
@@ -2678,3 +2693,18 @@ section,
   width: 0;
   overflow: hidden;
 }
+.booking-whatsapp-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 44px;
+  margin-top: .6rem;
+  padding: .45rem .9rem;
+  background: #23593e;
+  color: #fff;
+  border-radius: .55rem;
+}
+.booking-whatsapp-link[hidden] { display: none; }
+.booking-whatsapp-link:hover { background: #1c4631; color: #fff; }
+
+body.index-page :is(a,button,summary) { text-decoration: none !important; }

@@ -24,6 +24,27 @@
 
 ## 🟡 Growth / platform
 
+The owner-supplied menu images are the sole source for Rica Spa service and package prices. Preserve price ranges and starting prices as shown.
+
+- [x] Add the approved Rica Spa menu PDF and link it from the homepage and Services page. Verified via local Wrangler.
+- [x] Align treatment and package listings, booking options, and fixed-price voucher checkout with the approved menu. Verified local page responses and voucher price resolution.
+- [ ] Test the menu download on a phone and verify checkout in Cloudflare Pages Preview.
+
+- [ ] Review mobile menu photography. Reuse the matching Hydrotherapy, Moroccan Bath, facial, and massage package images from `catalog-images/` where appropriate. Flag Shiatsu, Holistic Massage, and couples packages for dedicated photos if the existing imagery does not fit.
+
+- [ ] Build Plan an Experience checkout from the existing special pampering section for birthdays, anniversaries, and other occasions. Define the occasion details, preferred date, package selection, confirmation, and payment flow before launch.
+- [ ] Bring installation, opt-in notifications, and booking reminders to the mobile app surface.
+
+- [x] Add Packages and Couples Packages filters and curate four featured specials. Verified the package counts and couples prices on both local Wrangler routes.
+
+- [x] Link 31 treatment and package details to guest reservation requests. Limit the menu to six rows per batch and preserve category filters.
+- [x] Add the local Mobile Spa shell, journal, guided Front Desk, and an occasion-to-reservation request flow. Public pages have no PWA install prompt.
+- [ ] Test mobile app install and refine the Appkart salon layout on Android and iPhone. Deliver opt-in reminders only after a reservation is confirmed.
+- [ ] Extend the guided Front Desk with approved FAQs and a human handoff. Staff retains control over availability and reservation confirmation.
+- [ ] Connect Google testimonials using Places API (New) if the owner supplies the Place ID and a billing-enabled project. Show attribution and retain the Google Maps review link.
+- [ ] Consider optional guest profiles and a perks club after booking. Options include rebooking a favourite treatment, early access to new packages, and points for completed visits. Confirm benefits before offering them publicly.
+- [ ] Add approved expansion announcements to the journal as the details become available.
+
 ### TikTok voucher campaign
 
 - [x] Added server-side TikTok Events API helper at `functions/_lib/tiktokEvents.js`.
@@ -38,7 +59,7 @@
 - [ ] Confirm campaign/Ads Manager reports the required funnel events and that Purchase value/currency warnings disappear.
 
 - [x] Add PWA manifest, branded install icons, and service worker code. Added 192px and 512px PNG variants and a 180px Apple touch icon.
-- [x] Add an install button for supported browsers and Add to Home Screen guidance for iPhone/iPad.
+- [ ] Scope the install interface to the mobile app. Removed the install prompt and PWA registration from the public website.
 - [ ] Verify install, standalone launch, shortcuts, and offline behavior on a Cloudflare Pages preview with Android Chrome and iPhone Safari.
 - [ ] SEO: replace important `#book-a-session` sitelink targets with a crawlable booking URL whose destination is the booking form, not the working-hours section. Preserve fragment support only as a compatibility layer.
 - [ ] Remove obsolete PHP form files once references are rechecked.

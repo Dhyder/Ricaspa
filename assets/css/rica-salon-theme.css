@@ -1,0 +1,488 @@
+/* Rica Spa brand layer for the Appkart salon screens. */
+body.salon {
+  --rica-background: #111211;
+  --rica-surface: #1c1d1b;
+  --rica-field: #252723;
+  --rica-gold: #ceaf7f;
+  --rica-text: #f4f7fa;
+  --rica-muted: #d2ccc3;
+  --rica-border: #494238;
+  --theme-color: 206, 175, 127;
+  --title-color: 244, 247, 250;
+  --content-color: 210, 204, 195;
+  --bg-color: 37, 39, 35;
+  --white: 28, 29, 27;
+  --body-color: 17, 18, 17;
+  --border-color: 73, 66, 56;
+  color-scheme: dark;
+  color: var(--rica-text);
+  background: linear-gradient(#111211b5, #111211ec), url("/assets/img/bg/abstract-bg-4.webp") center top / cover fixed;
+  background-color: var(--rica-background);
+  font-family: Poppins, system-ui, sans-serif;
+}
+.salon :is(h1,h2) { font-family: "Libre Baskerville", Georgia, serif; }
+.salon a { color: var(--rica-gold); }
+.salon :is(button,a,input,select,textarea):focus-visible { outline: 2px solid var(--rica-gold); outline-offset: 3px; }
+
+.salon .salon-main-header,
+.salon .salon-main-header.shop,
+.salon .bottom-navbar {
+  background-color: var(--rica-background);
+  color: var(--rica-text);
+}
+.salon .salon-main-header { border-bottom: 1px solid var(--rica-border); }
+.salon .salon-main-header .salon-help { border-color: var(--rica-border); }
+.salon .bottom-navbar { border-top: 1px solid var(--rica-border); }
+.salon .bottom-navbar a { color: var(--rica-muted); }
+.salon .bottom-navbar .active a { color: var(--rica-gold); }
+.salon .bottom-navbar .active .bi { filter: drop-shadow(0 0 5px #ceaf7f60); }
+
+.salon .rica-mobile-hero {
+  display: grid;
+  align-items: end;
+  min-height: 12rem;
+  margin-block: .8rem 1rem;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #5c4d3a;
+  border-radius: .9rem;
+}
+.salon .rica-mobile-hero img,
+.salon .rica-mobile-hero::before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.salon .rica-mobile-hero img { object-fit: cover; object-position: center 43%; }
+.salon .rica-mobile-hero::before {
+  content: "";
+  z-index: 1;
+  background: linear-gradient(0deg, #080807 0%, #080807b0 47%, #08080725 100%);
+}
+.salon .rica-mobile-hero-content { position: relative; z-index: 2; padding: 1rem; }
+.salon .rica-mobile-hero h1 { color: var(--rica-text); font-size: clamp(1.45rem, 6vw, 2rem); margin-bottom: .4rem; }
+.salon .rica-mobile-hero p { color: var(--rica-muted); font-size: .84rem; margin-bottom: .7rem; }
+.salon :is(.rica-mobile-book,.salon-reserve,.salon-banner-label) {
+  background: var(--rica-gold);
+  color: var(--rica-background);
+  border-color: var(--rica-gold);
+  border-radius: .55rem;
+  font-weight: 700;
+}
+.salon .rica-mobile-book { display: inline-block; padding: .55rem .78rem; font-size: .82rem; }
+.salon .hair-services-section img { border: 1px solid var(--rica-gold); }
+.salon .hair-services-list a { color: var(--rica-muted); }
+.salon .salon-slide .swiper-slide { border-color: var(--rica-border); background: var(--rica-surface); }
+.salon .salon-slide .last-content .book { color: var(--rica-background); }
+.salon .salon-slide .main-titles p { color: var(--rica-gold); }
+
+.salon .salon-shop-details-section,
+.salon .salon-quiz-panel {
+  background-color: var(--rica-surface);
+  border-color: var(--rica-border);
+  color: var(--rica-text);
+}
+.salon .salon-shop-title .status-item strong { color: var(--rica-gold); }
+.salon .sharing-option li a { background: var(--rica-field); color: var(--rica-gold); }
+.salon.salon-quiz :is(.quiz-voice,.quiz-progress) { color: var(--rica-muted); }
+.salon.salon-quiz :is(.quiz-welcome,.quiz-bubble,.quiz-choice,.quiz-outline) {
+  background: var(--rica-field);
+  color: var(--rica-text);
+  border-color: var(--rica-border);
+}
+.salon.salon-quiz .quiz-your-reply { background: var(--rica-gold); color: var(--rica-background); }
+.salon.salon-quiz .quiz-first-actions button,
+.salon.salon-quiz .quiz-actions a:first-child { background: var(--rica-gold); color: var(--rica-background); border-color: var(--rica-gold); }
+.salon.salon-quiz :is(.quiz-secondary,.quiz-human a) { color: var(--rica-gold); }
+.salon.salon-quiz .quiz-human { border-color: var(--rica-border); }
+.salon.salon-quiz progress { accent-color: var(--rica-gold); }
+.salon .salon-search-section .form-group .search-icon { color: var(--rica-gold); }
+.salon .salon-search-section input,
+.salon.salon-booking :is(input,select,textarea) {
+  background-color: var(--rica-field);
+  border-color: var(--rica-border);
+  color: var(--rica-text);
+}
+.salon :is(input,textarea)::placeholder { color: var(--rica-muted); opacity: 1; }
+
+/* Shared app dock, mobile catalogue, and Journal. */
+.salon .rica-mobile-dock { padding-top: 0; }
+.salon .rica-mobile-dock ul {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  min-height: 0;
+  padding: .15rem .25rem;
+  margin: 0;
+}
+.salon .rica-mobile-dock ul li { width: auto; min-width: 0; }
+.salon .rica-mobile-dock ul li a.icon {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto auto;
+  align-content: center;
+  justify-items: center;
+  gap: .13rem;
+  min-height: 44px;
+  padding: .1rem 0;
+  font-size: .64rem;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+.salon .rica-mobile-dock .bi { font-size: 1rem; }
+.salon .rica-mobile-dock a[aria-current]::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 1.25rem;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--rica-gold);
+}
+@media (min-width: 768px) { .salon-treatment .rica-mobile-dock { display: none; } }
+@media (max-width: 767px) {
+  body.salon.salon-treatment { padding-bottom: calc(4.6rem + env(safe-area-inset-bottom)); }
+}
+body.salon:not(.salon-treatment) { padding-bottom: calc(4.1rem + env(safe-area-inset-bottom)); }
+.salon-browse main > :is(.salon-banner-img-section,.salon-slider-section,.salon-find-match,.rica-mobile-footer),
+.salon-browse main > section:has(.rica-mobile-hero) { display: none; }
+.salon .salon-results { padding-block: 1rem 1.75rem; }
+.salon .salon-results .hair-title h2 { margin: 0; font-size: 1.12rem; }
+.salon .salon-results [data-search-status] { color: var(--rica-muted); font-size: .82rem; margin: .45rem 0 .75rem; }
+.salon .salon-results ul { display: grid; gap: .48rem; padding: 0; margin: 0 0 .9rem; list-style: none; }
+.salon .salon-results li { padding: 0; border: 1px solid var(--rica-border); border-radius: .65rem; background: var(--rica-surface); }
+.salon .salon-results li a { display: grid; grid-template-columns: 44px minmax(0, 1fr) minmax(0, max-content); align-items: center; gap: .58rem; padding: .5rem; color: var(--rica-text); }
+.salon .salon-results li img { width: 44px; height: 44px; object-fit: cover; border-radius: .4rem; background: var(--rica-field); }
+.salon .salon-results li .salon-result-name { color: var(--rica-text); font-size: .83rem; line-height: 1.3; text-align: left; }
+.salon .salon-results li .salon-result-price { color: var(--rica-gold); font-size: .72rem; text-align: right; max-width: 5.4rem; }
+.salon .salon-results [data-show-more] { width: 100%; }
+
+.salon .rica-mobile-footer { display: grid; gap: .8rem; padding-block: 1rem; margin-top: .95rem; border-top: 1px solid var(--rica-border); }
+.salon .rica-footer-brand { display: flex; align-items: center; gap: .6rem; }
+.salon .rica-footer-brand strong, .salon .rica-footer-brand span { display: block; }
+.salon .rica-footer-brand span { color: var(--rica-muted); font-size: .76rem; }
+.salon .rica-mobile-footer nav { display: flex; flex-wrap: wrap; gap: 1.2rem; font-size: .86rem; }
+.salon .rica-footer-install button { border: 0; background: none; color: var(--rica-gold); padding: .25rem 0; font: inherit; font-size: .82rem; text-decoration: none; text-underline-offset: .2em; }
+.salon .rica-footer-install p { color: var(--rica-muted); font-size: .82rem; }
+
+.salon .rica-journal-content { padding-block: 1.1rem 1rem; }
+.salon .rica-journal-content > h1 { margin-bottom: 1.1rem; font-size: clamp(1.65rem, 5vw, 2.5rem); }
+.salon .rica-editorial-card { overflow: hidden; margin: 0 0 1.3rem; background: var(--rica-surface); border: 1px solid var(--rica-border); border-radius: .9rem; }
+.salon .rica-editorial-image { display: block; }
+.salon :is(.rica-editorial-image img,.rica-article-cover) { display: block; width: 100%; height: clamp(10.5rem, 40vw, 20rem); object-fit: cover; }
+.salon .rica-editorial-copy { padding: clamp(.9rem, 4vw, 1.5rem); }
+.salon .rica-editorial-copy :is(h1,h2,h3) { font-size: clamp(1.3rem, 4.5vw, 2rem); line-height: 1.25; margin-bottom: .6rem; }
+.salon .rica-editorial-copy p { color: var(--rica-muted); }
+.salon .rica-editorial-copy .rica-editorial-label { color: var(--rica-gold); font-size: .73rem; text-transform: uppercase; letter-spacing: .08em; font-weight: 700; }
+.salon .rica-editorial-copy :is(h2,h3) a { color: var(--rica-text); }
+.salon .rica-article-options { list-style: none; padding: 0; }
+.salon .rica-article-options li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .35rem; padding: .6rem 0; border-bottom: 1px solid var(--rica-border); }
+
+/* Compact mobile reservation steps and front-desk handoff. */
+.salon-booking .salon-shop-title { padding: 0; }
+.salon-booking .salon-shop-title p { color: var(--rica-muted); }
+.salon-booking .booking-progress {
+  margin: .75rem 0;
+  padding-bottom: .55rem;
+  border-bottom: 1px solid var(--rica-border);
+  color: var(--rica-gold);
+  font-size: .78rem;
+}
+.salon-booking .booking-step { min-width: 0; margin: 0; border: 0; }
+.salon-booking .booking-step legend { float: none; font-size: 1.13rem; font-weight: 700; margin-bottom: .65rem; }
+.salon-booking .booking-step-note { color: var(--rica-muted); font-size: .82rem; margin-bottom: .65rem; }
+.salon-booking form.mobile-booking-form .form-group { margin: 0; }
+.salon-booking .booking-date-time { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .65rem; }
+.salon-booking .booking-date-time input { min-width: 0; padding-inline: .55rem; }
+.salon-booking .booking-check { margin-top: .6rem; }
+.salon-booking .booking-actions { display: flex; align-items: center; gap: .65rem; margin-top: .75rem; }
+.salon-booking .booking-next { margin-top: .85rem; }
+.salon-booking .booking-back { border: 1px solid var(--rica-border); border-radius: .55rem; background: none; color: var(--rica-gold); padding: .7rem .85rem; }
+.salon-booking .booking-status > .sent-message { color: #173d31; }
+.salon-booking .booking-contact { display: flex; flex-wrap: wrap; gap: .35rem 1rem; margin: .8rem 0 0; font-size: .8rem; }
+.salon-booking .booking-contact span { flex-basis: 100%; color: var(--rica-muted); }
+
+@media (max-width: 360px) {
+  .salon-booking .booking-date-time { grid-template-columns: minmax(0,1fr); }
+}
+
+/* Festive guest screens share the Rica Spa masthead and gold details. */
+.salon .rica-guest-header { border-color: #5a4b38; }
+.salon .rica-guest-bar { display: grid; grid-template-columns: 42px minmax(0,1fr) 42px; align-items: center; gap: .5rem; }
+.salon .rica-guest-bar .rica-guest-icon { display: grid; place-items: center; width: 42px; height: 42px; border: 1px solid var(--rica-border); border-radius: 50%; background: #1d1d19; font-size: 1.05rem; }
+.salon .rica-guest-brand { display: flex; align-items: center; justify-content: center; gap: .5rem; color: var(--rica-text); font: 700 clamp(.95rem,4.2vw,1.2rem)/1.25 "Libre Baskerville", Georgia, serif; }
+.salon .rica-guest-brand img { border-radius: 50%; object-fit: contain; }
+.salon .rica-festive-banner { min-height: 7rem; position: relative; isolation: isolate; overflow: hidden; display: grid; align-items: end; margin-bottom: .85rem; border: 1px solid #6b5535; border-radius: .9rem; background: #2d2519; }
+.salon .rica-festive-banner img, .salon .rica-festive-banner::after { position: absolute; inset: 0; width: 100%; height: 100%; }
+.salon .rica-festive-banner img { z-index: -2; object-fit: cover; object-position: center 48%; }
+.salon .rica-festive-banner::after { content: ""; z-index: -1; background: linear-gradient(100deg, #100d08f2 0%, #100d08b2 50%, #1711092c 100%); }
+.salon .rica-festive-copy { padding: .85rem 2.2rem .85rem .85rem; }
+.salon .rica-festive-copy h1 { font-size: clamp(1.26rem,5vw,1.8rem); color: var(--rica-text); margin-bottom: .35rem; }
+.salon .rica-festive-copy p { color: #eee1ce; font-size: .8rem; margin: 0; }
+.salon .rica-festive-sparkles { position: absolute; inset: .45rem .65rem auto auto; color: #f1cb87; font-size: 1.35rem; text-shadow: 0 0 .7rem #d7a35c70; }
+.salon .rica-festive-sparkles small { font-size: .64em; vertical-align: super; }
+.salon .rica-front-desk-banner { min-height: 5.2rem; }
+.salon .rica-front-desk-banner img { object-position: center 43%; }
+.salon .rica-front-desk-banner::after { background: linear-gradient(90deg, #14100938, #1b100973); }
+.salon-quiz .quiz-voice .bi { color: var(--rica-gold); font-size: 1.2rem; }
+.salon-quiz .salon-quiz-panel, .salon-booking .salon-shop-details-section { border: 1px solid #5a4b38; }
+.salon-booking .booking-progress { margin-top: 0; }
+@media (max-width: 360px) {
+  .salon .rica-guest-header { padding-block: .55rem; }
+  .salon .rica-guest-bar { gap: .3rem; }
+}
+
+.salon-quiz .quiz-voice img { object-fit: contain; border-radius: 50%; }
+.salon.salon-quiz .quiz-human a { display: inline-flex; align-items: center; gap: .45rem; padding: .3rem 0; text-decoration: none; }
+.salon-quiz .quiz-match-detail { background: var(--rica-field); border: 1px solid var(--rica-border); border-radius: .65rem; padding: .75rem; margin: .75rem 0; }
+.salon-quiz .quiz-match-detail h3 { margin: 0 0 .4rem; font: 700 .86rem Poppins, system-ui, sans-serif; color: var(--rica-gold); }
+.salon-quiz .quiz-match-detail p { margin: 0; color: var(--rica-muted); }
+@media (max-width: 767px) {
+  .salon-vouchers #header, .salon-vouchers #footer, .salon-vouchers::before { display: none !important; }
+  .salon-vouchers .page-title { margin: .85rem .9rem 0; padding: 1.35rem .9rem; border: 1px solid #6b5535; border-radius: .85rem; background: linear-gradient(90deg, #13110be8, #13110b7a), url("/assets/img/restaurant/booking.png") center / cover; }
+  .salon-vouchers .page-title h1 { font-size: 1.65rem; text-align: left; }
+  .salon-vouchers .page-title p { color: #eee1ce; text-align: left; margin-bottom: 0; font-size: .88rem; }
+  .salon-vouchers #vouchers { padding: .85rem .15rem 1rem; }
+  .salon-vouchers .voucher-wrapper { background: var(--rica-surface); border: 1px solid var(--rica-border); border-radius: .85rem; padding: .85rem; }
+  .salon-vouchers #voucherFormView > h2 { font-size: 1.25rem; }
+  .salon-vouchers .voucher-intro { color: var(--rica-muted); font-size: .86rem; }
+  .salon-vouchers .type-toggle { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .4rem; }
+  .salon-vouchers .rv-type { min-width: 0; min-height: 44px; padding: .4rem; font-size: .8rem; color: var(--rica-text); background: var(--rica-field); }
+  .salon-vouchers .rv-type:disabled { display: none; }
+  .salon-vouchers .rv-type.active, .salon-vouchers .btn-submit { background: var(--rica-gold); border-color: var(--rica-gold); color: #111211; }
+  .salon-vouchers #voucherForm :is(input:not([type="checkbox"]),select,textarea) { background-color: var(--rica-field); color: var(--rica-text); border-color: var(--rica-border); font-size: 1rem; }
+  .salon-vouchers .intasend-trust-badge img { max-width: 100%; height: auto; }
+}
+
+/* A slight lift defines the guest cards without an accent outline. */
+.salon.salon-quiz .salon-quiz-panel,
+.salon.salon-quiz .quiz-welcome,
+.salon.salon-quiz .quiz-match-detail {
+  border-color: transparent;
+  box-shadow: 0 4px 12px #0005;
+}
+@media (max-width: 767px) {
+  .salon.salon-vouchers .voucher-wrapper {
+    border-color: transparent;
+    box-shadow: 0 4px 12px #0005;
+  }
+}
+
+/* Checkout controls stay usable above the mobile navigation. */
+.salon :is(.guest-flow-meter,.voucher-mobile-progress progress) {
+  display: block; width: 100%; height: .35rem; accent-color: var(--rica-gold);
+}
+.salon .booking-flow-head { margin-bottom: .65rem; }
+.salon .booking-progress { padding: 0; margin: 0 0 .35rem; border: 0; }
+.salon-booking .booking-notes summary { color: var(--rica-gold); cursor: pointer; font-size: .82rem; }
+.salon-booking .booking-notes textarea { margin-top: .4rem; }
+.salon-booking .booking-step-note { margin-bottom: .55rem; }
+@media (max-width: 767px) {
+  .salon-vouchers .voucher-mobile-legend.d-none, .salon-vouchers .voucher-step-note.d-none { display: block !important; }
+  .salon-vouchers .voucher-mobile-legend { font-size: 1.04rem; font-weight: 700; float: none; margin: 0 0 .45rem; }
+  .salon-vouchers .voucher-intro { display: none; }
+  .salon-vouchers .voucher-step-note { color: var(--rica-muted); font-size: .8rem; margin-bottom: .5rem; overflow-wrap: anywhere; }
+  .salon-vouchers .voucher-mobile-progress { margin-bottom: .65rem; color: var(--rica-gold); font-size: .78rem; }
+  .salon-vouchers .voucher-mobile-progress p { margin-bottom: .3rem; }
+  .salon-vouchers #voucherForm fieldset { min-width: 0; }
+  .salon-vouchers #voucherForm .row { --bs-gutter-y: .25rem; }
+  .salon-vouchers #voucherForm .form-group { margin: 0 0 .5rem; }
+  .salon-vouchers #voucherForm .form-group label { margin-bottom: .22rem; font-size: .84rem; }
+  .salon-vouchers #voucherForm .form-control { padding: .5rem .6rem; min-height: 42px; }
+  .salon-vouchers .type-toggle { margin-bottom: .6rem; }
+  .salon-vouchers #voucherForm .test-mode-row { margin: .1rem 0 .55rem; font-size: .82rem; }
+  .salon-vouchers .voucher-step-actions { display: flex; gap: .55rem; margin-top: .55rem; }
+  .salon-vouchers .voucher-step-actions .btn-submit { flex: 1; margin: 0; min-height: 44px; padding: .55rem .65rem; }
+  .salon-vouchers .voucher-step-back { padding: .45rem .7rem; border: 1px solid var(--rica-border); border-radius: .6rem; background: transparent; color: var(--rica-gold); }
+  .salon-vouchers #voucherForm .intasend-trust-badge { margin-top: .6rem; padding: .2rem; font-size: .74rem; }
+  .salon-vouchers #voucherForm .intasend-trust-badge img { display: none; }
+}
+@media (max-width: 767px) and (max-height: 670px) {
+  .salon-booking main { padding-block: .55rem .7rem; }
+  .salon-booking .rica-reservation-banner { min-height: 3.9rem; margin-bottom: .5rem; }
+  .salon-booking .rica-festive-copy { padding: .45rem 1.85rem .45rem .65rem; }
+  .salon-booking .rica-festive-copy h1 { font-size: 1.15rem; margin-bottom: .12rem; }
+  .salon-booking .rica-festive-copy p { font-size: .72rem; margin: 0; }
+  .salon-booking.booking-contact-step .rica-reservation-banner,
+  .salon-vouchers.voucher-contact-step .page-title { display: none; }
+  .salon-booking .salon-shop-details-section { padding: .65rem .7rem; }
+  .salon-booking .salon-form-fields { gap: .48rem; }
+  .salon-booking .booking-step legend { margin-bottom: .42rem; }
+  .salon-booking .booking-step label { font-size: .85rem; margin-bottom: .18rem; }
+  .salon-booking form :is(input,select,textarea).form-control,
+  .salon-booking form select.form-select { padding-block: .42rem; min-height: 40px; }
+  .salon-booking .booking-flow-head { margin-bottom: .45rem; }
+  .salon-booking .booking-next, .salon-booking .booking-actions { margin-top: .6rem; }
+  .salon-booking .booking-contact { margin-top: .45rem; }
+  .salon-vouchers .page-title { padding: .65rem .75rem; margin-top: .6rem; }
+  .salon-vouchers .page-title h1 { font-size: 1.4rem; margin-bottom: .15rem; }
+  .salon-vouchers .page-title p { font-size: .78rem; }
+  .salon-vouchers #vouchers { padding-top: .55rem; }
+  .salon-vouchers .voucher-wrapper { padding: .65rem; }
+}
+
+@media (max-width: 767px) and (max-height: 670px) {
+  .salon-booking .rica-reservation-banner { min-height: 3.3rem; }
+  .salon-booking .rica-festive-copy { padding-block: .3rem; }
+  .salon-booking .mobile-booking-form { margin-top: 0; }
+  .salon-booking .booking-date-time { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+  .salon-booking .booking-date-time input { padding-inline: .35rem; }
+  .salon-booking .booking-date-time label { white-space: nowrap; }
+}
+
+@media (max-width: 767px) and (max-height: 670px) {
+  .salon-vouchers #voucherForm :is(input:not([type="checkbox"]),select).form-control { height: 44px; min-height: 44px; }
+  .salon-vouchers #voucherForm textarea.form-control { min-height: 64px; }
+  .salon-vouchers #voucherForm .form-group { margin-bottom: .35rem; }
+  .salon-vouchers .voucher-step-note { margin-bottom: .35rem; }
+}
+
+.salon .salon-benefit {
+  margin-bottom: .9rem;
+  padding: .7rem .8rem;
+  border-radius: .65rem;
+  background: var(--rica-field);
+  box-shadow: 0 4px 12px #0004;
+}
+.salon .salon-benefit h2 { color: var(--rica-gold); margin-bottom: .3rem; }
+.salon .salon-benefit p { margin: 0; }
+.salon-booking .booking-service-picker { display: flex; align-items: center; gap: .48rem; }
+.salon-booking .booking-service-picker img { border-radius: .45rem; object-fit: cover; flex: 0 0 40px; }
+.salon-booking .booking-service-picker select { min-width: 0; flex: 1; }
+.salon-booking select[name="time"] { min-width: 0; padding-left: .55rem; padding-right: 1.7rem; }
+
+.salon.salon-browse .salon-search-section { margin-top: .5rem; }
+.salon #treatment-search { scroll-margin-top: 6.5rem; }
+.salon .hair-services-section a[aria-current] img { outline: 2px solid var(--rica-gold); outline-offset: 2px; }
+.salon .hair-services-section a[aria-current] span { color: var(--rica-gold); }
+.salon .salon-treatment-stories { padding-block: 1rem; }
+.salon .salon-treatment-stories h2 { font-size: 1rem; margin-bottom: .7rem; }
+.salon .salon-story-list { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: .35rem; list-style: none; padding: 0; }
+.salon .salon-story-list a { display: grid; justify-items: center; gap: .25rem; text-align: center; font-size: .72rem; line-height: 1.2; }
+.salon .salon-story-list img { width: min(44px,100%); aspect-ratio: 1; height: auto; object-fit: cover; border-radius: 50%; border: 1px solid var(--rica-gold); }
+.salon .booking-whatsapp-link {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  width: 100%;
+  margin-block: .55rem;
+  border-radius: .6rem;
+  background: #23593e;
+  color: #fff;
+  scroll-margin-bottom: 4rem;
+}
+
+.salon .rica-help-glow {
+  color: var(--rica-gold);
+  animation: rica-help-pulse 7s ease-in-out infinite;
+}
+@keyframes rica-help-pulse {
+  0%, 14%, 100% { box-shadow: 0 0 0 0 transparent; }
+  7% { box-shadow: 0 0 .8rem .12rem #ceaf7f80; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .salon .rica-help-glow { animation: none; }
+}
+
+.salon a[href^="/"] { text-decoration: none; }
+.salon .rica-quiz-invite {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  padding: .65rem .75rem;
+  border-radius: .65rem;
+  background: linear-gradient(110deg,#382d1d,#211e18);
+  box-shadow: 0 4px 12px #0005;
+  text-decoration: none;
+}
+.salon .rica-quiz-invite > .bi { color: var(--rica-gold); font-size: 1.4rem; }
+.salon .rica-quiz-invite :is(strong,small) { display: block; }
+.salon .rica-quiz-invite small { color: var(--rica-muted); font-size: .72rem; }
+.salon .salon-rail-controls { display: flex; justify-content: flex-end; gap: .3rem; margin-top: .2rem; }
+.salon .salon-rail-controls button {
+  border: 0; border-radius: .5rem; min-width: 38px; min-height: 38px;
+  background: var(--rica-field); color: var(--rica-gold);
+}
+.salon .hair-services-section .hair-services-list[data-service-stories],
+.salon .salon-story-list {
+  display: grid;
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(56px, 19%);
+  overflow-x: auto;
+  align-items: start;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  scrollbar-color: #69573f transparent;
+  padding: .25rem .15rem .4rem;
+}
+.salon .hair-services-section .hair-services-list[data-service-stories] { margin-top: .3rem; }
+.salon :is(.hair-services-list[data-service-stories],.salon-story-list) li { scroll-snap-align: start; min-width: 0; }
+.salon .quiz-guide { display: grid; grid-template-columns: 36px minmax(0,1fr); align-items: start; gap: .55rem; }
+.salon .quiz-guide img { border-radius: 50%; box-shadow: 0 0 .8rem #ceaf7f45; }
+.salon .quiz-guide .quiz-bubble { margin: 0 0 .75rem; }
+
+.rica-checkout-summary { display: none; }
+.salon-booking.booking-contact-step .rica-checkout-summary:not([hidden]),
+.salon-vouchers.voucher-contact-step .rica-checkout-summary:not([hidden]) {
+  display: block; margin-bottom: .5rem; background: var(--rica-field); border-radius: .55rem;
+}
+.rica-checkout-summary summary {
+  display: flex; align-items: center; gap: .45rem; padding: .32rem .45rem;
+  list-style: none; cursor: pointer;
+}
+.rica-checkout-summary summary::-webkit-details-marker { display: none; }
+.rica-checkout-summary summary img { flex: 0 0 32px; object-fit: cover; border-radius: .35rem; }
+.rica-checkout-summary summary span { flex: 1; min-width: 0; display: grid; line-height: 1.25; }
+.rica-checkout-summary summary strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .76rem; }
+.rica-checkout-summary summary small { color: var(--rica-gold); font-size: .7rem; }
+.rica-checkout-summary p { margin: 0; padding: .2rem .5rem .55rem; color: var(--rica-muted); font-size: .76rem; }
+@media (max-width: 767px) and (max-height: 670px) {
+  .salon-booking .has-checkout-summary .booking-step-note { display: none; }
+  .salon-vouchers .has-checkout-summary [data-voucher-step="contact"] .voucher-step-note { display: none !important; }
+}
+
+/* Service stories, a compact optional sound player, and the guest guide. */
+.salon :is(.hair-services-list[data-service-stories],.salon-story-list) { scrollbar-width: none; }
+.salon :is(.hair-services-list[data-service-stories],.salon-story-list)::-webkit-scrollbar { display: none; }
+.salon .salon-story-navigation { display: flex; justify-content: center; align-items: center; gap: .25rem; }
+.salon .salon-story-navigation button { border: 0; color: var(--rica-gold); background: transparent; }
+.salon .salon-story-navigation [data-story-page] { position: relative; width: 25px; height: 25px; padding: 0; }
+.salon .salon-story-navigation [data-story-page]::before { content: ""; position: absolute; inset: 50% auto auto 50%; width: 6px; height: 6px; transform: translate(-50%, -50%); border-radius: 50%; background: #685b47; }
+.salon .salon-story-navigation [data-story-page][aria-current="true"]::before { background: var(--rica-gold); width: 8px; height: 8px; }
+.salon .salon-story-navigation [data-stories-pause] { min-width: 32px; min-height: 30px; }
+.salon .salon-sound { display: flex; align-items: center; gap: .45rem; margin: .35rem 0 .65rem; padding: .24rem .55rem; border-radius: .6rem; background: var(--rica-surface); color: var(--rica-muted); font-size: .73rem; }
+.salon .salon-sound button { width: 34px; height: 34px; padding: 0; border: 0; border-radius: 50%; background: var(--rica-gold); color: var(--rica-background); }
+.salon .salon-sound progress { flex: 1; min-width: 36px; height: .31rem; accent-color: var(--rica-gold); }
+.salon .rica-quiz-invite strong { font-size: .9rem; }
+.salon .rica-quiz-invite small { font-size: clamp(.65rem,2.7vw,.75rem); }
+.salon .quiz-guide { grid-template-columns: 42px minmax(0,1fr); }
+.salon .quiz-avatar { width: 42px; height: 42px; border-radius: 50%; box-shadow: 0 0 .9rem #ceaf7f70; background: #312719; }
+.salon .quiz-avatar img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.salon .voucher-service-picker { display: flex; align-items: center; gap: .48rem; }
+.salon .voucher-service-picker img { width: 40px; height: 40px; border-radius: .45rem; object-fit: cover; flex: 0 0 40px; }
+.salon .voucher-service-picker select { min-width: 0; flex: 1; }
+.salon :is(.salon-reserve,.btn-submit) .bi { margin-right: .25rem; }
+
+.salon .rica-experience-content { padding-block: .85rem 1.1rem; }
+.salon .rica-experience .rica-festive-banner { min-height: 9rem; }
+.salon .rica-experience-form { padding: .85rem; border-radius: .85rem; background: var(--rica-surface); box-shadow: 0 4px 12px #0005; }
+.salon .rica-experience-form legend { float: none; font-size: 1.04rem; font-weight: 700; }
+.salon .rica-occasion-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .5rem; }
+.salon .rica-occasion-grid label { display: grid; position: relative; cursor: pointer; }
+.salon .rica-occasion-grid input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.salon .rica-occasion-grid span { display: grid; align-content: center; min-height: 3.15rem; padding: .45rem; gap: .2rem; border: 1px solid var(--rica-border); border-radius: .55rem; color: var(--rica-text); background: var(--rica-field); font-size: .77rem; }
+.salon .rica-occasion-grid .bi { color: var(--rica-gold); font-size: 1rem; }
+.salon .rica-occasion-grid input:checked + span { background: #443523; color: #fff5e3; box-shadow: 0 3px 9px #0005; }
+.salon .rica-occasion-grid input:focus-visible + span { outline: 2px solid var(--rica-gold); outline-offset: 2px; }
+.salon .rica-occasion-wide { grid-column: 1 / -1; }
+.salon .rica-experience-fields { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.25fr); gap: .55rem; margin-block: .8rem; }
+.salon .rica-experience-fields label, .salon .rica-experience-detail { font-size: .82rem; font-weight: 600; }
+.salon .rica-experience-fields :is(select,input), .salon .rica-experience-form textarea { background-color: var(--rica-field); color: var(--rica-text); border-color: var(--rica-border); padding-inline: .45rem; font-size: 1rem; }
+.salon .rica-experience-detail small { color: var(--rica-muted); font-weight: 400; }
+.salon .rica-experience-form .rica-mobile-book { width: 100%; margin-top: .75rem; padding: .6rem; }
+.salon .rica-experience-note { font-size: .76rem; color: var(--rica-muted); margin: .6rem 0 0; }
+
+body.salon :is(a,button,summary), body.salon .quiz-secondary { text-decoration: none !important; }

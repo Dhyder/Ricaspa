@@ -44,12 +44,8 @@
   });
 
  
-  const preloader = document.querySelector('#preloader');
-  if (preloader) {
-    window.addEventListener('load', () => {
-      preloader.remove();
-    });
-  }
+  // The script runs after the page markup. Third-party assets can finish loading independently.
+  document.querySelector('#preloader')?.remove();
 
   let scrollTop = document.querySelector('.scroll-top');
 
@@ -58,7 +54,7 @@
       window.scrollY > 100 ? scrollTop.classList.add('active') : scrollTop.classList.remove('active');
     }
   }
-  scrollTop.addEventListener('click', (e) => {
+  scrollTop?.addEventListener('click', (e) => {
     e.preventDefault();
     window.scrollTo({
       top: 0,
@@ -71,6 +67,7 @@
 
 
   function aosInit() {
+    if (typeof AOS === 'undefined' || !document.querySelector('[data-aos]')) return;
     AOS.init({
       duration: 600,
       easing: 'ease-in-out',
@@ -78,7 +75,7 @@
       mirror: false
     });
   }
-  window.addEventListener('load', aosInit);
+  aosInit();
 
   function initSwiper() {
     document.querySelectorAll(".init-swiper").forEach(function(swiperElement) {
@@ -94,7 +91,7 @@
     });
   }
 
-  window.addEventListener("load", initSwiper);
+  initSwiper();
 
 
   new PureCounter();
@@ -104,28 +101,57 @@
     let filter = isotopeItem.getAttribute('data-default-filter') ?? '*';
     let sort = isotopeItem.getAttribute('data-sort') ?? 'original-order';
 
-    let initIsotope;
-    imagesLoaded(isotopeItem.querySelector('.isotope-container'), function() {
-      initIsotope = new Isotope(isotopeItem.querySelector('.isotope-container'), {
-        itemSelector: '.isotope-item',
-        layoutMode: layout,
-        filter: filter,
-        sortBy: sort
+    const container = isotopeItem.querySelector('.isotope-container');
+    const items = [...container.querySelectorAll('.isotope-item')];
+    const more = isotopeItem.closest('.menu')?.querySelector('[data-menu-more]');
+    const twoColumns = window.matchMedia('(min-width: 992px)');
+    const pageSize = () => twoColumns.matches ? 12 : 6;
+    let limit = pageSize();
+    const grid = new Isotope(container, {
+      itemSelector: '.isotope-item',
+      layoutMode: layout,
+      sortBy: sort
+    });
+    function arrange() {
+      const matches = items.filter(item => item.matches(filter));
+      const visible = new Set(more ? matches.slice(0, limit) : matches);
+      grid.arrange({ filter: item => visible.has(item) });
+      if (more) more.hidden = visible.size >= matches.length;
+      if (typeof aosInit === 'function') aosInit();
+    }
+    container.addEventListener('load', () => grid.layout(), true);
+    isotopeItem.querySelectorAll('.isotope-filters li').forEach(function (tab) {
+      tab.tabIndex = 0;
+      tab.setAttribute('role', 'button');
+      tab.setAttribute('aria-pressed', String(tab.classList.contains('filter-active')));
+      tab.addEventListener('keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          tab.click();
+        }
+      });
+      tab.addEventListener('click', () => {
+        const previous = isotopeItem.querySelector('.filter-active');
+        previous.classList.remove('filter-active');
+        previous.setAttribute('aria-pressed', 'false');
+        tab.classList.add('filter-active');
+        tab.setAttribute('aria-pressed', 'true');
+        filter = tab.dataset.filter;
+        limit = pageSize();
+        arrange();
       });
     });
-
-    isotopeItem.querySelectorAll('.isotope-filters li').forEach(function(filters) {
-      filters.addEventListener('click', function() {
-        isotopeItem.querySelector('.isotope-filters .filter-active').classList.remove('filter-active');
-        this.classList.add('filter-active');
-        initIsotope.arrange({
-          filter: this.getAttribute('data-filter')
-        });
-        if (typeof aosInit === 'function') {
-          aosInit();
-        }
-      }, false);
+    twoColumns.addEventListener('change', () => {
+      limit = pageSize();
+      arrange();
     });
+    more?.querySelector('button').addEventListener('click', () => {
+      const firstNew = items.filter(item => item.matches(filter))[limit];
+      limit += pageSize();
+      arrange();
+      firstNew?.querySelector('a')?.focus({ preventScroll: true });
+    });
+    arrange();
 
   });
 

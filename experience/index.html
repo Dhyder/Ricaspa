@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111211">
+  <title>Plan an Experience | Rica Spa</title>
+  <link rel="icon" href="/assets/img/favicon.png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&amp;family=Poppins:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="/assets/vendor/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="/assets/vendor/bootstrap-icons/bootstrap-icons.css">
+  <link rel="stylesheet" href="/assets/css/appkart-salon.css?v=2">
+  <link rel="stylesheet" href="/assets/css/rica-salon-theme.css?v=14">
+  <script type="module" src="/assets/js/experience.js"></script>
+</head>
+<body class="salon salon-treatment rica-experience">
+  <header class="salon-main-header shop rica-guest-header">
+    <div class="custom-container rica-guest-bar">
+      <a class="rica-guest-icon" href="/mobile/" aria-label="Back to Rica Spa home"><i class="bi bi-arrow-left" aria-hidden="true"></i></a>
+      <div class="rica-guest-brand"><img src="/assets/img/logo.png" alt="" width="30" height="30"><span>Experiences</span></div>
+      <a class="rica-guest-icon" href="/front-desk/" aria-label="Rica Concierge"><i class="bi bi-question-lg" aria-hidden="true"></i></a>
+    </div>
+  </header>
+  <main class="custom-container2 rica-experience-content">
+    <section class="rica-festive-banner" aria-labelledby="experience-title">
+      <img src="/assets/img/restaurant/booking.png" alt="">
+      <div class="rica-festive-copy">
+        <h1 id="experience-title">Plan an Experience</h1>
+        <p>An intimate surprise for two or a big celebration with your favourite people. Tell us what you're imagining.</p>
+      </div>
+      <span class="rica-festive-sparkles" aria-hidden="true">&#10022; <small>&#10023;</small></span>
+    </section>
+
+    <form id="experience-form" action="/#reservation-form" method="get" class="rica-experience-form">
+      <fieldset>
+        <legend>What's the occasion?</legend>
+        <div class="rica-occasion-grid">
+          <label><input type="radio" name="occasion" value="Birthday" required><span><i class="bi bi-gift" aria-hidden="true"></i>Birthday surprise</span></label>
+          <label><input type="radio" name="occasion" value="Anniversary"><span><i class="bi bi-heart" aria-hidden="true"></i>Anniversary</span></label>
+          <label><input type="radio" name="occasion" value="Bridal"><span><i class="bi bi-stars" aria-hidden="true"></i>Bridal party</span></label>
+          <label><input type="radio" name="occasion" value="Group spa day"><span><i class="bi bi-people" aria-hidden="true"></i>Group spa day</span></label>
+          <label class="rica-occasion-wide"><input type="radio" name="occasion" value="Other celebration"><span><i class="bi bi-magic" aria-hidden="true"></i>Something completely different</span></label>
+        </div>
+      </fieldset>
+      <div class="rica-experience-fields">
+        <label>Guests <select name="guests" class="form-select"><option value="2">2 guests</option><option value="1">1 guest</option><option value="3-5">3 to 5 guests</option><option value="6+">6 or more</option></select></label>
+        <label>Preferred date <input type="date" name="date" class="form-control"></label>
+      </div>
+      <label class="rica-experience-detail" for="experience-idea">What would make it special? <small>Optional</small></label>
+      <textarea class="form-control" id="experience-idea" rows="3" maxlength="600" placeholder="Tell us your idea, treatments or special touches."></textarea>
+      <button class="rica-mobile-book" type="submit"><i class="bi bi-calendar2-check" aria-hidden="true"></i> Continue to reservation</button>
+      <p class="rica-experience-note">We'll confirm what we can arrange, availability, and pricing before you commit.</p>
+    </form>
+  </main>
+  <nav class="bottom-navbar rica-mobile-dock" aria-label="Mobile Spa navigation" data-rica-dock></nav>
+  <script src="/assets/js/mobile-dock.js?v=3" defer></script>
+</body>
+</html>

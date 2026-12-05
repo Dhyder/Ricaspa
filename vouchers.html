@@ -37,9 +37,7 @@
   <!-- Favicons -->
   <link href="assets/img/favicon.png" rel="icon">
   <link href="/icons/icon-180.png" rel="apple-touch-icon">
-  <link rel="manifest" href="/manifest.webmanifest">
   <meta name="theme-color" content="#173d31">
-  <script src="/assets/js/install-app.js" defer></script>
 
   <!-- Fonts -->
   <link href="https://fonts.googleapis.com" rel="preconnect">
@@ -51,7 +49,6 @@
   <!-- Vendor CSS Files -->
   <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
   <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
   <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
 
   <!-- Main CSS File -->
@@ -151,9 +148,12 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
       src="https://www.facebook.com/tr?id=1509859970591925&ev=PageView&noscript=1" /></noscript>
   <!-- End Meta Pixel Code -->
 
+  <link rel="stylesheet" href="/assets/css/appkart-salon.css?v=2" media="(max-width: 767px)">
+  <link rel="stylesheet" href="/assets/css/rica-salon-theme.css?v=14" media="(max-width: 767px)">
+  <style>#voucherForm [hidden] { display: none !important; }</style>
 </head>
 
-<body class="index-page">
+<body class="index-page salon salon-treatment salon-vouchers">
 
   <header id="header" class="header d-flex align-items-center sticky-top">
     <div class="container position-relative d-flex align-items-center justify-content-between">
@@ -185,10 +185,18 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
     </div>
   </header>
 
+  <header class="salon-main-header shop rica-guest-header d-md-none">
+    <div class="custom-container rica-guest-bar">
+      <a class="rica-guest-icon" href="/mobile/" aria-label="Back to Rica Spa home"><i class="bi bi-arrow-left" aria-hidden="true"></i></a>
+      <div class="rica-guest-brand"><img src="/assets/img/logo.png" alt="" width="30" height="30"><span>Gift Vouchers</span></div>
+      <a class="rica-guest-icon rica-help-glow" href="/front-desk/" aria-label="Open Rica Concierge"><i class="bi bi-question-lg" aria-hidden="true"></i></a>
+    </div>
+  </header>
+
   <main class="main">
 
     <!-- Page Title -->
-    <div class="page-title dark-background" data-aos="fade">
+    <div class="page-title dark-background">
       <div class="container position-relative">
         <h1>Gift Vouchers</h1>
         <p>Give the gift of rest, delivered straight to an inbox</p>
@@ -198,7 +206,7 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
     <!-- Vouchers Section -->
     <section id="vouchers" class="vouchers section">
 
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
+      <div class="container">
         <div class="row justify-content-center">
           <div class="col-lg-8">
             <div class="voucher-wrapper">
@@ -208,87 +216,104 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
               </div>
 
               <div id="voucherFormView">
-              <h2 class="text-center">Give a Rica Spa voucher</h2>
-              <p class="voucher-intro text-center">Choose an amount or a treatment, we will email it straight to you or someone you love.</p>
+              <h2 class="text-center d-none d-md-block">Give a Rica Spa voucher</h2>
+              <p class="voucher-intro text-center">Choose a gift amount or treatment.</p>
 
               <form id="voucherForm">
-                <div class="type-toggle">
-                  <button type="button" class="rv-type active" data-type="amount">Cash voucher</button>
-                  <button type="button" class="rv-type" data-type="service">Specific service</button>
-                  <button type="button" class="rv-type" data-type="discount" disabled title="Coming soon">Discount <span class="soon-tag">Soon</span></button>
+                <div class="voucher-mobile-progress" data-voucher-progress hidden>
+                  <p aria-live="polite"></p>
+                  <progress value="1" max="3" aria-label="Voucher progress"></progress>
                 </div>
-
-                <div id="amountField" class="form-group">
-                  <label for="valueInput">Amount (KES)</label>
-                  <input type="text" id="valueInput" class="form-control" value="5000">
-                </div>
-
-                <div id="serviceField" class="form-group" style="display:none;">
-                  <label for="serviceSelect">Choose a service</label>
-                  <select id="serviceSelect" class="form-control"></select>
-                  <div id="servicePriceDisplay" class="service-price-note"></div>
-                </div>
-
-                <div class="row g-3">
-                  <div class="col-md-6">
-                    <div class="form-group">
-                      <label for="buyerName">Your name</label>
-                      <input type="text" id="buyerName" class="form-control" placeholder="Wanjiru" required>
-                    </div>
-                  </div>
-                  <div class="col-md-6">
-                    <div class="form-group">
-                      <label for="buyerEmail">Your email</label>
-                      <input type="email" id="buyerEmail" class="form-control" placeholder="you@email.com" required>
-                    </div>
-                  </div>
-                  <div class="col-md-6">
-                    <div class="form-group">
-                      <label for="buyerPhone">Your phone (for M-Pesa)</label>
-                      <input type="tel" id="buyerPhone" class="form-control" placeholder="07XXXXXXXX">
-                    </div>
-                  </div>
-                </div>
-
-                <label class="test-mode-row">
-                  <input type="checkbox" id="giftOthers"> This voucher is a gift for someone else
-                </label>
-
-                <div id="recipientFields" style="display:none;">
+        <details class="rica-checkout-summary" data-checkout-summary hidden>
+          <summary>
+            <img width="32" height="32" alt="" hidden>
+            <span><strong data-summary-title></strong><small data-summary-price></small></span>
+            <i class="bi bi-chevron-down" aria-hidden="true"></i>
+          </summary>
+          <p data-summary-description></p>
+        </details>
+                <fieldset data-voucher-step="gift">
+                  <legend class="voucher-mobile-legend d-none" tabindex="-1">Choose your voucher</legend>
+                  <div class="type-toggle">
+<button class="rv-type active" data-type="amount" type="button">Cash voucher</button>
+<button class="rv-type" data-type="service" type="button">Specific service</button>
+<button class="rv-type" data-type="discount" disabled="" title="Coming soon" type="button">Discount <span class="soon-tag">Soon</span></button>
+</div><div class="form-group" id="amountField">
+<label for="valueInput">Amount (KES)</label>
+<input class="form-control" id="valueInput" inputmode="numeric" type="text" value="5000"/>
+</div><div class="form-group" id="serviceField" style="display:none;">
+<label for="serviceSelect">Choose a service</label>
+<div class="voucher-service-picker"><img width="40" height="40" alt="" data-voucher-thumbnail hidden><select class="form-control" id="serviceSelect"></select></div>
+<div class="service-price-note" id="servicePriceDisplay"></div>
+</div>
+                </fieldset>
+                <fieldset data-voucher-step="contact">
+                  <legend class="voucher-mobile-legend d-none" tabindex="-1">Your contact details</legend>
+                  <p class="voucher-step-note d-none">We email the voucher and use your phone if we need to confirm payment.</p>
                   <div class="row g-3">
-                    <div class="col-md-6">
-                      <div class="form-group">
-                        <label for="toName">Recipient name</label>
-                        <input type="text" id="toName" class="form-control" placeholder="Recipient's name">
-                      </div>
-                    </div>
-                    <div class="col-md-6">
-                      <div class="form-group">
-                        <label for="recipientEmail">Recipient email (optional)</label>
-                        <input type="email" id="recipientEmail" class="form-control" placeholder="Send a copy to them directly">
-                        <small class="rv-hint">If filled, the voucher goes straight to them instead of you.</small>
-                      </div>
-                    </div>
-                  </div>
+<div class="col-md-6">
+<div class="form-group">
+<label for="buyerName">Your name</label>
+<input autocomplete="name" class="form-control" id="buyerName" placeholder="Wanjiru" required="" type="text"/>
+</div>
+</div>
+<div class="col-md-6">
+<div class="form-group">
+<label for="buyerEmail">Your email</label>
+<input autocomplete="email" class="form-control" id="buyerEmail" placeholder="you@email.com" required="" type="email"/>
+</div>
+</div>
+<div class="col-md-6">
+<div class="form-group">
+<label for="buyerPhone">Your phone (for M-Pesa)</label>
+<input autocomplete="tel" class="form-control" id="buyerPhone" placeholder="07XXXXXXXX" type="tel"/>
+</div>
+</div>
+</div>
+                </fieldset>
+                <fieldset data-voucher-step="delivery">
+                  <legend class="voucher-mobile-legend d-none" tabindex="-1">Who is it for?</legend>
+                  <p class="voucher-step-note d-none" data-voucher-summary></p>
+                  <label class="test-mode-row">
+<input id="giftOthers" type="checkbox"/> This voucher is a gift for someone else
+                </label><div class="form-group">
+<label for="voucherMessage">Message (optional)</label>
+<textarea class="form-control" id="voucherMessage" rows="2"></textarea>
+</div>
+                </fieldset>
+                <fieldset data-voucher-step="recipient">
+                  <legend class="voucher-mobile-legend d-none" tabindex="-1">Recipient details</legend>
+                  <div id="recipientFields" style="display:none;">
+<div class="row g-3">
+<div class="col-md-6">
+<div class="form-group">
+<label for="toName">Recipient name</label>
+<input class="form-control" id="toName" placeholder="Recipient's name" type="text"/>
+</div>
+</div>
+<div class="col-md-6">
+<div class="form-group">
+<label for="recipientEmail">Recipient email (optional)</label>
+<input class="form-control" id="recipientEmail" placeholder="Send a copy to them directly" type="email"/>
+<small class="rv-hint">If filled, the voucher goes straight to them instead of you.</small>
+</div>
+</div>
+</div>
+</div>
+                </fieldset>
+                <div class="voucher-step-actions">
+                  <button class="voucher-step-back" type="button" data-voucher-back hidden>Back</button>
+                  <button class="btn-submit" type="button" data-voucher-next hidden>Continue</button>
+                  <button class="btn-submit" id="voucherSubmitBtn" type="submit"><i class="bi bi-gift" aria-hidden="true"></i> Get voucher</button>
                 </div>
-
-                <div class="form-group">
-                  <label for="voucherMessage">Message (optional)</label>
-                  <textarea id="voucherMessage" class="form-control"></textarea>
-                </div>
-
-                <button type="submit" id="voucherSubmitBtn" class="btn-submit">Get voucher</button>
-
-                <div class="intasend-trust-badge" aria-label="Secured by IntaSend Payments">
-                  <a href="https://intasend.com/security" target="_blank" rel="noopener noreferrer">
-                    <img src="https://intasend-prod-static.s3.amazonaws.com/img/trust-badges/intasend-trust-badge-with-mpesa-hr-dark.png" width="375" height="auto" alt="IntaSend Secure Payments (PCI-DSS Compliant)">
-                  </a>
-                  <strong>
-                    <a href="https://intasend.com/security" target="_blank" rel="noopener noreferrer">Secured by IntaSend Payments</a>
-                  </strong>
-                </div>
-
-                <p id="voucherStatus" class="status-msg"></p>
+                <div aria-label="Secured by IntaSend Payments" class="intasend-trust-badge">
+<a href="https://intasend.com/security" rel="noopener noreferrer" target="_blank">
+<img alt="IntaSend Secure Payments (PCI-DSS Compliant)" height="auto" src="https://intasend-prod-static.s3.amazonaws.com/img/trust-badges/intasend-trust-badge-with-mpesa-hr-dark.png" width="375"/>
+</a>
+<strong>
+<a href="https://intasend.com/security" rel="noopener noreferrer" target="_blank">Secured by IntaSend Payments</a>
+</strong>
+</div><p class="status-msg" id="voucherStatus" role="status"></p>
               </form>
               </div><!-- /#voucherFormView -->
             </div>
@@ -314,7 +339,7 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
             <a href="https://www.facebook.com/profile.php?id=61554626265979" target="_blank"><i
                 class="bi bi-facebook"></i></a>
             <a href="https://www.instagram.com/beauty.spa.rica/" target="_blank"><i class="bi bi-instagram"></i></a>
-            <a href="#"><i class="bi bi-linkedin"></i></a>
+            <a href="https://wa.me/254703274416" aria-label="Rica Spa on WhatsApp"><i class="bi bi-whatsapp"></i></a>
 
           </div>
         </div>
@@ -360,15 +385,8 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
       </div>
     </div>
 
-    <div class="container pb-3" data-app-install hidden>
-      <button class="btn btn-outline-light" type="button" aria-controls="app-install-help" aria-expanded="false">Install Rica Spa</button>
-      <p id="app-install-help" class="mt-2 mb-0" aria-live="polite" hidden></p>
-    </div>
   </footer>
 
-  <!-- Scroll Top -->
-  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i
-      class="bi bi-arrow-up-short"></i></a>
 
   <!-- Preloader -->
   <div id="preloader"></div>
@@ -376,14 +394,13 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
   <!-- Vendor JS Files -->
   <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
   <script src="assets/vendor/php-email-form/validate.js"></script>
-  <script src="assets/vendor/aos/aos.js"></script>
   <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
   <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
   <script src="assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
   <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
 
   <!-- Main JS File -->
-  <script src="assets/js/main.js"></script>
+  <script src="assets/js/main.js?v=3"></script>
   <!-- IntaSend Inline SDK - the real browser-safe integration.
        Raw fetch() to their REST API from the browser is blocked (server-to-server only);
        this SDK handles checkout without a CORS-blocked direct API call. -->
@@ -395,8 +412,13 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
     data-amount="" data-currency="KES" data-email="" data-phone_number=""
     data-first_name="" data-last_name="" data-api_ref=""></button>
 
-  <script src="assets/js/voucher.js"></script>
+  <script type="module" src="assets/js/voucher.js"></script>
 
+  <nav class="bottom-navbar rica-mobile-dock d-md-none" aria-label="Mobile Spa navigation" data-rica-dock></nav>
+  <script src="/assets/js/mobile-dock.js?v=2" defer></script>
+  <script src="/assets/js/mobile-voucher.js" defer></script>
+  <script src="/assets/js/conferbot.js?v=4" defer></script>
+  <script type="module" src="/assets/js/checkout-summary.js"></script>
 </body>
 
 </html>

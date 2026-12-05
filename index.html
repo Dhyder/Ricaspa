@@ -21,6 +21,7 @@
   <!-- End Meta Pixel Code -->
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <script src="/assets/js/mobile-entry.js"></script>
   <meta property="og:title" content="Rica Spa | Massage & Wellness in Westlands, Nairobi">
   <meta property="og:description"
     content="Luxury massage and spa treatments in the heart of Westlands. Book your relaxation session today.">
@@ -29,16 +30,14 @@
   <meta property="og:type" content="website">
   <title>Rica Spa | Best Massage & Spa in Westlands, Nairobi</title>
   <meta name="description"
-    content="Rica Spa is a luxury massage and wellness spa in Westlands, Nairobi. Swedish, deep tissue, hot stone & Moroccan bath rituals. Open daily 8AM-11:30PM. Book on WhatsApp.">
+    content="Rica Spa is a luxury massage and wellness spa in Westlands, Nairobi. Swedish, deep tissue, hot stone & Moroccan bath rituals. Open daily 08:00&ndash;00:00. Book on WhatsApp.">
   <meta name="keywords"
     content="spa in westlands, massage westlands nairobi, rica spa, best spa nairobi, moroccan bath nairobi, deep tissue massage westlands">
 
   <!-- Favicons -->
   <link href="assets/img/favicon.png" rel="icon">
   <link href="/icons/icon-180.png" rel="apple-touch-icon">
-  <link rel="manifest" href="/manifest.webmanifest">
   <meta name="theme-color" content="#173d31">
-  <script src="/assets/js/install-app.js" defer></script>
 
   <!-- Fonts -->
   <link href="https://fonts.googleapis.com" rel="preconnect">
@@ -50,7 +49,6 @@
   <!-- Vendor CSS Files -->
   <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
   <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
   <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
 
   <!-- Main CSS File -->
@@ -167,7 +165,7 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
   "image": "https://www.ricaspa.beauty/assets/img/logo.png",
   "url": "https://www.ricaspa.beauty/",
   "telephone": "+254703274416",
-  "priceRange": "KES 3000 - KES 12000",
+  "priceRange": "KES 1500 - KES 20000",
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "Reliable Towers, 10th Floor, Mogotio Road",
@@ -185,7 +183,7 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
       "@type": "OpeningHoursSpecification",
       "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
       "opens": "08:00",
-      "closes": "23:30"
+      "closes": "23:59"
     }
   ],
   "sameAs": [
@@ -197,7 +195,6 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
 </script>
 
 
-  <script id="chatway" async="true" src="https://cdn.chatway.app/widget.js?id=TNjHRWciAsNI"></script>
 
 </head>
 
@@ -216,15 +213,17 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
           <li><a href="#hero" class="active">Home</a></li>
           <li><a href="#about">About</a></li>
           <li><a href="#services">Services</a></li>
-          <li><a href="#book-a-session">Book a Session</a></li>
+          <li class="d-sm-none"><a href="/#reservation-form">Book a Session</a></li>
           <li><a href="#packages">Packages</a></li>
           <li><a href="/vouchers.html">Gift Vouchers</a></li>
+          <li><a href="/front-desk/">Rica Concierge</a></li>
+          <li class="d-lg-none"><a href="/mobile/">Mobile Spa</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
         <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
       </nav>
 
-      <a class="btn-getstarted d-none d-sm-block" href="#book-a-session">Book
+      <a class="btn-getstarted d-none d-sm-block text-nowrap flex-shrink-0" href="/#reservation-form">Book
         a Session</a>
 
     </div>
@@ -234,23 +233,24 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
 
     <!-- Hero Section -->
     <section id="hero" class="hero section">
-      <div class="container-fluid hero-container" data-aos="fade-up">
+      <div class="container-fluid hero-container">
         <div class="row g-0 align-items-center">
           <div class="col-lg-6 content-col">
             <div class="content-wrapper">
-              <div class="status-badge">Reservations Open</div>
+              <div class="status-badge" data-reservations-open hidden>Reservations Open</div>
               <h2>Relax & Restore</h2>
               <h3>Where Relaxation Becomes a Ritual.</h3>
               <p>"Step into a calm, luxurious space designed to melt stress away and restore balance to your body and
                 mind."</p>
 
-              <div class="opening-hours" data-aos="fade-up" data-aos-delay="500">
+              <div class="opening-hours">
                 <i class="bi bi-clock"></i>
-                <span>Open Daily: 08:00 AM - 11:30 PM</span>
+                <span>Open Daily: 08:00&ndash;00:00</span>
+                <a class="d-lg-none" href="/mobile/">Open Mobile Spa</a>
               </div>
 
               <div class="btn-group">
-                <a href="#book-a-session" class="btn btn-book">Book a Session</a>
+                <a href="/#reservation-form" class="btn btn-book">Book a Session</a>
                 <a href="#services" class="btn btn-menu">Explore Our Services</a>
               </div>
 
@@ -269,7 +269,7 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
           </div>
 
           <div class="col-lg-6 swiper-col">
-            <div class="swiper hero-swiper init-swiper" data-aos="zoom-out" data-aos-delay="100">
+            <div class="swiper hero-swiper init-swiper">
               <script type="application/json" class="swiper-config">
                 {
                   "loop": true,
@@ -278,11 +278,7 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
                     "delay": 5000
                   },
                   "effect": "fade",
-                  "slidesPerView": 1,
-                  "navigation": {
-                    "nextEl": ".swiper-button-next",
-                    "prevEl": ".swiper-button-prev"
-                  }
+                  "slidesPerView": 1
                 }
               </script>
               <div class="swiper-wrapper">
@@ -302,8 +298,6 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
                   </div>
                 </div>
               </div>
-              <div class="swiper-button-next"></div>
-              <div class="swiper-button-prev"></div>
             </div>
 
           </div>
@@ -315,10 +309,10 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
     <!-- About Section -->
     <section id="about" class="about section">
 
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
+      <div class="container">
 
         <div class="row align-items-center gy-4">
-          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="200">
+          <div class="col-lg-6">
             <div class="about-content">
               <h3>Our Spa Journey</h3>
               <p class="fst-italic">At Rica Spa, our journey began with a simple vision — to create a sanctuary where
@@ -345,7 +339,7 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
             </div>
           </div>
 
-          <div class="col-lg-6" data-aos="zoom-in" data-aos-delay="300">
+          <div class="col-lg-6">
             <div class="about-image-wrapper">
               <img src="assets/img/restaurant/head.png" class="img-fluid main-image shadow" alt="Spa Interior">
               <img src="assets/img/restaurant/woman-936549_640.jpg" class="img-fluid accent-image shadow"
@@ -365,12 +359,12 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
     <section id="services" class="menu section">
 
       <!-- Section Title -->
-      <div class="container section-title" data-aos="fade-up">
+      <div class="container section-title">
         <h2>Services</h2>
         <p>Here's a List of Our Services.</p>
       </div><!-- End Section Title -->
 
-      <div class="container" data-aos="fade-up">
+      <div class="container">
 
         <div class="isotope-layout" data-default-filter="*" data-layout="masonry" data-sort="original-order">
 
@@ -381,6 +375,8 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
               <li data-filter=".filter-signature">Signature Spa Rituals</li>
               <li data-filter=".filter-beauty">Beauty & Grooming</li>
               <li data-filter=".filter-quick">Express Treatments</li>
+              <li data-filter=".filter-packages">Packages</li>
+              <li data-filter=".filter-couples">Couples Packages</li>
 
             </ul>
           </div>
@@ -392,7 +388,7 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
               <div class="menu-item d-flex align-items-center gap-4">
                 <img src="assets/img/restaurant/swedish.png" alt="Swedish Massage" class="menu-img img-fluid rounded-3">
                 <div class="menu-content">
-                  <h5>Swedish Massage (1 Hour) <span class="menu-tag">Relaxing</span></h5>
+                  <h5><a href="/treatments/swedish-massage-1-hour" class="stretched-link">Swedish Massage (1 Hour)</a> <span class="menu-tag">Relaxing</span></h5>
                   <p>A gentle full-body massage designed to ease tension, improve circulation, and promote deep
                     relaxation.</p>
                   <div class="price">KES 3,000</div>
@@ -402,11 +398,11 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
             </div>
 
             <div class="col-lg-6 isotope-item filter-relax">
-              <div class="d-flex menu-item align-items-center gap-4">
+              <div class="position-relative d-flex menu-item align-items-center gap-4">
                 <img src="assets/img/restaurant/massage-7452918_640.jpg" alt="Deep Tissue Massage"
                   class="menu-img img-fluid rounded-3">
                 <div class="menu-content">
-                  <h5>Deep Tissue Massage (1 Hour) <span class="menu-tag">Therapeutic</span></h5>
+                  <h5><a href="/treatments/deep-tissue-massage-1-hour" class="stretched-link">Deep Tissue Massage (1 Hour)</a> <span class="menu-tag">Therapeutic</span></h5>
                   <p>Focused pressure targeting deep muscle layers to relieve chronic tension and muscular pain.</p>
                   <div class="price">KES 4,000</div>
 
@@ -415,11 +411,11 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
             </div>
 
             <div class="col-lg-6 isotope-item filter-signature">
-              <div class="d-flex menu-item align-items-center gap-4">
+              <div class="position-relative d-flex menu-item align-items-center gap-4">
                 <img src="assets/img/restaurant/sports2.png" alt="Sports & Thai Massage"
                   class="menu-img img-fluid rounded-3">
                 <div class="menu-content">
-                  <h5>Sports & Thai Massage <span class="menu-tag">Revitalizing</span></h5>
+                  <h5><a href="/treatments/sports-and-thai-massage" class="stretched-link">Sports & Thai Massage</a> <span class="menu-tag">Revitalizing</span></h5>
                   <p>A dynamic blend of stretching and pressure techniques to enhance flexibility and muscle recovery.
                   </p>
                   <div class="price">KES 5,000</div>
@@ -429,10 +425,10 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
             </div>
 
             <div class="col-lg-6 isotope-item filter-signature">
-              <div class="d-flex menu-item align-items-center gap-4">
+              <div class="position-relative d-flex menu-item align-items-center gap-4">
                 <img src="assets/img/restaurant/foam.png" alt="Foam Massage" class="menu-img img-fluid rounded-3">
                 <div class="menu-content">
-                  <h5>Foam Massage (1 Hour) <span class="menu-tag">Refreshing</span></h5>
+                  <h5><a href="/treatments/foam-massage-1-hour" class="stretched-link">Foam Massage (1 Hour)</a> <span class="menu-tag">Refreshing</span></h5>
                   <p>A unique foaming massage that gently cleanses the skin while providing calming body relaxation.</p>
                   <div class="price">KES 4,000</div>
 
@@ -441,11 +437,11 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
             </div>
 
             <div class="col-lg-6 isotope-item filter-signature">
-              <div class="d-flex menu-item align-items-center gap-4">
+              <div class="position-relative d-flex menu-item align-items-center gap-4">
                 <img src="assets/img/restaurant/aromatherapy2.png" alt="Aromatherapy Massage"
                   class="menu-img img-fluid rounded-3">
                 <div class="menu-content">
-                  <h5>Aromatherapy Massage <span class="menu-tag">Calming</span></h5>
+                  <h5><a href="/treatments/aromatherapy-massage" class="stretched-link">Aromatherapy Massage</a> <span class="menu-tag">Calming</span></h5>
                   <p>Essential oils combined with soothing massage techniques to relax the mind and rejuvenate the body.
                   </p>
                   <div class="price">KES 5,000 – 8,000</div>
@@ -455,23 +451,23 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
             </div>
 
             <div class="col-lg-6 isotope-item filter-signature">
-              <div class="d-flex menu-item align-items-center gap-4">
+              <div class="position-relative d-flex menu-item align-items-center gap-4">
                 <img src="assets/img/restaurant/stone.png" alt="Hot Stone Massage" class="menu-img img-fluid rounded-3">
                 <div class="menu-content">
-                  <h5>Hot Stone Massage (90 Minutes) <span class="menu-tag">Deep Relaxation</span></h5>
+                  <h5><a href="/treatments/hot-stone-massage-90-minutes" class="stretched-link">Hot Stone Massage (90 Minutes)</a> <span class="menu-tag">Deep Relaxation</span></h5>
                   <p>Warm stones placed on key points of the body to release stress and promote deep muscle relief.</p>
-                  <div class="price">KES 6,000</div>
+                  <div class="price">KES 7,000</div>
 
                 </div>
               </div>
             </div>
 
             <div class="col-lg-6 isotope-item filter-beauty">
-              <div class="d-flex menu-item align-items-center gap-4">
+              <div class="position-relative d-flex menu-item align-items-center gap-4">
                 <img src="assets/img/restaurant/prenatal2.png" alt="Prenatal Massage"
                   class="menu-img img-fluid rounded-3">
                 <div class="menu-content">
-                  <h5>Prenatal Massage <span class="menu-tag">Gentle Care</span></h5>
+                  <h5><a href="/treatments/prenatal-massage" class="stretched-link">Prenatal Massage</a> <span class="menu-tag">Gentle Care</span></h5>
                   <p>A safe and soothing massage designed to relieve discomfort and promote relaxation during pregnancy.
                   </p>
                   <div class="price">KES 5,000</div>
@@ -481,23 +477,23 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
             </div>
 
             <div class="col-lg-6 isotope-item filter-beauty">
-              <div class="d-flex menu-item align-items-center gap-4">
+              <div class="position-relative d-flex menu-item align-items-center gap-4">
                 <img src="assets/img/restaurant/four.png" alt="Four Hands Massage" class="menu-img img-fluid rounded-3">
                 <div class="menu-content">
-                  <h5>Four Hands Massage <span class="menu-tag">Luxury</span></h5>
+                  <h5><a href="/treatments/four-hands-massage" class="stretched-link">Four Hands Massage</a> <span class="menu-tag">Luxury</span></h5>
                   <p>Two therapists working in harmony to deliver an immersive, deeply relaxing full-body experience.
                   </p>
-                  <div class="price">KES 6,000</div>
+                  <div class="price">KES 8,000</div>
 
                 </div>
               </div>
             </div>
 
             <div class="col-lg-6 isotope-item filter-quick">
-              <div class="d-flex menu-item align-items-center gap-4">
+              <div class="position-relative d-flex menu-item align-items-center gap-4">
                 <img src="assets/img/restaurant/back.png" alt="Back Massage" class="menu-img img-fluid rounded-3">
                 <div class="menu-content">
-                  <h5>Back Massage (30 Minutes) <span class="menu-tag">Quick Relief</span></h5>
+                  <h5><a href="/treatments/back-massage-30-minutes" class="stretched-link">Back Massage (30 Minutes)</a> <span class="menu-tag">Quick Relief</span></h5>
                   <p>Targeted massage focusing on the back to ease tension and muscle stiffness.</p>
                   <div class="price">KES 2,500</div>
                 </div>
@@ -505,10 +501,10 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
             </div>
 
             <div class="col-lg-6 isotope-item filter-quick">
-              <div class="d-flex menu-item align-items-center gap-4">
+              <div class="position-relative d-flex menu-item align-items-center gap-4">
                 <img src="assets/img/restaurant/foot.png" alt="Foot Massage" class="menu-img img-fluid rounded-3">
                 <div class="menu-content">
-                  <h5>Foot Massage (20 Minutes) <span class="menu-tag">Reflexology</span></h5>
+                  <h5><a href="/treatments/foot-massage-20-minutes" class="stretched-link">Foot Massage (20 Minutes)</a> <span class="menu-tag">Reflexology</span></h5>
                   <p>Stimulates pressure points on the feet to promote relaxation throughout the body.</p>
                   <div class="price">KES 2,000</div>
                 </div>
@@ -516,10 +512,10 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
             </div>
 
             <div class="col-lg-6 isotope-item filter-quick">
-              <div class="d-flex menu-item align-items-center gap-4">
+              <div class="position-relative d-flex menu-item align-items-center gap-4">
                 <img src="assets/img/restaurant/head.png" alt="Head Massage" class="menu-img img-fluid rounded-3">
                 <div class="menu-content">
-                  <h5>Head Massage (20 Minutes) <span class="menu-tag">Stress Relief</span></h5>
+                  <h5><a href="/treatments/head-massage-20-minutes" class="stretched-link">Head Massage (20 Minutes)</a> <span class="menu-tag">Stress Relief</span></h5>
                   <p>Relieves tension around the scalp, neck, and shoulders for instant relaxation.</p>
                   <div class="price">KES 2,000</div>
                 </div>
@@ -527,12 +523,213 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
             </div>
 
             <div class="col-lg-6 isotope-item filter-quick">
-              <div class="d-flex menu-item align-items-center gap-4">
+              <div class="position-relative d-flex menu-item align-items-center gap-4">
                 <img src="assets/img/restaurant/steambath2.png" alt="Steam Bath" class="menu-img img-fluid rounded-3">
                 <div class="menu-content">
-                  <h5>Steam Bath <span class="menu-tag">Detox</span></h5>
+                  <h5><a href="/treatments/steam-bath" class="stretched-link">Steam Bath</a> <span class="menu-tag">Detox</span></h5>
                   <p>A cleansing steam session to open pores, relax muscles, and refresh the body.</p>
                   <div class="price">KES 2,000</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-6 isotope-item filter-relax">
+              <div class="position-relative d-flex menu-item align-items-center gap-4">
+                <img src="/assets/img/restaurant/massage-therapy-1584711_640.jpg" alt="" class="menu-img img-fluid rounded-3" loading="lazy">
+                <div class="menu-content">
+                  <h5><a href="/treatments/shiatsu-massage" class="stretched-link">Shiatsu Massage</a></h5>
+                  <p>A pressure-point massage.</p>
+                  <div class="price">KES 5,000</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-6 isotope-item filter-relax">
+              <div class="position-relative d-flex menu-item align-items-center gap-4">
+                <img src="/assets/img/restaurant/massage-7452918_640.jpg" alt="" class="menu-img img-fluid rounded-3" loading="lazy">
+                <div class="menu-content">
+                  <h5><a href="/treatments/holistic-massage" class="stretched-link">Holistic Massage</a></h5>
+                  <p>A full-body massage focused on relaxation.</p>
+                  <div class="price">KES 5,000</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-6 isotope-item filter-quick">
+              <div class="position-relative d-flex menu-item align-items-center gap-4">
+                <img src="/catalog-images/foot-massage.png" alt="" class="menu-img img-fluid rounded-3" loading="lazy">
+                <div class="menu-content">
+                  <h5><a href="/treatments/reflexology" class="stretched-link">Reflexology</a></h5>
+                  <p>A treatment focused on pressure points in the feet.</p>
+                  <div class="price">KES 3,000</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-6 isotope-item filter-beauty">
+              <div class="position-relative d-flex menu-item align-items-center gap-4">
+                <img src="/catalog-images/manicure.png" alt="" class="menu-img img-fluid rounded-3" loading="lazy">
+                <div class="menu-content">
+                  <h5><a href="/treatments/manicure" class="stretched-link">Manicure</a></h5>
+                  <p>Care for hands and nails.</p>
+                  <div class="price">KES 1,500</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-6 isotope-item filter-beauty">
+              <div class="position-relative d-flex menu-item align-items-center gap-4">
+                <img src="/catalog-images/pedicure.png" alt="" class="menu-img img-fluid rounded-3" loading="lazy">
+                <div class="menu-content">
+                  <h5><a href="/treatments/pedicure" class="stretched-link">Pedicure</a></h5>
+                  <p>Care for feet and nails.</p>
+                  <div class="price">KES 2,000</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-6 isotope-item filter-beauty">
+              <div class="position-relative d-flex menu-item align-items-center gap-4">
+                <img src="/catalog-images/facial.png" alt="" class="menu-img img-fluid rounded-3" loading="lazy">
+                <div class="menu-content">
+                  <h5><a href="/treatments/facial-treatment" class="stretched-link">Facial Treatment</a></h5>
+                  <p>Facial care tailored to your skin.</p>
+                  <div class="price">From KES 4,000 &ndash; 6,000</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-6 isotope-item filter-beauty">
+              <div class="position-relative d-flex menu-item align-items-center gap-4">
+                <img src="/catalog-images/waxing-treatment.png" alt="" class="menu-img img-fluid rounded-3" loading="lazy">
+                <div class="menu-content">
+                  <h5><a href="/treatments/waxing-treatment" class="stretched-link">Waxing Treatment</a></h5>
+                  <p>Waxing for your selected area.</p>
+                  <div class="price">From KES 3,000</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-6 isotope-item filter-beauty">
+              <div class="position-relative d-flex menu-item align-items-center gap-4">
+                <img src="/catalog-images/shaving.png" alt="" class="menu-img img-fluid rounded-3" loading="lazy">
+                <div class="menu-content">
+                  <h5><a href="/treatments/shaving-veet-or-gillette" class="stretched-link">Shaving (Veet or Gillette)</a></h5>
+                  <p>Choose Veet or Gillette.</p>
+                  <div class="price">KES 2,000</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-6 isotope-item filter-packages">
+              <div class="position-relative d-flex menu-item align-items-center gap-4">
+                <img src="/catalog-images/massage-scrub.png" alt="" class="menu-img img-fluid rounded-3" loading="lazy">
+                <div class="menu-content">
+                  <h5><a href="/treatments/swedish-massage-and-body-scrub" class="stretched-link">Swedish Massage &amp; Body Scrub</a> <span class="menu-tag">Spa Package</span></h5>
+                  <div class="price">KES 6,000</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-6 isotope-item filter-packages">
+              <div class="position-relative d-flex menu-item align-items-center gap-4">
+                <img src="/catalog-images/massage-body-scrub-steam-bath.png" alt="" class="menu-img img-fluid rounded-3" loading="lazy">
+                <div class="menu-content">
+                  <h5><a href="/treatments/swedish-massage-body-scrub-and-steam-bath" class="stretched-link">Swedish Massage, Body Scrub &amp; Steam Bath</a> <span class="menu-tag">Spa / Clean Chic</span></h5>
+                  <div class="price">KES 7,000</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-6 isotope-item filter-packages">
+              <div class="position-relative d-flex menu-item align-items-center gap-4">
+                <img src="/catalog-images/hydrotherapy.png" alt="" class="menu-img img-fluid rounded-3" loading="lazy">
+                <div class="menu-content">
+                  <h5><a href="/treatments/hydrotherapy" class="stretched-link">Hydrotherapy</a> <span class="menu-tag">Spa Package</span></h5>
+                  <p>Full-body massage, steam bath, and body cleansing.</p>
+                  <div class="price">KES 10,000</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-6 isotope-item filter-packages">
+              <div class="position-relative d-flex menu-item align-items-center gap-4">
+                <img src="/catalog-images/moroccan-bath-hammam-massage.png" alt="" class="menu-img img-fluid rounded-3" loading="lazy">
+                <div class="menu-content">
+                  <h5><a href="/treatments/moroccan-bath-ritual" class="stretched-link">Moroccan Bath Ritual</a> <span class="menu-tag">Spa Package</span></h5>
+                  <p>Full-body massage, body scrub, steam bath, full-body exfoliation with black soap, foot scrub, and body cleansing.</p>
+                  <div class="price">KES 12,000</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-6 isotope-item filter-packages">
+              <div class="position-relative d-flex menu-item align-items-center gap-4">
+                <img src="/catalog-images/massage-scrub-steam-bath-facial.png" alt="" class="menu-img img-fluid rounded-3" loading="lazy">
+                <div class="menu-content">
+                  <h5><a href="/treatments/swedish-massage-body-scrub-steam-bath-and-facial" class="stretched-link">Swedish Massage, Body Scrub, Steam Bath &amp; Facial</a> <span class="menu-tag">Clean Chic</span></h5>
+                  <div class="price">KES 10,000</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-6 isotope-item filter-packages">
+              <div class="position-relative d-flex menu-item align-items-center gap-4">
+                <img src="/catalog-images/massage-scrub-steam-bath-facial-waxing.png" alt="" class="menu-img img-fluid rounded-3" loading="lazy">
+                <div class="menu-content">
+                  <h5><a href="/treatments/swedish-massage-body-scrub-steam-bath-facial-and-waxing" class="stretched-link">Swedish Massage, Body Scrub, Steam Bath, Facial &amp; Waxing</a> <span class="menu-tag">Clean Chic</span></h5>
+                  <div class="price">KES 13,000</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-6 isotope-item filter-packages">
+              <div class="position-relative d-flex menu-item align-items-center gap-4">
+                <img src="/catalog-images/massage-scrub-steam-bath-mani-pedi.png" alt="" class="menu-img img-fluid rounded-3" loading="lazy">
+                <div class="menu-content">
+                  <h5><a href="/treatments/swedish-massage-body-scrub-steam-bath-manicure-and-pedicure" class="stretched-link">Swedish Massage, Body Scrub, Steam Bath, Manicure &amp; Pedicure</a> <span class="menu-tag">Clean Chic</span></h5>
+                  <div class="price">KES 12,000</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-6 isotope-item filter-packages filter-couples">
+              <div class="position-relative d-flex menu-item align-items-center gap-4">
+                <img src="/catalog-images/massage-body-scrub-steam-bath.png" alt="" class="menu-img img-fluid rounded-3" loading="lazy">
+                <div class="menu-content">
+                  <h5><a href="/treatments/couples-swedish-massage-body-scrub-and-steam-bath" class="stretched-link">Couples Swedish Massage, Body Scrub &amp; Steam Bath</a> <span class="menu-tag">For Two</span></h5>
+                  <div class="price">KES 14,000</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-6 isotope-item filter-packages filter-couples">
+              <div class="position-relative d-flex menu-item align-items-center gap-4">
+                <img src="/catalog-images/deep-tissue-massage.png" alt="" class="menu-img img-fluid rounded-3" loading="lazy">
+                <div class="menu-content">
+                  <h5><a href="/treatments/couples-deep-tissue-massage-body-scrub-and-steam-bath" class="stretched-link">Couples Deep Tissue Massage, Body Scrub &amp; Steam Bath</a> <span class="menu-tag">For Two</span></h5>
+                  <div class="price">KES 16,000</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-6 isotope-item filter-packages filter-couples">
+              <div class="position-relative d-flex menu-item align-items-center gap-4">
+                <img src="/catalog-images/aromatherapy-massage.png" alt="" class="menu-img img-fluid rounded-3" loading="lazy">
+                <div class="menu-content">
+                  <h5><a href="/treatments/couples-aromatherapy-massage-body-scrub-and-steam-bath" class="stretched-link">Couples Aromatherapy Massage, Body Scrub &amp; Steam Bath</a> <span class="menu-tag">For Two</span></h5>
+                  <div class="price">KES 18,000</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-6 isotope-item filter-packages filter-couples">
+              <div class="position-relative d-flex menu-item align-items-center gap-4">
+                <img src="/catalog-images/moroccan-bath.png" alt="" class="menu-img img-fluid rounded-3" loading="lazy">
+                <div class="menu-content">
+                  <h5><a href="/treatments/couples-moroccan-bath" class="stretched-link">Couples Moroccan Bath</a> <span class="menu-tag">For Two</span></h5>
+                  <p>Full-body massage, body scrub, steam bath, full-body exfoliation with Moroccan soap, and body cleansing.</p>
+                  <div class="price">KES 20,000</div>
                 </div>
               </div>
             </div>
@@ -541,56 +738,86 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
 
         </div>
 
-        <div class="text-center mt-5" data-aos="fade-up">
-          <a href="#" class="download-menu">
+        <div class="text-center mt-4" data-menu-more hidden><button type="button" class="btn btn-outline-secondary">See more services</button></div>
+
+        <div class="text-center mt-5">
+          <a href="/assets/ricaspa-menu.pdf" class="download-menu" download="Rica-Spa-Menu.pdf">
             <i class="bi bi-file-earmark-pdf"></i> Download Full Menu
           </a>
         </div>
 
-        <!-- Chef's Specials -->
-        <div class="col-12 mt-5" data-aos="fade-up">
+        <!-- Our Specials -->
+        <div class="col-12 mt-5">
           <div class="specials-badge">
             <span><i class="bi bi-award"></i> Our Specials</span>
           </div>
           <div class="specials-container">
             <div class="row g-4">
 
-              <!-- Special 1 -->
               <div class="col-md-6">
                 <div class="menu-item special-item">
                   <div class="menu-item-img">
-                    <img src="assets/img/restaurant/moroccan3.png" alt="Moroccan Bath Ritual" class="img-fluid">
+                    <img src="/assets/img/restaurant/moroccan3.png" alt="" class="img-fluid" loading="lazy">
                     <div class="menu-item-badges">
-                      <span class="badge-special">Signature</span>
-                      <span class="badge-vegan">Natural</span>
+                      <span class="badge-special">Signature Ritual</span>
+                      <span class="badge-vegan">Black Soap</span>
                     </div>
                   </div>
                   <div class="menu-item-content">
-                    <h4>Morroccan Bath Ritual</h4>
-                    <p>An authentic full-body cleansing experience featuring steam therapy, black soap exfoliation, body
-                      scrub,
-                      and deep relaxation massage.</p>
+                    <h4><a href="/treatments/moroccan-bath-ritual">Moroccan Bath Ritual</a></h4>
+                    <p>Full-body massage, body scrub, steam bath, full-body exfoliation with black soap, foot scrub, and body cleansing.</p>
                     <div class="menu-item-price">KES 12,000</div>
                   </div>
                 </div>
               </div>
 
-              <!-- Special 2 -->
               <div class="col-md-6">
                 <div class="menu-item special-item">
                   <div class="menu-item-img">
-                    <img src="assets/img/restaurant/sports2.png" alt="Four Hands Massage" class="img-fluid">
+                    <img src="/catalog-images/hydrotherapy.png" alt="" class="img-fluid" loading="lazy">
                     <div class="menu-item-badges">
-                      <span class="badge-special">Luxury</span>
-                      <span class="badge-spicy">Intense</span>
+                      <span class="badge-special">Spa Ritual</span>
+                      <span class="badge-vegan">Steam Bath</span>
                     </div>
                   </div>
                   <div class="menu-item-content">
-                    <h4>Four Hands Massage</h4>
-                    <p>A deeply immersive massage performed by two therapists simultaneously, designed to melt stress
-                      and deliver
-                      ultimate body relaxation.</p>
-                    <div class="menu-item-price">KES 6,000</div>
+                    <h4><a href="/treatments/hydrotherapy">Hydrotherapy</a></h4>
+                    <p>Full-body massage, steam bath, and body cleansing.</p>
+                    <div class="menu-item-price">KES 10,000</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <div class="menu-item special-item">
+                  <div class="menu-item-img">
+                    <img src="/catalog-images/massage-scrub-steam-bath-facial-waxing.png" alt="" class="img-fluid" loading="lazy">
+                    <div class="menu-item-badges">
+                      <span class="badge-special">Clean Chic</span>
+                      <span class="badge-spicy">Facial &amp; Waxing</span>
+                    </div>
+                  </div>
+                  <div class="menu-item-content">
+                    <h4><a href="/treatments/swedish-massage-body-scrub-steam-bath-facial-and-waxing">Clean Chic with Facial &amp; Waxing</a></h4>
+                    <p>Swedish massage, body scrub, steam bath, facial, and waxing.</p>
+                    <div class="menu-item-price">KES 13,000</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <div class="menu-item special-item">
+                  <div class="menu-item-img">
+                    <img src="/catalog-images/moroccan-bath.png" alt="" class="img-fluid" loading="lazy">
+                    <div class="menu-item-badges">
+                      <span class="badge-special">For Two</span>
+                      <span class="badge-spicy">Moroccan Soap</span>
+                    </div>
+                  </div>
+                  <div class="menu-item-content">
+                    <h4><a href="/treatments/couples-moroccan-bath">Couples Moroccan Bath</a></h4>
+                    <p>Full-body massage, body scrub, steam bath, full-body exfoliation with Moroccan soap, and body cleansing.</p>
+                    <div class="menu-item-price">KES 20,000</div>
                   </div>
                 </div>
               </div>
@@ -608,12 +835,13 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
     <section id="testimonials" class="testimonials section">
 
       <!-- Section Title -->
-      <div class="container section-title" data-aos="fade-up">
+      <div class="container section-title">
         <h2>Testimonials</h2>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Rica+Spa+Reliable+Towers+Westlands">See reviews on Google Maps</a>
         <p>Client Testimonials</p>
       </div><!-- End Section Title -->
 
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
+      <div class="container">
 
         <div class="swiper init-swiper">
           <script type="application/json" class="swiper-config">
@@ -751,10 +979,10 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
 
     <section id="book-a-session" class="book-a-table section">
 
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
+      <div class="container">
 
         <div class="row gy-5 mb-5">
-          <div class="col-lg-6" data-aos="fade-right" data-aos-delay="200">
+          <div class="col-lg-6">
             <div class="reservation-info">
               <div class="text-content">
                 <h3>Book a session</h3>
@@ -767,8 +995,8 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
                     <i class="bi bi-clock"></i>
                     <div>
                       <h5>Opening Hours</h5>
-                      <p>Monday - Friday: 08:00 AM - 11:30 PM<br>
-                        Saturday - Sunday: 08:00 AM - 11:30 PM</p>
+                      <p>Monday - Friday: 08:00&ndash;00:00<br>
+                        Saturday - Sunday: 08:00&ndash;00:00</p>
                     </div>
                   </div>
 
@@ -795,7 +1023,7 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
             </div>
           </div>
 
-          <div class="col-lg-6" data-aos="fade-left" data-aos-delay="300">
+          <div class="col-lg-6">
             <div class="reservation-image">
               <img src="assets/img/restaurant/booking2.png" alt="Rica Spa reception and booking desk" class="img-fluid rounded">
             </div>
@@ -803,14 +1031,14 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
         </div>
 
         <div class="row">
-          <div class="col-12" data-aos="fade-up" data-aos-delay="400">
+          <div class="col-12">
             <div class="reservation-form-wrapper">
               <div class="form-header">
                 <h3>Book A Session</h3>
                 <p>Please fill the form below to make a reservation</p>
               </div>
 
-              <form action="/api/book-session" method="post" role="form" class="php-email-form mt-4">
+              <form style="scroll-margin-top: 6rem" id="reservation-form" action="/api/book-session" method="post" role="form" class="php-email-form mt-4">
                 <div class="row gy-4">
                   <div class="col-lg-4 form-group">
                     <input type="text" name="name" class="form-control" placeholder="Your Name" required="">
@@ -837,6 +1065,24 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
                       <option value="Head Massage (20 Minutes)">Head Massage (20 Minutes)</option>
                       <option value="Steam Bath">Steam Bath</option>
                       <option value="Moroccan Bath Ritual">Moroccan Bath Ritual</option>
+                      <option value="Shiatsu Massage">Shiatsu Massage</option>
+                      <option value="Holistic Massage">Holistic Massage</option>
+                      <option value="Swedish Massage &amp; Body Scrub">Swedish Massage &amp; Body Scrub</option>
+                      <option value="Swedish Massage, Body Scrub &amp; Steam Bath">Swedish Massage, Body Scrub &amp; Steam Bath</option>
+                      <option value="Hydrotherapy">Hydrotherapy</option>
+                      <option value="Swedish Massage, Body Scrub, Steam Bath &amp; Facial">Swedish Massage, Body Scrub, Steam Bath &amp; Facial</option>
+                      <option value="Swedish Massage, Body Scrub, Steam Bath, Facial &amp; Waxing">Swedish Massage, Body Scrub, Steam Bath, Facial &amp; Waxing</option>
+                      <option value="Swedish Massage, Body Scrub, Steam Bath, Manicure &amp; Pedicure">Swedish Massage, Body Scrub, Steam Bath, Manicure &amp; Pedicure</option>
+                      <option value="Couples Swedish Massage, Body Scrub &amp; Steam Bath">Couples Swedish Massage, Body Scrub &amp; Steam Bath</option>
+                      <option value="Couples Deep Tissue Massage, Body Scrub &amp; Steam Bath">Couples Deep Tissue Massage, Body Scrub &amp; Steam Bath</option>
+                      <option value="Couples Aromatherapy Massage, Body Scrub &amp; Steam Bath">Couples Aromatherapy Massage, Body Scrub &amp; Steam Bath</option>
+                      <option value="Couples Moroccan Bath">Couples Moroccan Bath</option>
+                      <option value="Reflexology">Reflexology</option>
+                      <option value="Manicure">Manicure</option>
+                      <option value="Pedicure">Pedicure</option>
+                      <option value="Facial Treatment">Facial Treatment</option>
+                      <option value="Waxing Treatment">Waxing Treatment</option>
+                      <option value="Shaving (Veet or Gillette)">Shaving (Veet or Gillette)</option>
                       <option value="Not sure yet">Not sure yet — advise me</option>
                     </select>
                   </div>
@@ -844,7 +1090,7 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
                     <input type="date" name="date" class="form-control" placeholder="Date" required="">
                   </div>
                   <div class="col-lg-4 form-group">
-                    <input type="time" class="form-control" name="time" id="time" placeholder="Time" required="">
+                    <select class="form-select" name="time" id="time" required aria-label="Preferred start time in Nairobi"><option value="">Select a date first</option></select>
                   </div>
 
                   <div class="form-group mt-4">
@@ -866,6 +1112,7 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
                 <div class="my-3">
                   <div class="loading">Loading</div>
                   <div class="error-message"></div>
+        <a class="booking-whatsapp-link" data-booking-whatsapp href="https://wa.me/254703274416" hidden><i class="bi bi-whatsapp" aria-hidden="true"></i> Book via WhatsApp</a>
                   <div class="sent-message">Your booking request was sent. We will call back or send an Email to confirm
                     your reservation. Thank you!</div>
                 </div>
@@ -885,15 +1132,15 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
     <section id="location" class="location section">
 
       <!-- Section Title -->
-      <div class="container section-title" data-aos="fade-up">
+      <div class="container section-title">
         <h2>Location</h2>
         <p>Visit us Today</p>
       </div><!-- End Section Title -->
 
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
+      <div class="container">
 
         <div class="row g-4">
-          <div class="col-lg-6" data-aos="fade-right" data-aos-delay="200">
+          <div class="col-lg-6">
             <div class="map-container">
               <iframe
                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3988.8437729429943!2d36.80733844037248!3d-1.2664014356120672!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x182f170064773aaf%3A0xc5a847810bf7efd8!2sRICA%20SPA!5e0!3m2!1sen!2ske!4v1769513170605!5m2!1sen!2ske"
@@ -902,14 +1149,14 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
             </div>
           </div>
 
-          <div class="col-lg-6" data-aos="fade-left" data-aos-delay="200">
+          <div class="col-lg-6">
             <div class="info-container">
               <div class="section-header">
                 <h2>Find Us</h2>
                 <p>Visit Us Today</p>
               </div>
 
-              <div class="info-card" data-aos="fade-up" data-aos-delay="300">
+              <div class="info-card">
                 <div class="info-icon">
                   <i class="bi bi-geo-alt"></i>
                 </div>
@@ -919,7 +1166,7 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
                 </div>
               </div>
 
-              <div class="info-card" data-aos="fade-up" data-aos-delay="400">
+              <div class="info-card">
                 <div class="info-icon">
                   <i class="bi bi-telephone"></i>
                 </div>
@@ -930,7 +1177,7 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
                 </div>
               </div>
 
-              <div class="info-card" data-aos="fade-up" data-aos-delay="500">
+              <div class="info-card">
                 <div class="info-icon">
                   <i class="bi bi-clock"></i>
                 </div>
@@ -938,17 +1185,17 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
                   <h3>Hours</h3>
                   <div class="hours-grid">
                     <div class="day">Monday - Friday</div>
-                    <div class="time">08:00 AM - 11:30 PM</div>
+                    <div class="time">08:00&ndash;00:00</div>
 
 
                     <div class="day">Sunday - Saturday</div>
-                    <div class="time">08:00 AM - 11:30 PM</div>
+                    <div class="time">08:00&ndash;00:00</div>
 
                   </div>
                 </div>
               </div>
 
-              <div class="cta-wrapper" data-aos="fade-up" data-aos-delay="600">
+              <div class="cta-wrapper">
                 <a href="https://wa.me/254703274416?text=Hey!%20I%20saw%20your%20website%2C%20I%27d%20like%20to%20book%20a%20session%2C%20what%27s%20available%3F"
                   class="btn-book">Whatsapp Us</a>
                 <a href="tel:+254703274416" class="btn-contact">Book by Call</a>
@@ -963,31 +1210,31 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
 
     <section id="packages" class="events section">
 
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
+      <div class="container">
 
-        <div class="intro-text text-center mb-5" data-aos="fade-up" data-aos-delay="150">
+        <div class="intro-text text-center mb-5">
           <h2>Your Escape into Calm & Care</h2>
           <p>Book your session today and let us create a personalized wellness experience tailored to your needs.</p>
         </div>
 
 
 
-        <div class="gallery-showcase" data-aos="fade-up" data-aos-delay="150">
+        <div class="gallery-showcase">
           <div class="row g-3">
             <div class="col-lg-8">
-              <div class="main-image" data-aos="zoom-in" data-aos-delay="200">
+              <div class="main-image">
                 <img src="assets/img/restaurant/massage-therapy-1584711_640.jpg" alt="Event Space" class="img-fluid">
               </div>
             </div>
             <div class="col-lg-4">
               <div class="row g-3">
                 <div class="col-lg-12 col-md-6">
-                  <div class="gallery-item" data-aos="zoom-in" data-aos-delay="250">
+                  <div class="gallery-item">
                     <img src="assets/img/restaurant/spa-2652009_1280.jpg" alt="Event" class="img-fluid">
                   </div>
                 </div>
                 <div class="col-lg-12 col-md-6">
-                  <div class="gallery-item" data-aos="zoom-in" data-aos-delay="300">
+                  <div class="gallery-item">
                     <img src="assets/img/restaurant/physio-1778029_1280.jpg" alt="Event" class="img-fluid">
                   </div>
                 </div>
@@ -996,7 +1243,7 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
           </div>
         </div>
 
-        <div class="event-cta" data-aos="fade-up" data-aos-delay="200">
+        <div class="event-cta">
           <div class="row align-items-center">
             <div class="col-lg-8">
               <h3>Planning a Special Pampering Experience?</h3>
@@ -1005,7 +1252,7 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
                 Get in touch with us today and let’s design the perfect relaxation experience for you.</p>
             </div>
             <div class="col-lg-4 text-lg-end">
-              <a href="#book-a-session" class="btn-reserve">Reserve a Session</a>
+              <a href="/experience/" class="btn-reserve">Plan an Experience</a>
             </div>
           </div>
         </div>
@@ -1020,16 +1267,16 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
     <section id="contact" class="contact section">
 
       <!-- Section Title -->
-      <div class="container section-title" data-aos="fade-up">
+      <div class="container section-title">
         <h2>Contact</h2>
         <p>Book an Appointment</p>
       </div><!-- End Section Title -->
 
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
+      <div class="container">
 
         <!-- Contact Info Boxes -->
         <div class="row gy-4 mb-5">
-          <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+          <div class="col-lg-4">
             <div class="contact-info-box">
               <div class="icon-box">
                 <i class="bi bi-geo-alt"></i>
@@ -1041,7 +1288,7 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
             </div>
           </div>
 
-          <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+          <div class="col-lg-4">
             <div class="contact-info-box">
               <div class="icon-box">
                 <i class="bi bi-envelope"></i>
@@ -1054,15 +1301,15 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
             </div>
           </div>
 
-          <div class="col-lg-4" data-aos="fade-up" data-aos-delay="300">
+          <div class="col-lg-4">
             <div class="contact-info-box">
               <div class="icon-box">
                 <i class="bi bi-headset"></i>
               </div>
               <div class="info-content">
                 <h4>Hours of Operation</h4>
-                <p>Mon-Fri: 08:00 AM - 11:00 PM</p>
-                <p>Sat - Sun: 08:00 AM - 11:30 PM</p>
+                <p>Mon-Fri: 08:00&ndash;00:00</p>
+                <p>Sat - Sun: 08:00&ndash;00:00</p>
               </div>
             </div>
           </div>
@@ -1071,7 +1318,7 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
       </div>
 
       <!-- Google Maps (Full Width) -->
-      <div class="map-section" data-aos="fade-up" data-aos-delay="200">
+      <div class="map-section">
         <iframe
           src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3988.8437729429943!2d36.80733844037248!3d-1.2664014356120672!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x182f170064773aaf%3A0xc5a847810bf7efd8!2sRICA%20SPA!5e0!3m2!1sen!2ske!4v1769513170605!5m2!1sen!2ske"
           width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
@@ -1080,7 +1327,7 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
 
       <!-- Contact Form Section (Overlapping) -->
       <div class="container form-container-overlap">
-        <div class="row justify-content-center" data-aos="fade-up" data-aos-delay="300">
+        <div class="row justify-content-center">
           <div class="col-lg-10">
             <div class="contact-form-wrapper">
               <h2 class="text-center mb-4">Get in Touch</h2>
@@ -1169,7 +1416,7 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
             <a href="https://www.facebook.com/profile.php?id=61554626265979" target="_blank"><i
                 class="bi bi-facebook"></i></a>
             <a href="https://www.instagram.com/beauty.spa.rica/" target="_blank"><i class="bi bi-instagram"></i></a>
-            <a href="#"><i class="bi bi-linkedin"></i></a>
+            <a href="https://wa.me/254703274416" aria-label="Rica Spa on WhatsApp"><i class="bi bi-whatsapp"></i></a>
 
           </div>
         </div>
@@ -1180,6 +1427,7 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
             <li><a href="#">Home</a></li>
             <li><a href="#">About us</a></li>
             <li><a href="#">Services</a></li>
+            <li><a href="/journal/">Journal</a></li>
             <li><a href="#">Terms of service</a></li>
             <li><a href="#">Privacy policy</a></li>
           </ul>
@@ -1215,33 +1463,27 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
       </div>
     </div>
 
-    <div class="container pb-3" data-app-install hidden>
-      <button class="btn btn-outline-light" type="button" aria-controls="app-install-help" aria-expanded="false">Install Rica Spa</button>
-      <p id="app-install-help" class="mt-2 mb-0" aria-live="polite" hidden></p>
-    </div>
   </footer>
 
-  <!-- Scroll Top -->
-  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i
-      class="bi bi-arrow-up-short"></i></a>
 
   <!-- Preloader -->
   <div id="preloader"></div>
 
   <!-- Vendor JS Files -->
   <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/vendor/php-email-form/validate.js"></script>
+  <script src="assets/vendor/php-email-form/validate.js?v=2"></script>
   <script src="assets/js/ads-conversions.js"></script>
-  <script src="assets/vendor/aos/aos.js"></script>
   <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
   <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
   <script src="assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
   <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
 
   <!-- Main JS File -->
-  <script src="assets/js/main.js"></script>
-  <script src="assets/js/booking-datetime.js"></script>
+  <script src="assets/js/main.js?v=3"></script>
+  <script type="module" src="/assets/js/booking-datetime.js?v=3"></script>
 
+  <script src="/assets/js/customer-site.js" defer></script>
+  <script src="/assets/js/conferbot.js?v=4" defer></script>
 </body>
 
 </html>

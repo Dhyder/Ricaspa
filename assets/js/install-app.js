@@ -47,7 +47,7 @@
   refresh();
 
   if ("serviceWorker" in navigator) {
-    navigator.serviceWorker.register("/sw.js").catch((error) => {
+    navigator.serviceWorker.register("/mobile/sw.js").catch((error) => {
       console.warn("Rica Spa offline page could not be registered", error);
     });
   }

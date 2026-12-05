@@ -1,0 +1,29 @@
+
+:root { color: #173d31; background: #f6f3ec; font: 1rem/1.55 system-ui, sans-serif; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+[hidden] { display: none !important; }
+a { color: inherit; text-underline-offset: .18em; }
+.rica-top { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; justify-content: space-between; align-items: center; padding: 1rem max(5vw, 1rem); background: #173d31; color: white; }
+.rica-top > a { text-decoration: none; font: bold 1.45rem Georgia, serif; }
+nav { display: flex; gap: 1rem; flex-wrap: wrap; }
+.rica-content { width: min(100% - 2rem, 62rem); margin: 2rem auto 3rem; }
+.rica-panel { padding: clamp(1rem, 4vw, 2.5rem); background: #fffdf8; border: 1px solid #e0d8c9; border-radius: 1.1rem; margin-block: 1rem; }
+h1, h2 { font-family: Georgia, serif; line-height: 1.12; }
+h1 { font-size: clamp(2rem, 7vw, 3.65rem); margin: .25rem 0 1rem; }
+h2 { font-size: 1.5rem; }
+.rica-button { display: inline-block; padding: .75rem 1rem; border: 1px solid #173d31; border-radius: .65rem; background: #173d31; color: white; text-decoration: none; font: inherit; cursor: pointer; }
+.rica-cover { display: block; width: 100%; max-height: 28rem; object-fit: cover; border-radius: 1rem; }
+.rica-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .85rem; }
+.rica-tile { display: block; padding: 1rem; background: #fffdf8; border: 1px solid #d6c8b1; border-radius: .8rem; font-weight: 650; }
+.rica-mobile .rica-content { max-width: 36rem; margin-bottom: 7rem; }
+.rica-mobile .rica-dock { position: fixed; bottom: 0; inset-inline: 0; justify-content: space-evenly; gap: .25rem; padding: .9rem .25rem max(.9rem,env(safe-area-inset-bottom)); background: #173d31; color: white; }
+.rica-mobile .rica-dock a { font-size: .9rem; }
+label { display: block; margin: 1rem 0; } select { display: block; font: inherit; max-width: 100%; padding: .55rem; }
+.rica-find { padding-left: 1.2rem; }
+.rica-find li { margin-block: .6rem; }
+
+
+
+
+.rica-content a[href^="/"], .rica-top a[href^="/"] { text-decoration: none; }

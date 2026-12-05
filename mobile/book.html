@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#173d31">
+  <title>Request a reservation | Rica Spa</title>
+  <link rel="apple-touch-icon" href="/icons/icon-180.png">
+  <link rel="icon" href="/assets/img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&amp;family=Poppins:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="/assets/vendor/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="/assets/vendor/bootstrap-icons/bootstrap-icons.css">
+  <link rel="stylesheet" href="/assets/css/appkart-salon.css">
+  <link rel="stylesheet" href="/assets/css/rica-salon-theme.css?v=14">
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+</head>
+<body class="salon lato-font salon-treatment salon-booking">
+  <header class="salon-main-header shop rica-guest-header">
+    <div class="custom-container rica-guest-bar">
+      <a class="rica-guest-icon" href="/mobile/" aria-label="Back to Rica Spa home"><i class="bi bi-arrow-left" aria-hidden="true"></i></a>
+      <div class="rica-guest-brand"><img src="/assets/img/logo.png" alt="" width="30" height="30"><span>Reservations</span></div>
+      <a class="rica-guest-icon rica-help-glow" href="/front-desk/" aria-label="Open Rica Concierge"><i class="bi bi-question-lg" aria-hidden="true"></i></a>
+    </div>
+  </header>
+  <main class="custom-container2">
+    <section class="rica-festive-banner rica-reservation-banner" aria-labelledby="reservation-title">
+      <img src="/assets/img/restaurant/booking.png" alt="">
+      <div class="rica-festive-copy">
+        <h1 id="reservation-title">Reserve your visit</h1>
+        <p>We'll confirm your preferred time.</p>
+      </div>
+      <span class="rica-festive-sparkles" aria-hidden="true">&#10022; <small>&#10023;</small></span>
+    </section>
+    <section class="salon-shop-details-section">
+      <form action="/api/book-session" class="php-email-form salon-auth-form mobile-booking-form" id="reservation-form" method="post">
+        <div class="booking-flow-head">
+          <p class="booking-progress" data-booking-progress aria-live="polite" hidden></p>
+          <progress class="guest-flow-meter" max="2" value="1" aria-label="Reservation progress" hidden></progress>
+        </div>
+        <details class="rica-checkout-summary" data-checkout-summary hidden>
+          <summary>
+            <img width="32" height="32" alt="" hidden>
+            <span><strong data-summary-title></strong><small data-summary-price></small></span>
+            <i class="bi bi-chevron-down" aria-hidden="true"></i>
+          </summary>
+          <p data-summary-description></p>
+        </details>
+        <fieldset class="booking-step" data-booking-step="visit">
+          <legend tabindex="-1">Your visit</legend>
+          <div class="salon-form-fields">
+            <div class="form-group">
+<label for="mobile-book-service">
+    Treatment (optional)
+   </label>
+<div class="booking-service-picker">
+  <img width="40" height="40" alt="" data-service-thumbnail hidden>
+  <select class="form-select" id="mobile-book-service" name="service">
+<option value="">Help me choose later</option>
+<option value="Swedish Massage (1 Hour)" data-image="/assets/img/restaurant/swedish.png">
+     Swedish Massage (1 Hour)
+    </option>
+<option value="Deep Tissue Massage (1 Hour)" data-image="/assets/img/restaurant/massage-7452918_640.jpg">
+     Deep Tissue Massage (1 Hour)
+    </option>
+<option value="Sports &amp; Thai Massage" data-image="/assets/img/restaurant/sports2.png">
+     Sports &amp; Thai Massage
+    </option>
+<option value="Foam Massage (1 Hour)" data-image="/assets/img/restaurant/foam.png">
+     Foam Massage (1 Hour)
+    </option>
+<option value="Aromatherapy Massage" data-image="/assets/img/restaurant/aromatherapy2.png">
+     Aromatherapy Massage
+    </option>
+<option value="Hot Stone Massage (90 Minutes)" data-image="/assets/img/restaurant/stone.png">
+     Hot Stone Massage (90 Minutes)
+    </option>
+<option value="Prenatal Massage" data-image="/assets/img/restaurant/prenatal2.png">
+     Prenatal Massage
+    </option>
+<option value="Four Hands Massage" data-image="/assets/img/restaurant/four.png">
+     Four Hands Massage
+    </option>
+<option value="Back Massage (30 Minutes)" data-image="/assets/img/restaurant/back.png">
+     Back Massage (30 Minutes)
+    </option>
+<option value="Foot Massage (20 Minutes)" data-image="/assets/img/restaurant/foot.png">
+     Foot Massage (20 Minutes)
+    </option>
+<option value="Head Massage (20 Minutes)" data-image="/assets/img/restaurant/head.png">
+     Head Massage (20 Minutes)
+    </option>
+<option value="Steam Bath" data-image="/assets/img/restaurant/steambath2.png">
+     Steam Bath
+    </option>
+<option value="Moroccan Bath Ritual" data-image="/catalog-images/moroccan-bath-hammam-massage.png">
+     Moroccan Bath Ritual
+    </option>
+<option value="Shiatsu Massage" data-image="/assets/img/restaurant/massage-therapy-1584711_640.jpg">
+     Shiatsu Massage
+    </option>
+<option value="Holistic Massage" data-image="/assets/img/restaurant/massage-7452918_640.jpg">
+     Holistic Massage
+    </option>
+<option value="Swedish Massage &amp; Body Scrub" data-image="/catalog-images/massage-scrub.png">
+     Swedish Massage &amp; Body Scrub
+    </option>
+<option value="Swedish Massage, Body Scrub &amp; Steam Bath" data-image="/catalog-images/massage-body-scrub-steam-bath.png">
+     Swedish Massage, Body Scrub &amp; Steam Bath
+    </option>
+<option value="Hydrotherapy" data-image="/catalog-images/hydrotherapy.png">
+     Hydrotherapy
+    </option>
+<option value="Swedish Massage, Body Scrub, Steam Bath &amp; Facial" data-image="/catalog-images/massage-scrub-steam-bath-facial.png">
+     Swedish Massage, Body Scrub, Steam Bath &amp; Facial
+    </option>
+<option value="Swedish Massage, Body Scrub, Steam Bath, Facial &amp; Waxing" data-image="/catalog-images/massage-scrub-steam-bath-facial-waxing.png">
+     Swedish Massage, Body Scrub, Steam Bath, Facial &amp; Waxing
+    </option>
+<option value="Swedish Massage, Body Scrub, Steam Bath, Manicure &amp; Pedicure" data-image="/catalog-images/massage-scrub-steam-bath-mani-pedi.png">
+     Swedish Massage, Body Scrub, Steam Bath, Manicure &amp; Pedicure
+    </option>
+<option value="Couples Swedish Massage, Body Scrub &amp; Steam Bath" data-image="/catalog-images/massage-body-scrub-steam-bath.png">
+     Couples Swedish Massage, Body Scrub &amp; Steam Bath
+    </option>
+<option value="Couples Deep Tissue Massage, Body Scrub &amp; Steam Bath" data-image="/catalog-images/deep-tissue-massage.png">
+     Couples Deep Tissue Massage, Body Scrub &amp; Steam Bath
+    </option>
+<option value="Couples Aromatherapy Massage, Body Scrub &amp; Steam Bath" data-image="/catalog-images/aromatherapy-massage.png">
+     Couples Aromatherapy Massage, Body Scrub &amp; Steam Bath
+    </option>
+<option value="Couples Moroccan Bath" data-image="/catalog-images/moroccan-bath.png">
+     Couples Moroccan Bath
+    </option>
+<option value="Reflexology" data-image="/catalog-images/foot-massage.png">
+     Reflexology
+    </option>
+<option value="Manicure" data-image="/catalog-images/manicure.png">
+     Manicure
+    </option>
+<option value="Pedicure" data-image="/catalog-images/pedicure.png">
+     Pedicure
+    </option>
+<option value="Facial Treatment" data-image="/catalog-images/facial.png">
+     Facial Treatment
+    </option>
+<option value="Waxing Treatment" data-image="/catalog-images/waxing-treatment.png">
+     Waxing Treatment
+    </option>
+<option value="Shaving (Veet or Gillette)" data-image="/catalog-images/shaving.png">
+     Shaving (Veet or Gillette)
+    </option>
+<option value="Not sure yet">
+     Not sure yet - advise me
+    </option>
+</select></div>
+</div>
+            <div class="booking-date-time"><div class="form-group">
+<label for="mobile-book-date">Date</label>
+<input class="form-control" id="mobile-book-date" name="date" required="" type="date"/>
+</div><div class="form-group">
+<label for="mobile-book-time">Time (Nairobi)</label>
+<select class="form-select" name="time" id="mobile-book-time" required aria-label="Preferred start time in Nairobi"><option value="">Select a date first</option></select>
+</div></div>
+            <details class="booking-notes">
+  <summary>Add a special request (optional)</summary>
+  <textarea class="form-control" id="mobile-book-message" name="message" rows="2" aria-label="Special request"></textarea>
+</details>
+          </div>
+          <button class="btn salon-reserve booking-next" type="button" data-booking-next hidden>Continue</button>
+        </fieldset>
+        <fieldset class="booking-step" data-booking-step="contact">
+          <legend tabindex="-1">Your contact details</legend>
+          <p class="booking-step-note">We?ll use these details to confirm your visit.</p>
+          <div class="salon-form-fields"><div class="form-group">
+<label for="mobile-book-name">
+    Your name
+   </label>
+<input autocomplete="name" class="form-control" id="mobile-book-name" name="name" required="" type="text"/>
+</div><div class="form-group">
+<label for="mobile-book-phone">Phone number</label>
+<input autocomplete="tel" class="form-control" id="mobile-book-phone" name="phone" required="" type="tel"/>
+</div><div class="form-group">
+<label for="mobile-book-email">Email address</label>
+<input autocomplete="email" class="form-control" id="mobile-book-email" name="email" required="" type="email"/>
+</div></div>
+          <div aria-hidden="true" class="hp-field">
+<label for="booking-website">
+    Leave this field empty
+   </label>
+<input autocomplete="off" id="booking-website" name="website" tabindex="-1" type="text"/>
+</div><div class="cf-turnstile booking-check" data-appearance="interaction-only" data-sitekey="0x4AAAAAAEcnrbs179lUlLpV" data-size="compact" data-theme="dark">
+</div>
+          <div class="booking-actions">
+            <button class="booking-back" type="button" data-booking-back hidden>Back</button>
+            <button class="btn salon-reserve" type="submit"><i class="bi bi-calendar2-check" aria-hidden="true"></i> Reserve</button>
+          </div>
+        </fieldset>
+        <div class="booking-status">
+<div class="loading" role="status">Sending your request...</div>
+<div class="error-message" role="alert">
+</div>
+        <a class="booking-whatsapp-link" data-booking-whatsapp href="https://wa.me/254703274416" hidden><i class="bi bi-whatsapp" aria-hidden="true"></i> Book via WhatsApp</a>
+<div class="sent-message" role="status">Request sent. Rica Spa will contact you to confirm your reservation.</div>
+</div>
+      </form>
+
+    </section>
+    <aside class="booking-contact" aria-label="Contact Rica Spa">
+      <span>Prefer to speak to the front desk?</span>
+      <a href="tel:+254703274416"><i class="bi bi-telephone" aria-hidden="true"></i> Call Rica Spa</a>
+      <a href="https://wa.me/254703274416"><i class="bi bi-whatsapp" aria-hidden="true"></i> WhatsApp</a>
+    </aside>
+  </main>
+  <script src="/assets/vendor/php-email-form/validate.js?v=2" defer></script>
+  <script type="module" src="/assets/js/booking-datetime.js?v=3"></script>
+  <script src="/assets/js/customer-site.js" defer></script>
+  <script src="/assets/js/mobile-booking.js" defer></script>
+  <script src="/assets/js/ads-conversions.js" defer></script>
+  <nav class="bottom-navbar rica-mobile-dock" aria-label="Mobile Spa navigation" data-rica-dock></nav>
+  <script src="/assets/js/mobile-dock.js" defer></script>
+  <script type="module" src="/assets/js/checkout-summary.js"></script>
+</body>
+</html>

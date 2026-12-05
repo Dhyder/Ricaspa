@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111211">
+  <title>Mobile Spa | Rica Spa</title>
+  <link rel="manifest" href="/mobile/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/icons/icon-180.png">
+  <link rel="icon" href="/assets/img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&amp;family=Poppins:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="/assets/vendor/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="/assets/vendor/bootstrap-icons/bootstrap-icons.css">
+  <link rel="stylesheet" href="/assets/css/appkart-salon.css?v=2">
+  <link rel="stylesheet" href="/assets/css/rica-salon-theme.css?v=14">
+  <script src="/assets/js/install-app.js" defer></script>
+  <script src="/assets/js/mobile-salon.js?v=5" defer></script>
+</head>
+<body class="salon lato-font">
+  <header class="salon-main-header">
+ <div class="custom-container">
+  <div class="header-content">
+   <img alt="" class="img-fluid" src="/assets/img/logo.png"/>
+   <div class="main-content">
+    <div>
+     <h4>
+      Rica Spa
+     </h4>
+     <h5>
+      <i aria-hidden="true" class="bi bi-geo-alt">
+      </i>
+      Westlands, Nairobi
+     </h5>
+    </div>
+    <div class="flex-common gap-2">
+     <a class="salon-help rica-help-glow" href="/front-desk/" aria-label="Open Rica Concierge"><i class="bi bi-question-lg" aria-hidden="true"></i></a>
+    </div>
+   </div>
+  </div>
+ </div>
+</header>
+
+  <main>
+    <section class="custom-container2" aria-labelledby="rica-mobile-title">
+      <div class="rica-mobile-hero">
+        <img src="/assets/img/restaurant/misc-square-1.jpeg" width="900" height="900" alt="Rica Spa reception in Westlands">
+        <div class="rica-mobile-hero-content">
+          <h1 id="rica-mobile-title">Relax &amp; Restore</h1>
+          <p>Where relaxation becomes a ritual.</p>
+          <a class="rica-mobile-book" href="/mobile/book">Book a Session</a>
+        </div>
+      </div>
+    </section>
+    <section class="p-0 salon-search-section">
+ <div class="custom-container2">
+  <div class="salon-auth-form mt-0">
+   <div class="form-group">
+    <input aria-label="Search treatments and packages" autocomplete="off" class="form-control search-control search" id="treatment-search" placeholder="Search the spa menu" type="search"/>
+    <i aria-hidden="true" class="bi bi-search search-icon">
+    </i>
+   </div>
+  </div>
+ </div>
+</section>
+
+    <div class="custom-container2 salon-find-match">
+      <a class="rica-quiz-invite" href="/front-desk/"><i class="bi bi-dice-5" aria-hidden="true"></i><span><strong>Not sure what you want?</strong><small>Find what suits you in three questions</small></span></a>
+    </div>
+    <section aria-label="Treatment categories" class="section-t-space hair-services-section">
+<div class="custom-container2">
+<div class="hair-title">
+<h3>
+    Services
+   </h3>
+<a data-story-reset="" href="/mobile/?browse=1">
+    See All
+   </a>
+</div>
+
+<ul class="hair-services-list" data-service-stories>
+<li>
+<a data-story-category="massage" href="/treatments/swedish-massage-1-hour">
+<img alt="" class="img-fluid" src="/assets/img/restaurant/swedish.png"/>
+<span>
+      Massage
+     </span>
+</a>
+</li>
+<li>
+<a data-story-category="facial" href="/treatments/facial-treatment">
+<img alt="" class="img-fluid" src="/catalog-images/facial.png"/>
+<span>
+      Facials
+     </span>
+</a>
+</li>
+<li>
+<a data-story-category="waxing" href="/treatments/waxing-treatment">
+<img alt="" class="img-fluid" src="/catalog-images/waxing-treatment.png"/>
+<span>
+      Waxing
+     </span>
+</a>
+</li>
+<li>
+<a data-story-category="spa" href="/treatments/moroccan-bath-ritual">
+<img alt="" class="img-fluid" src="/assets/img/restaurant/moroccan3.png"/>
+<span>
+      Spa rituals
+     </span>
+</a>
+</li>
+<li>
+<a data-story-category="nails" href="/treatments/manicure">
+<img alt="" class="img-fluid" src="/catalog-images/manicure.png"/>
+<span>
+      Nail care
+     </span>
+</a>
+</li>
+  <li><a data-story-category="clean" href="/mobile/?browse=1&amp;category=clean"><img alt="" class="img-fluid" src="/catalog-images/massage-scrub-steam-bath-facial.png"><span>Clean Chic</span></a></li>
+  <li><a data-story-category="couples" href="/mobile/?browse=1&amp;category=couples"><img alt="" class="img-fluid" src="/catalog-images/moroccan-bath.png"><span>Couples</span></a></li>
+</ul>
+<div class="salon-story-navigation">
+  <button type="button" data-story-page="0" aria-label="Start of treatment categories"></button>
+  <button type="button" data-story-page="1" aria-label="Middle of treatment categories"></button>
+  <button type="button" data-story-page="2" aria-label="End of treatment categories"></button>
+  <button type="button" data-stories-pause aria-label="Pause treatment carousel"><i class="bi bi-pause-fill" aria-hidden="true"></i></button>
+</div>
+<div class="salon-sound" data-salon-sound>
+  <button type="button" data-sound-toggle aria-label="Play spa sounds"><i class="bi bi-play-fill" aria-hidden="true"></i></button>
+  <span>Spa sounds</span>
+  <progress value="0" max="32" aria-label="Spa sound progress"></progress>
+  <span data-sound-time>0:32</span>
+</div>
+</div>
+</section>
+    <section class="custom-container2 salon-results" aria-label="Treatment search results" data-search-results hidden>
+      <div class="hair-title"><h2>Treatment menu</h2><a href="/mobile/">Back to home</a></div>
+      <p aria-live="polite" data-search-status></p>
+      <ul>
+        <li><a href="/treatments/swedish-massage-1-hour">
+          <img src="/assets/img/restaurant/swedish.png" alt="" width="44" height="44" loading="lazy" decoding="async">
+          <span class="salon-result-name">Swedish Massage (1 Hour)</span>
+          <span class="salon-result-price">KES 3,000</span>
+        </a></li>
+        <li><a href="/treatments/deep-tissue-massage-1-hour">
+          <img src="/assets/img/restaurant/massage-7452918_640.jpg" alt="" width="44" height="44" loading="lazy" decoding="async">
+          <span class="salon-result-name">Deep Tissue Massage (1 Hour)</span>
+          <span class="salon-result-price">KES 4,000</span>
+        </a></li>
+        <li><a href="/treatments/sports-and-thai-massage">
+          <img src="/assets/img/restaurant/sports2.png" alt="" width="44" height="44" loading="lazy" decoding="async">
+          <span class="salon-result-name">Sports &amp; Thai Massage</span>
+          <span class="salon-result-price">KES 5,000</span>
+        </a></li>
+        <li><a href="/treatments/foam-massage-1-hour">
+          <img src="/assets/img/restaurant/foam.png" alt="" width="44" height="44" loading="lazy" decoding="async">
+          <span class="salon-result-name">Foam Massage (1 Hour)</span>
+          <span class="salon-result-price">KES 4,000</span>
+        </a></li>
+        <li><a href="/treatments/aromatherapy-massage">
+          <img src="/assets/img/restaurant/aromatherapy2.png" alt="" width="44" height="44" loading="lazy" decoding="async">
+          <span class="salon-result-name">Aromatherapy Massage</span>
+          <span class="salon-result-price">KES 5,000 – 8,000</span>
+        </a></li>
+        <li><a href="/treatments/hot-stone-massage-90-minutes">
+          <img src="/assets/img/restaurant/stone.png" alt="" width="44" height="44" loading="lazy" decoding="async">
+          <span class="salon-result-name">Hot Stone Massage (90 Minutes)</span>
+          <span class="salon-result-price">KES 7,000</span>
+        </a></li>
+        <li><a href="/treatments/prenatal-massage">
+          <img src="/assets/img/restaurant/prenatal2.png" alt="" width="44" height="44" loading="lazy" decoding="async">
+          <span class="salon-result-name">Prenatal Massage</span>
+          <span class="salon-result-price">KES 5,000</span>
+        </a></li>
+        <li><a href="/treatments/four-hands-massage">
+          <img src="/assets/img/restaurant/four.png" alt="" width="44" height="44" loading="lazy" decoding="async">
+          <span class="salon-result-name">Four Hands Massage</span>
+          <span class="salon-result-price">KES 8,000</span>
+        </a></li>
+        <li><a href="/treatments/back-massage-30-minutes">
+          <img src="/assets/img/restaurant/back.png" alt="" width="44" height="44" loading="lazy" decoding="async">
+          <span class="salon-result-name">Back Massage (30 Minutes)</span>
+          <span class="salon-result-price">KES 2,500</span>
+        </a></li>
+        <li><a href="/treatments/foot-massage-20-minutes">
+          <img src="/assets/img/restaurant/foot.png" alt="" width="44" height="44" loading="lazy" decoding="async">
+          <span class="salon-result-name">Foot Massage (20 Minutes)</span>
+          <span class="salon-result-price">KES 2,000</span>
+        </a></li>
+        <li><a href="/treatments/head-massage-20-minutes">
+          <img src="/assets/img/restaurant/head.png" alt="" width="44" height="44" loading="lazy" decoding="async">
+          <span class="salon-result-name">Head Massage (20 Minutes)</span>
+          <span class="salon-result-price">KES 2,000</span>
+        </a></li>
+        <li><a href="/treatments/steam-bath">
+          <img src="/assets/img/restaurant/steambath2.png" alt="" width="44" height="44" loading="lazy" decoding="async">
+          <span class="salon-result-name">Steam Bath</span>
+          <span class="salon-result-price">KES 2,000</span>
+        </a></li>
+        <li><a href="/treatments/shiatsu-massage">
+          <img src="/assets/img/restaurant/massage-therapy-1584711_640.jpg" alt="" width="44" height="44" loading="lazy" decoding="async">
+          <span class="salon-result-name">Shiatsu Massage</span>
+          <span class="salon-result-price">KES 5,000</span>
+        </a></li>
+        <li><a href="/treatments/holistic-massage">
+          <img src="/assets/img/restaurant/massage-7452918_640.jpg" alt="" width="44" height="44" loading="lazy" decoding="async">
+          <span class="salon-result-name">Holistic Massage</span>
+          <span class="salon-result-price">KES 5,000</span>
+        </a></li>
+        <li><a href="/treatments/reflexology">
+          <img src="/catalog-images/foot-massage.png" alt="" width="44" height="44" loading="lazy" decoding="async">
+          <span class="salon-result-name">Reflexology</span>
+          <span class="salon-result-price">KES 3,000</span>
+        </a></li>
+        <li><a href="/treatments/manicure">
+          <img src="/catalog-images/manicure.png" alt="" width="44" height="44" loading="lazy" decoding="async">
+          <span class="salon-result-name">Manicure</span>
+          <span class="salon-result-price">KES 1,500</span>
+        </a></li>
+        <li><a href="/treatments/pedicure">
+          <img src="/catalog-images/pedicure.png" alt="" width="44" height="44" loading="lazy" decoding="async">
+          <span class="salon-result-name">Pedicure</span>
+          <span class="salon-result-price">KES 2,000</span>
+        </a></li>
+        <li><a href="/treatments/facial-treatment">
+          <img src="/catalog-images/facial.png" alt="" width="44" height="44" loading="lazy" decoding="async">
+          <span class="salon-result-name">Facial Treatment</span>
+          <span class="salon-result-price">From KES 4,000 – 6,000</span>
+        </a></li>
+        <li><a href="/treatments/waxing-treatment">
+          <img src="/catalog-images/waxing-treatment.png" alt="" width="44" height="44" loading="lazy" decoding="async">
+          <span class="salon-result-name">Waxing Treatment</span>
+          <span class="salon-result-price">From KES 3,000</span>
+        </a></li>
+        <li><a href="/treatments/shaving-veet-or-gillette">
+          <img src="/catalog-images/shaving.png" alt="" width="44" height="44" loading="lazy" decoding="async">
+          <span class="salon-result-name">Shaving (Veet or Gillette)</span>
+          <span class="salon-result-price">KES 2,000</span>
+        </a></li>
+        <li><a href="/treatments/swedish-massage-and-body-scrub">
+          <img src="/catalog-images/massage-scrub.png" alt="" width="44" height="44" loading="lazy" decoding="async">
+          <span class="salon-result-name">Swedish Massage &amp; Body Scrub</span>
+          <span class="salon-result-price">KES 6,000</span>
+        </a></li>
+        <li><a href="/treatments/swedish-massage-body-scrub-and-steam-bath">
+          <img src="/catalog-images/massage-body-scrub-steam-bath.png" alt="" width="44" height="44" loading="lazy" decoding="async">
+          <span class="salon-result-name">Swedish Massage, Body Scrub &amp; Steam Bath</span>
+          <span class="salon-result-price">KES 7,000</span>
+        </a></li>
+        <li><a href="/treatments/hydrotherapy">
+          <img src="/catalog-images/hydrotherapy.png" alt="" width="44" height="44" loading="lazy" decoding="async">
+          <span class="salon-result-name">Hydrotherapy</span>
+          <span class="salon-result-price">KES 10,000</span>
+        </a></li>
+        <li><a href="/treatments/moroccan-bath-ritual">
+          <img src="/catalog-images/moroccan-bath-hammam-massage.png" alt="" width="44" height="44" loading="lazy" decoding="async">
+          <span class="salon-result-name">Moroccan Bath Ritual</span>
+          <span class="salon-result-price">KES 12,000</span>
+        </a></li>
+        <li><a href="/treatments/swedish-massage-body-scrub-steam-bath-and-facial">
+          <img src="/catalog-images/massage-scrub-steam-bath-facial.png" alt="" width="44" height="44" loading="lazy" decoding="async">
+          <span class="salon-result-name">Swedish Massage, Body Scrub, Steam Bath &amp; Facial</span>
+          <span class="salon-result-price">KES 10,000</span>
+        </a></li>
+        <li><a href="/treatments/swedish-massage-body-scrub-steam-bath-facial-and-waxing">
+          <img src="/catalog-images/massage-scrub-steam-bath-facial-waxing.png" alt="" width="44" height="44" loading="lazy" decoding="async">
+          <span class="salon-result-name">Swedish Massage, Body Scrub, Steam Bath, Facial &amp; Waxing</span>
+          <span class="salon-result-price">KES 13,000</span>
+        </a></li>
+        <li><a href="/treatments/swedish-massage-body-scrub-steam-bath-manicure-and-pedicure">
+          <img src="/catalog-images/massage-scrub-steam-bath-mani-pedi.png" alt="" width="44" height="44" loading="lazy" decoding="async">
+          <span class="salon-result-name">Swedish Massage, Body Scrub, Steam Bath, Manicure &amp; Pedicure</span>
+          <span class="salon-result-price">KES 12,000</span>
+        </a></li>
+        <li><a href="/treatments/couples-swedish-massage-body-scrub-and-steam-bath">
+          <img src="/catalog-images/massage-body-scrub-steam-bath.png" alt="" width="44" height="44" loading="lazy" decoding="async">
+          <span class="salon-result-name">Couples Swedish Massage, Body Scrub &amp; Steam Bath</span>
+          <span class="salon-result-price">KES 14,000</span>
+        </a></li>
+        <li><a href="/treatments/couples-deep-tissue-massage-body-scrub-and-steam-bath">
+          <img src="/catalog-images/deep-tissue-massage.png" alt="" width="44" height="44" loading="lazy" decoding="async">
+          <span class="salon-result-name">Couples Deep Tissue Massage, Body Scrub &amp; Steam Bath</span>
+          <span class="salon-result-price">KES 16,000</span>
+        </a></li>
+        <li><a href="/treatments/couples-aromatherapy-massage-body-scrub-and-steam-bath">
+          <img src="/catalog-images/aromatherapy-massage.png" alt="" width="44" height="44" loading="lazy" decoding="async">
+          <span class="salon-result-name">Couples Aromatherapy Massage, Body Scrub &amp; Steam Bath</span>
+          <span class="salon-result-price">KES 18,000</span>
+        </a></li>
+        <li><a href="/treatments/couples-moroccan-bath">
+          <img src="/catalog-images/moroccan-bath.png" alt="" width="44" height="44" loading="lazy" decoding="async">
+          <span class="salon-result-name">Couples Moroccan Bath</span>
+          <span class="salon-result-price">KES 20,000</span>
+        </a></li>
+      </ul>
+      <button type="button" class="rica-mobile-book" data-show-more hidden>See more treatments</button>
+    </section>
+
+
+    <section class="p-0 salon-banner-img-section">
+ <div class="custom-container2">
+  <a class="hair-banner-image" href="/experience/">
+   <img alt="" class="img-fluid" src="/assets/img/restaurant/booking.png"/>
+   <span class="salon-banner-label">
+    Plan an Experience
+   </span>
+  </a>
+ </div>
+</section>
+
+    <section class="section-t-space salon-slider-section">
+ <div class="hair-title px-20">
+  <h3>
+   Signature treatments
+  </h3>
+  <a href="/mobile/?browse=1">
+   See All
+  </a>
+ </div>
+ <div class="swiper salon-slide px-20">
+  <div class="swiper-wrapper">
+   <div class="swiper-slide">
+    <a href="/treatments/moroccan-bath-ritual">
+     <img alt="" class="img-fluid" src="/assets/img/restaurant/moroccan3.png"/>
+    </a>
+    <div class="salon-detail">
+     <div class="main-titles">
+      <div>
+       <h3>
+        Moroccan Bath Ritual
+       </h3>
+       <p>
+        KES 12,000
+       </p>
+      </div>
+     </div>
+     <div class="last-content">
+      <a class="book" href="/treatments/moroccan-bath-ritual">
+       View treatment
+      </a>
+     </div>
+    </div>
+   </div>
+   <div class="swiper-slide">
+    <a href="/treatments/hydrotherapy">
+     <img alt="" class="img-fluid" src="/catalog-images/hydrotherapy.png"/>
+    </a>
+    <div class="salon-detail">
+     <div class="main-titles">
+      <div>
+       <h3>
+        Hydrotherapy
+       </h3>
+       <p>
+        KES 10,000
+       </p>
+      </div>
+     </div>
+     <div class="last-content">
+      <a class="book" href="/treatments/hydrotherapy">
+       View treatment
+      </a>
+     </div>
+    </div>
+   </div>
+   <div class="swiper-slide">
+    <a href="/treatments/couples-moroccan-bath">
+     <img alt="" class="img-fluid" src="/catalog-images/moroccan-bath.png"/>
+    </a>
+    <div class="salon-detail">
+     <div class="main-titles">
+      <div>
+       <h3>
+        Couples Moroccan Bath
+       </h3>
+       <p>
+        KES 20,000
+       </p>
+      </div>
+     </div>
+     <div class="last-content">
+      <a class="book" href="/treatments/couples-moroccan-bath">
+       View treatment
+      </a>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+    <footer class="custom-container2 rica-mobile-footer">
+      <div class="rica-footer-brand">
+        <img src="/assets/img/logo.png" width="34" height="34" alt="">
+        <div><strong>Rica Spa</strong><span>Westlands, Nairobi</span></div>
+      </div>
+      <nav aria-label="More from Rica Spa">
+        <a href="/journal/">Journal</a>
+        <a href="/mobile/find-us">Find us</a>
+      </nav>
+      <div class="rica-footer-install" data-app-install hidden>
+        <button type="button" aria-controls="app-install-help" aria-expanded="false">Install Rica Spa</button>
+        <p id="app-install-help" aria-live="polite" hidden></p>
+      </div>
+    </footer>
+  </main>
+  <nav class="bottom-navbar rica-mobile-dock" aria-label="Mobile Spa navigation" data-rica-dock></nav>
+  <script src="/assets/js/mobile-dock.js" defer></script>
+
+  <script src="/assets/js/conferbot.js?v=4" defer></script>
+  <script src="/assets/js/salon-sound.js" defer></script>
+</body>
+</html>

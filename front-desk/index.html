@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Rica Concierge | Rica Spa</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&amp;family=Poppins:wght@400;500;600;700&amp;display=swap">
+  <link rel="icon" href="/assets/img/favicon.png">
+  <link rel="stylesheet" href="/assets/vendor/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="/assets/vendor/bootstrap-icons/bootstrap-icons.css">
+  <link rel="stylesheet" href="/assets/css/appkart-salon.css?v=2">
+  <link rel="stylesheet" href="/assets/css/rica-salon-theme.css?v=14">
+
+</head>
+<body class="salon lato-font salon-treatment salon-quiz">
+  <header class="salon-main-header shop rica-guest-header">
+    <div class="custom-container rica-guest-bar">
+      <a class="rica-guest-icon" href="/mobile/" aria-label="Back to Rica Spa home"><i class="bi bi-arrow-left" aria-hidden="true"></i></a>
+      <div class="rica-guest-brand"><img src="/assets/img/logo.png" alt="" width="30" height="30"><span>Rica Concierge</span></div>
+      <a class="rica-guest-icon" href="/mobile/?browse=1" aria-label="Treatments"><i class="bi bi-search" aria-hidden="true"></i></a>
+    </div>
+  </header>
+  <main class="custom-container2">
+    <div class="rica-festive-banner rica-front-desk-banner" aria-hidden="true">
+      <img src="/assets/img/restaurant/misc-square-1.jpeg" alt="">
+      <span class="rica-festive-sparkles">&#10022; <small>&#10023;</small></span>
+    </div>
+  <section class="salon-quiz-panel" aria-label="Find your massage">
+    <div data-quiz-intro>
+      <div class="quiz-welcome">
+        <p class="quiz-voice"><img src="/assets/img/logo.png" alt="" width="28" height="28"> Rica Spa</p>
+        <h1>Not sure what you want?</h1>
+        <p>Want to feel lighter, looser, or simply switch off? Tell us how you want to feel and what fits your visit. We'll match you with a treatment and explain why.</p>
+      </div>
+      <div class="quiz-first-actions">
+        <button type="button" class="rica-button" data-quiz-start><i class="bi bi-dice-5" aria-hidden="true"></i> Help me choose</button>
+        <a class="rica-button quiz-outline" href="/#reservation-form">I know what I want</a>
+      </div>
+    </div>
+    <div data-quiz-questions hidden>
+      <div class="quiz-progress"><span id="quiz-progress-label"></span>
+        <progress max="3" value="1" aria-labelledby="quiz-progress-label"></progress></div>
+      <p class="quiz-your-reply" data-quiz-reply hidden></p>
+      <div class="quiz-guide"><div class="quiz-avatar"><img src="/assets/img/logo.png" width="42" height="42" alt="Rica Spa guide"></div><h2 class="quiz-bubble" data-quiz-question tabindex="-1"></h2></div>
+      <div class="quiz-choices" data-quiz-choices></div>
+      <button type="button" class="quiz-secondary" data-quiz-back>Back</button>
+    </div>
+    <div data-quiz-result hidden>
+      <p class="quiz-voice"><i class="bi bi-stars" aria-hidden="true"></i> Your treatment match</p>
+      <h2 data-quiz-treatment tabindex="-1"></h2>
+      <div class="quiz-match-detail"><h3>Why it fits</h3><p data-quiz-reason></p></div>
+      <div class="quiz-actions">
+        <a data-quiz-detail class="rica-button">View treatment</a>
+        <a data-quiz-book class="rica-button quiz-outline">Request a reservation</a>
+      </div>
+      <button type="button" class="quiz-secondary" data-quiz-restart>Start again</button>
+    </div>
+    <p class="quiz-human"><a href="https://wa.me/254703274416"><i class="bi bi-whatsapp" aria-hidden="true"></i> Chat with us on WhatsApp</a></p>
+  </section>
+</main>
+<script src="/assets/js/front-desk.js" defer></script>
+  <nav class="bottom-navbar rica-mobile-dock" aria-label="Mobile Spa navigation" data-rica-dock></nav>
+  <script src="/assets/js/mobile-dock.js" defer></script>
+</body>
+</html>

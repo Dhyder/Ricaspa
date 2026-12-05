@@ -1,25 +1,9 @@
+import { SERVICES } from "../../assets/js/voucher-services.js";
 import { recordEmailEvent } from "./ledger.js";
 
 // Shared voucher logic: service catalog, code generation, email templates,
 // and the "finalize" step (save to KV + send emails) used by both the
 // test-mode endpoint and the real IntaSend payment flow.
-
-// Keep this list in sync with SERVICES in assets/js/voucher.js
-export const SERVICES = {
-  'Swedish Massage (1 Hour)': 3000,
-  'Deep Tissue Massage (1 Hour)': 4000,
-  'Sports & Thai Massage': 5000,
-  'Foam Massage (1 Hour)': 4000,
-  'Aromatherapy Massage': 5000,
-  'Hot Stone Massage (90 Minutes)': 6000,
-  'Prenatal Massage': 5000,
-  'Four Hands Massage': 6000,
-  'Back Massage (30 Minutes)': 2500,
-  'Foot Massage (20 Minutes)': 2000,
-  'Head Massage (20 Minutes)': 2000,
-  'Steam Bath': 2000,
-  'Moroccan Bath Ritual': 12000,
-};
 
 export function generateCode() {
   const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
@@ -112,7 +96,9 @@ export function resolveVoucherOrder(body) {
 
   let resolvedValue = value;
   if (type === "service") {
-    const price = SERVICES[value];
+    // Accept the original base-price Aromatherapy voucher from older checkout pages.
+    const price = value === "Aromatherapy Massage" ? 5000
+      : Object.hasOwn(SERVICES, value) ? SERVICES[value] : undefined;
     if (price === undefined) return { error: "Unknown service selected" };
     resolvedValue = String(price);
   } else {
