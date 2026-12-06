@@ -1,7 +1,7 @@
 {
   "verified_date_nairobi": "2026-12-06",
-  "commit": "9e70537606baf9d4da3f7be675d184b48afbdf85",
-  "deployment_id": "6ec5b877-1361-4773-a6f6-c8afdf8d8778",
+  "commit": "cc8cfd984a148b8a000ec6532215a2a92fb9cc4e",
+  "deployment_id": "3e725014-ccc9-463b-981b-5ea298b66fa8",
   "destination_host": "https://ricaspa.pages.dev",
   "landing_pages": [
     {
@@ -17,7 +17,7 @@
       "campaign": "RICA SHIELD — Brand Defence",
       "ad_group": "Rica Spa Brand",
       "sitelink_or_keywords": "Rica Spa brand keywords",
-      "observed_ttfb_ms": 88
+      "observed_ttfb_ms": 118
     },
     {
       "page": "Mobile homepage",
@@ -26,13 +26,13 @@
       "http_status": 200,
       "http_redirects": 0,
       "redirect_behavior": "Direct HTTP response",
-      "title": "Mobile Spa | Rica Spa",
+      "title": "Rica Spa | Westlands, Nairobi",
       "mobile_compatibility": "Verified in three Chromium phone viewports",
       "primary_cta": "Book a Session",
       "campaign": "RICA SHIELD — Brand Defence",
       "ad_group": "Rica Spa Brand",
       "sitelink_or_keywords": "Rica Spa brand keywords",
-      "observed_ttfb_ms": 101
+      "observed_ttfb_ms": 146
     },
     {
       "page": "Services directory",
@@ -41,13 +41,13 @@
       "http_status": 200,
       "http_redirects": 0,
       "redirect_behavior": "Direct HTTP response",
-      "title": "Mobile Spa | Rica Spa",
+      "title": "Rica Spa | Westlands, Nairobi",
       "mobile_compatibility": "Verified in three Chromium phone viewports",
       "primary_cta": "Browse by category and choose a treatment",
       "campaign": "RICA APEX — Westlands",
       "ad_group": "Spa and Massage",
       "sitelink_or_keywords": "Explore Our Services; Signature Treatments",
-      "observed_ttfb_ms": 96
+      "observed_ttfb_ms": 151
     },
     {
       "page": "Booking",
@@ -62,7 +62,7 @@
       "campaign": "RICA ELITE — Luxury & Travel",
       "ad_group": "Luxury and Travel",
       "sitelink_or_keywords": "Book Your Treatment",
-      "observed_ttfb_ms": 74
+      "observed_ttfb_ms": 108
     },
     {
       "page": "Gift vouchers",
@@ -77,7 +77,7 @@
       "campaign": "RICA GIFT — Vouchers",
       "ad_group": "Gift Vouchers",
       "sitelink_or_keywords": "Gift voucher keywords; voucher sitelink",
-      "observed_ttfb_ms": 67
+      "observed_ttfb_ms": 94
     },
     {
       "page": "Contact and directions",
@@ -92,7 +92,7 @@
       "campaign": "RICA SHIELD — Brand Defence",
       "ad_group": "Rica Spa Brand",
       "sitelink_or_keywords": "Contact & Directions",
-      "observed_ttfb_ms": 131
+      "observed_ttfb_ms": 71
     },
     {
       "page": "Swedish Massage (1 Hour)",
@@ -107,7 +107,7 @@
       "campaign": "RICA APEX — Westlands",
       "ad_group": "Spa and Massage",
       "sitelink_or_keywords": "Swedish Massage (1 Hour); treatment directory",
-      "observed_ttfb_ms": 95
+      "observed_ttfb_ms": 80
     },
     {
       "page": "Deep Tissue Massage (1 Hour)",
@@ -122,7 +122,7 @@
       "campaign": "RICA APEX — Westlands",
       "ad_group": "Spa and Massage",
       "sitelink_or_keywords": "Deep Tissue Massage",
-      "observed_ttfb_ms": 90
+      "observed_ttfb_ms": 63
     },
     {
       "page": "Sports & Thai Massage",
@@ -137,7 +137,7 @@
       "campaign": "RICA APEX — Westlands",
       "ad_group": "Spa and Massage",
       "sitelink_or_keywords": "Sports and Thai keywords; one combined service",
-      "observed_ttfb_ms": 115
+      "observed_ttfb_ms": 78
     },
     {
       "page": "Foam Massage (1 Hour)",
@@ -152,7 +152,7 @@
       "campaign": "RICA APEX — Westlands",
       "ad_group": "Spa and Massage",
       "sitelink_or_keywords": "Foam Massage (1 Hour); treatment directory",
-      "observed_ttfb_ms": 60
+      "observed_ttfb_ms": 71
     },
     {
       "page": "Aromatherapy Massage",
@@ -167,7 +167,7 @@
       "campaign": "RICA APEX — Westlands",
       "ad_group": "Spa and Massage",
       "sitelink_or_keywords": "Aromatherapy Massage; treatment directory",
-      "observed_ttfb_ms": 104
+      "observed_ttfb_ms": 89
     },
     {
       "page": "Hot Stone Massage (90 Minutes)",
@@ -182,7 +182,7 @@
       "campaign": "RICA APEX — Westlands",
       "ad_group": "Spa and Massage",
       "sitelink_or_keywords": "Hot Stone Massage (90 Minutes); treatment directory",
-      "observed_ttfb_ms": 119
+      "observed_ttfb_ms": 79
     },
     {
       "page": "Prenatal Massage",
@@ -212,7 +212,7 @@
       "campaign": "RICA APEX — Westlands",
       "ad_group": "Spa and Massage",
       "sitelink_or_keywords": "Four Hands Massage; treatment directory",
-      "observed_ttfb_ms": 100
+      "observed_ttfb_ms": 115
     },
     {
       "page": "Back Massage (30 Minutes)",
@@ -227,7 +227,7 @@
       "campaign": "RICA APEX — Westlands",
       "ad_group": "Spa and Massage",
       "sitelink_or_keywords": "Back Massage (30 Minutes); treatment directory",
-      "observed_ttfb_ms": 84
+      "observed_ttfb_ms": 92
     },
     {
       "page": "Foot Massage (20 Minutes)",
@@ -242,7 +242,7 @@
       "campaign": "RICA APEX — Westlands",
       "ad_group": "Spa and Massage",
       "sitelink_or_keywords": "Foot Massage (20 Minutes); treatment directory",
-      "observed_ttfb_ms": 126
+      "observed_ttfb_ms": 1151
     },
     {
       "page": "Head Massage (20 Minutes)",
@@ -257,7 +257,7 @@
       "campaign": "RICA APEX — Westlands",
       "ad_group": "Spa and Massage",
       "sitelink_or_keywords": "Head Massage (20 Minutes); treatment directory",
-      "observed_ttfb_ms": 96
+      "observed_ttfb_ms": 1233
     },
     {
       "page": "Steam Bath",
@@ -272,7 +272,7 @@
       "campaign": "RICA APEX — Westlands",
       "ad_group": "Spa and Massage",
       "sitelink_or_keywords": "Steam Bath; treatment directory",
-      "observed_ttfb_ms": 63
+      "observed_ttfb_ms": 1127
     },
     {
       "page": "Shiatsu Massage",
@@ -287,7 +287,7 @@
       "campaign": "RICA APEX — Westlands",
       "ad_group": "Spa and Massage",
       "sitelink_or_keywords": "Shiatsu Massage; treatment directory",
-      "observed_ttfb_ms": 65
+      "observed_ttfb_ms": 1168
     },
     {
       "page": "Holistic Massage",
@@ -302,7 +302,7 @@
       "campaign": "RICA APEX — Westlands",
       "ad_group": "Spa and Massage",
       "sitelink_or_keywords": "Holistic Massage; treatment directory",
-      "observed_ttfb_ms": 63
+      "observed_ttfb_ms": 43
     },
     {
       "page": "Reflexology",
@@ -317,7 +317,7 @@
       "campaign": "RICA APEX — Westlands",
       "ad_group": "Spa and Massage",
       "sitelink_or_keywords": "Reflexology; treatment directory",
-      "observed_ttfb_ms": 138
+      "observed_ttfb_ms": 43
     },
     {
       "page": "Manicure",
@@ -332,7 +332,7 @@
       "campaign": "RICA APEX — Westlands",
       "ad_group": "Spa and Massage",
       "sitelink_or_keywords": "Manicure; treatment directory",
-      "observed_ttfb_ms": 116
+      "observed_ttfb_ms": 3417
     },
     {
       "page": "Pedicure",
@@ -347,7 +347,7 @@
       "campaign": "RICA APEX — Westlands",
       "ad_group": "Spa and Massage",
       "sitelink_or_keywords": "Pedicure; treatment directory",
-      "observed_ttfb_ms": 81
+      "observed_ttfb_ms": 102
     },
     {
       "page": "Facial Treatment",
@@ -362,7 +362,7 @@
       "campaign": "RICA APEX — Westlands",
       "ad_group": "Spa and Massage",
       "sitelink_or_keywords": "Facial Treatment; treatment directory",
-      "observed_ttfb_ms": 88
+      "observed_ttfb_ms": 328
     },
     {
       "page": "Waxing Treatment",
@@ -377,7 +377,7 @@
       "campaign": "RICA APEX — Westlands",
       "ad_group": "Spa and Massage",
       "sitelink_or_keywords": "Waxing Treatment; treatment directory",
-      "observed_ttfb_ms": 70
+      "observed_ttfb_ms": 1150
     },
     {
       "page": "Shaving (Veet or Gillette)",
@@ -392,7 +392,7 @@
       "campaign": "RICA APEX — Westlands",
       "ad_group": "Spa and Massage",
       "sitelink_or_keywords": "Shaving (Veet or Gillette); treatment directory",
-      "observed_ttfb_ms": 135
+      "observed_ttfb_ms": 354
     },
     {
       "page": "Swedish Massage & Body Scrub",
@@ -407,7 +407,7 @@
       "campaign": "RICA APEX — Westlands",
       "ad_group": "Spa and Massage",
       "sitelink_or_keywords": "Swedish Massage & Body Scrub; treatment directory",
-      "observed_ttfb_ms": 121
+      "observed_ttfb_ms": 45
     },
     {
       "page": "Swedish Massage, Body Scrub & Steam Bath",
@@ -422,7 +422,7 @@
       "campaign": "RICA APEX — Westlands",
       "ad_group": "Spa and Massage",
       "sitelink_or_keywords": "Swedish Massage, Body Scrub & Steam Bath; treatment directory",
-      "observed_ttfb_ms": 77
+      "observed_ttfb_ms": 42
     },
     {
       "page": "Hydrotherapy",
@@ -437,7 +437,7 @@
       "campaign": "RICA ELITE — Luxury & Travel",
       "ad_group": "Luxury and Travel",
       "sitelink_or_keywords": "Hydrotherapy; treatment directory",
-      "observed_ttfb_ms": 99
+      "observed_ttfb_ms": 56
     },
     {
       "page": "Moroccan Bath Ritual",
@@ -452,7 +452,7 @@
       "campaign": "RICA ELITE — Luxury & Travel",
       "ad_group": "Luxury and Travel",
       "sitelink_or_keywords": "Moroccan Bath Ritual; treatment directory",
-      "observed_ttfb_ms": 81
+      "observed_ttfb_ms": 66
     },
     {
       "page": "Swedish Massage, Body Scrub, Steam Bath & Facial",
@@ -467,7 +467,7 @@
       "campaign": "RICA APEX — Westlands",
       "ad_group": "Spa and Massage",
       "sitelink_or_keywords": "Swedish Massage, Body Scrub, Steam Bath & Facial; treatment directory",
-      "observed_ttfb_ms": 105
+      "observed_ttfb_ms": 108
     },
     {
       "page": "Swedish Massage, Body Scrub, Steam Bath, Facial & Waxing",
@@ -482,7 +482,7 @@
       "campaign": "RICA APEX — Westlands",
       "ad_group": "Spa and Massage",
       "sitelink_or_keywords": "Swedish Massage, Body Scrub, Steam Bath, Facial & Waxing; treatment directory",
-      "observed_ttfb_ms": 304
+      "observed_ttfb_ms": 213
     },
     {
       "page": "Swedish Massage, Body Scrub, Steam Bath, Manicure & Pedicure",
@@ -497,7 +497,7 @@
       "campaign": "RICA APEX — Westlands",
       "ad_group": "Spa and Massage",
       "sitelink_or_keywords": "Swedish Massage, Body Scrub, Steam Bath, Manicure & Pedicure; treatment directory",
-      "observed_ttfb_ms": 70
+      "observed_ttfb_ms": 193
     },
     {
       "page": "Couples Swedish Massage, Body Scrub & Steam Bath",
@@ -512,7 +512,7 @@
       "campaign": "RICA APEX — Westlands",
       "ad_group": "Spa and Massage",
       "sitelink_or_keywords": "Couples Swedish Massage, Body Scrub & Steam Bath; treatment directory",
-      "observed_ttfb_ms": 67
+      "observed_ttfb_ms": 121
     },
     {
       "page": "Couples Deep Tissue Massage, Body Scrub & Steam Bath",
@@ -527,7 +527,7 @@
       "campaign": "RICA APEX — Westlands",
       "ad_group": "Spa and Massage",
       "sitelink_or_keywords": "Couples Deep Tissue Massage, Body Scrub & Steam Bath; treatment directory",
-      "observed_ttfb_ms": 66
+      "observed_ttfb_ms": 1188
     },
     {
       "page": "Couples Aromatherapy Massage, Body Scrub & Steam Bath",
@@ -542,7 +542,7 @@
       "campaign": "RICA APEX — Westlands",
       "ad_group": "Spa and Massage",
       "sitelink_or_keywords": "Couples Aromatherapy Massage, Body Scrub & Steam Bath; treatment directory",
-      "observed_ttfb_ms": 54
+      "observed_ttfb_ms": 1149
     },
     {
       "page": "Couples Moroccan Bath",
@@ -557,7 +557,7 @@
       "campaign": "RICA APEX — Westlands",
       "ad_group": "Spa and Massage",
       "sitelink_or_keywords": "Couples Moroccan Bath; treatment directory",
-      "observed_ttfb_ms": 41
+      "observed_ttfb_ms": 61
     }
   ]
 }

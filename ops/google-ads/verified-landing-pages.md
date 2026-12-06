@@ -1,14 +1,14 @@
 # Verified Rica Spa advertising destinations
 
-Verified December 6, 2026 Nairobi time on Cloudflare Pages deployment `6ec5b877-1361-4773-a6f6-c8afdf8d8778`.
+Verified December 6, 2026 Nairobi time on Cloudflare Pages deployment `3e725014-ccc9-463b-981b-5ea298b66fa8`.
 Every URL returned HTTP 200 over trusted HTTPS. Keep the draft on this single hostname. Both branded hostnames failed certificate validation during the release check.
 Phone checks used Chromium emulation at 320, 393 and 414 CSS pixels. The treatment rows share the tested Deep Tissue template. Sports and Thai keywords point to the same combined service.
 
 | Final URL | HTTP and redirects | Page title | Mobile compatibility | Primary CTA | Draft campaign, ad group and placement |
 | --- | --- | --- | --- | --- | --- |
 | [Homepage](https://ricaspa.pages.dev/) | 200; Direct HTTP response; mobile JavaScript forwards to /mobile/ with query parameters | Rica Spa \| Best Massage & Spa in Westlands, Nairobi | Verified in three Chromium phone viewports; redirects by script at mobile width | Book a Session | RICA SHIELD — Brand Defence / Rica Spa Brand / Rica Spa brand keywords |
-| [Mobile homepage](https://ricaspa.pages.dev/mobile/) | 200; Direct HTTP response | Mobile Spa \| Rica Spa | Verified in three Chromium phone viewports | Book a Session | RICA SHIELD — Brand Defence / Rica Spa Brand / Rica Spa brand keywords |
-| [Services directory](https://ricaspa.pages.dev/mobile/?browse=1) | 200; Direct HTTP response | Mobile Spa \| Rica Spa | Verified in three Chromium phone viewports | Browse by category and choose a treatment | RICA APEX — Westlands / Spa and Massage / Explore Our Services; Signature Treatments |
+| [Mobile homepage](https://ricaspa.pages.dev/mobile/) | 200; Direct HTTP response | Rica Spa \| Westlands, Nairobi | Verified in three Chromium phone viewports | Book a Session | RICA SHIELD — Brand Defence / Rica Spa Brand / Rica Spa brand keywords |
+| [Services directory](https://ricaspa.pages.dev/mobile/?browse=1) | 200; Direct HTTP response | Rica Spa \| Westlands, Nairobi | Verified in three Chromium phone viewports | Browse by category and choose a treatment | RICA APEX — Westlands / Spa and Massage / Explore Our Services; Signature Treatments |
 | [Booking](https://ricaspa.pages.dev/mobile/book) | 200; Direct HTTP response | Request a reservation \| Rica Spa | Verified in three Chromium phone viewports | Request availability on WhatsApp | RICA ELITE — Luxury & Travel / Luxury and Travel / Book Your Treatment |
 | [Gift vouchers](https://ricaspa.pages.dev/vouchers) | 200; Direct HTTP response | Gift Vouchers \| Rica Spa Westlands, Nairobi | Verified in three Chromium phone viewports | Request voucher on WhatsApp | RICA GIFT — Vouchers / Gift Vouchers / Gift voucher keywords; voucher sitelink |
 | [Contact and directions](https://ricaspa.pages.dev/mobile/find-us) | 200; Direct HTTP response | Find Us \| Rica Spa | Verified in three Chromium phone viewports | Get directions | RICA SHIELD — Brand Defence / Rica Spa Brand / Contact & Directions |
