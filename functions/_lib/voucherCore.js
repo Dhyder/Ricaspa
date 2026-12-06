@@ -82,10 +82,17 @@ export function resolveVoucherOrder(body) {
   const {
     type, value, buyerName, buyerEmail, buyerPhone,
     giftingOthers, toName, recipientEmail, fromName, message,
-  } = body;
+  } = body || {};
 
   if (!buyerEmail || !buyerName || !value || !type) {
     return { error: "Missing required fields" };
+  }
+  const validEmail = address => typeof address === "string" && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(address);
+  if (typeof buyerName !== "string" || !buyerName.trim() || !validEmail(buyerEmail)) {
+    return { error: "Enter a name and a valid email for the buyer." };
+  }
+  if (giftingOthers && recipientEmail && !validEmail(recipientEmail)) {
+    return { error: "Enter a valid recipient email." };
   }
   if (type === "discount") {
     return { error: "Discount vouchers aren't available yet" };
@@ -103,13 +110,13 @@ export function resolveVoucherOrder(body) {
     resolvedValue = String(price);
   } else {
     const numeric = Number(value);
-    // TEMP: lowered from 500 to 1 for a real-money smoke test. Restore to
-    // 500 (or your actual minimum) before this goes live for real customers.
-    if (!numeric || numeric < 500) return { error: "Enter a valid voucher amount" };
+    if (!Number.isFinite(numeric) || numeric < 500 || !/^\d+(?:\.\d{1,2})?$/.test(String(value))) {
+      return { error: "Enter a valid voucher amount" };
+    }
     resolvedValue = String(numeric);
   }
 
-  if (giftingOthers && !toName) {
+  if (giftingOthers && (typeof toName !== "string" || !toName.trim())) {
     return { error: "Recipient name is required for gifts" };
   }
 

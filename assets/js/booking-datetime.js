@@ -1,4 +1,6 @@
 import { bookingTimes, bookingWindow } from "./booking-hours.js";
+import { treatments } from "./treatment-catalog.js";
+import { bookingReference, reservationLink } from "./whatsapp-reservation.js";
 
 document.addEventListener("DOMContentLoaded", () => {
   const form = document.querySelector('form[action="/api/book-session"]');
@@ -9,12 +11,23 @@ document.addEventListener("DOMContentLoaded", () => {
   const service = form.querySelector('select[name="service"]');
   const thumbnail = form.querySelector("[data-service-thumbnail]");
   const whatsapp = form.querySelector("[data-booking-whatsapp]");
+  const guests = form.querySelector("[data-booking-guests]");
+  const catalog = new Map(Object.values(treatments).map(item => [item.name, item]));
+  let reference;
+  let submitted = false;
 
   function showWhatsApp(scroll = false) {
-    const details = [service.value, date.value, time.value].filter(Boolean);
-    const message = "Hi Rica Spa, I'd like help booking a session." +
-      (details.length ? "\nMy preference: " + details.join(" / ") + "." : "");
-    whatsapp.href = "https://wa.me/254703274416?" + new URLSearchParams({ text: message });
+    if (!whatsapp || submitted) return;
+    reference ??= bookingReference();
+    const treatment = service.value === "Not sure yet" ? "" : service.value;
+    whatsapp.href = reservationLink({
+      treatment,
+      price: catalog.get(treatment)?.price,
+      date: date.value,
+      time: time.value,
+      guests: guests?.value || (treatment.startsWith("Couples ") ? "2" : "1"),
+      reference,
+    });
     whatsapp.hidden = false;
     if (scroll) whatsapp.scrollIntoView({ block: "nearest" });
   }
@@ -35,13 +48,26 @@ document.addEventListener("DOMContentLoaded", () => {
       thumbnail.hidden = !image;
       if (image) thumbnail.src = image;
     }
+    if (guests || !whatsapp.hidden) showWhatsApp();
   }
 
   for (const field of [date, service]) field.addEventListener("change", refresh);
+  time.addEventListener("change", () => showWhatsApp());
+  guests?.addEventListener("change", () => showWhatsApp());
+  service.addEventListener("change", () => {
+    if (guests && service.value.startsWith("Couples ") && guests.value === "1") {
+      guests.value = "2";
+      showWhatsApp();
+    }
+  });
+  if (guests && service.value.startsWith("Couples ") && guests.value === "1") guests.value = "2";
   window.addEventListener("pageshow", refresh);
   form.addEventListener("rica:form-error", () => showWhatsApp(true));
   form.addEventListener("invalid", () => showWhatsApp(), true);
-  form.addEventListener("rica:form-success", () => { whatsapp.hidden = true; });
+  form.addEventListener("rica:form-success", () => {
+    submitted = true;
+    if (whatsapp) whatsapp.hidden = true;
+  });
   form.addEventListener("submit", (event) => {
     refresh();
     if (!form.reportValidity()) {

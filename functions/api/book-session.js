@@ -32,7 +32,10 @@ export async function onRequestPost(context) {
   const service = (form.get("service") || "").toString().trim();
   const date = (form.get("date") || "").toString().trim();
   const time = (form.get("time") || "").toString().trim();
-  const message = (form.get("message") || "").toString().trim();
+  const requestedGuests = form.get("guests");
+  const guestCount = ["1", "2", "3 or more"].includes(requestedGuests) ? requestedGuests : null;
+  const notes = (form.get("message") || "").toString().trim();
+  const message = [guestCount ? "Guests: " + guestCount : "", notes].filter(Boolean).join("\n");
   if (!name || !email || !phone || !date || !time) return ok("Please fill in your name, email, phone, date and time.");
   if (!isValidEmail(email)) return ok("That email address doesn't look right — please check it and try again.");
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !/^\d{2}:\d{2}$/.test(time)) return ok("Date/time format wasn't recognized — please use the date and time pickers and try again.");

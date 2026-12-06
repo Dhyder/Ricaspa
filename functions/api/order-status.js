@@ -22,6 +22,7 @@ export async function onRequestGet(context) {
         emailWarning: order.email_warning || null,
         emailState: order.email_state || null,
         value: order.value ?? null,
+        revenueEligible: order.payment_provider === "intasend" && order.payment_state === "completed",
       });
     }
 

@@ -486,3 +486,7 @@ body.salon:not(.salon-treatment) { padding-bottom: calc(4.1rem + env(safe-area-i
 .salon .rica-experience-note { font-size: .76rem; color: var(--rica-muted); margin: .6rem 0 0; }
 
 body.salon :is(a,button,summary), body.salon .quiz-secondary { text-decoration: none !important; }
+
+
+.salon-booking .booking-next { width: 100%; min-height: 44px; color: var(--rica-gold); border: 1px solid var(--rica-border); }
+.salon-booking .booking-whatsapp-link { background: var(--rica-gold); color: var(--rica-background); font-weight: 700; }

@@ -1,0 +1,38 @@
+﻿Category,Match type,Keyword
+Inappropriate,Phrase,happy ending
+Inappropriate,Phrase,extra services
+Inappropriate,Broad,sexual
+Inappropriate,Broad,erotic
+Inappropriate,Broad,sensual
+Inappropriate,Broad,escort
+Inappropriate,Broad,escorts
+Inappropriate,Broad,nude
+Inappropriate,Broad,naked
+Inappropriate,Broad,porn
+Inappropriate,Broad,xxx
+Inappropriate,Broad,brothel
+Inappropriate,Phrase,adult massage
+Employment,Phrase,massage jobs
+Employment,Phrase,spa jobs
+Employment,Broad,vacancies
+Employment,Broad,salary
+Employment,Broad,recruitment
+Employment,Broad,internship
+Education,Phrase,massage training
+Education,Phrase,massage courses
+Education,Phrase,massage school
+Education,Broad,certificate
+Education,Broad,tutorial
+Education,Phrase,how to massage
+Equipment,Broad,free
+Equipment,Broad,cheap
+Equipment,Broad,cheapest
+Equipment,Phrase,massage machine
+Equipment,Phrase,massage chair
+Equipment,Phrase,massage gun
+Equipment,Broad,wholesale
+Equipment,Broad,supplier
+Voucher abuse,Phrase,free voucher
+Voucher abuse,Phrase,voucher generator
+Voucher abuse,Phrase,voucher hack
+Voucher abuse,Phrase,free gift card

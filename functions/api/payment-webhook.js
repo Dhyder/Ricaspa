@@ -4,12 +4,17 @@ import { finalizeVoucher } from "../_lib/voucherCore.js";
 import { claimPaymentForFinalization, markPaymentFailed, markFinalizationSuccess, markFinalizationFailed } from "../_lib/ledger.js";
 import { sendTikTokEvent } from "../_lib/tiktokEvents.js";
 
+function minorUnits(amount) {
+  const digits = /^(\d+)(?:\.(\d{1,2}))?$/.exec(String(amount));
+  return digits ? BigInt(digits[1]) * 100n + BigInt((digits[2] || "").padEnd(2, "0")) : null;
+}
+
 export async function onRequestPost(context) {
   const { request, env } = context;
   let body; try { body = await request.json(); } catch { return new Response("Invalid body", { status: 400 }); }
-  const { challenge, state, api_ref: ref } = body;
-  if (challenge !== env.INTASEND_WEBHOOK_CHALLENGE) return new Response("Invalid challenge", { status: 401 });
-  if (!ref) return new Response("Missing api_ref", { status: 400 });
+  const { challenge, state, api_ref: ref, currency, value } = body || {};
+  if (!env.INTASEND_WEBHOOK_CHALLENGE || challenge !== env.INTASEND_WEBHOOK_CHALLENGE) return new Response("Invalid challenge", { status: 401 });
+  if (typeof ref !== "string" || !ref) return new Response("Missing api_ref", { status: 400 });
 
   if (state === "FAILED" || state === "CANCELED") {
     await env.VOUCHERS.delete(`pending:${ref}`);
@@ -19,13 +24,21 @@ export async function onRequestPost(context) {
   }
   if (state !== "COMPLETE") return new Response("OK");
 
-  const d1Claim = await claimPaymentForFinalization(env, ref);
-  if (d1Claim === false) return new Response("OK");
+  if (!env.DB || !env.VOUCHERS) return new Response("Order storage unavailable", { status: 503 });
   const pendingRaw = await env.VOUCHERS.get(`pending:${ref}`);
   if (!pendingRaw) return new Response("OK");
 
+  const { order } = JSON.parse(pendingRaw);
+  const expected = minorUnits(order.value);
+  if (currency !== "KES" || expected === null || minorUnits(value) !== expected) {
+    console.error("Voucher requires payment reconciliation", ref);
+    return new Response("Payment amount or currency mismatch", { status: 422 });
+  }
+
+  const d1Claim = await claimPaymentForFinalization(env, ref);
+  if (d1Claim !== true) return new Response("OK");
+
   try {
-    const { order } = JSON.parse(pendingRaw);
     const { code, emailWarning } = await finalizeVoucher(env, order, ref);
     await env.VOUCHERS.put(`completed:${ref}`, JSON.stringify({ code, emailWarning: emailWarning || null }), { expirationTtl: 2592000 });
     await markFinalizationSuccess(env, ref, code, emailWarning);

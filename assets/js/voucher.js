@@ -32,7 +32,7 @@ import { SERVICES } from "./voucher-services.js";
         // re-firing on page refresh, since this success page is reachable
         // again via the same ?ref= URL).
         const firedKey = 'rica:voucher-conversion-fired:' + ref;
-        if (!sessionStorage.getItem(firedKey)) {
+        if (data.revenueEligible === true && data.value > 0 && !sessionStorage.getItem(firedKey)) {
           if (typeof gtag === 'function') {
             gtag('event', 'conversion', {
               // Relabeled 2026-08-30 when the conversion action was recreated
@@ -52,17 +52,6 @@ import { SERVICES } from "./voucher-services.js";
               currency: 'KES',
               content_type: 'product',
               content_name: 'Rica Spa Gift Voucher',
-            });
-          }
-          if (typeof ttq !== 'undefined' && ttq.track) {
-            ttq.track('Purchase', {
-              value: typeof data.value === 'number' ? data.value : 0,
-              currency: 'KES',
-              content_type: 'product',
-              contents: [{
-                content_id: 'rica-spa-gift-voucher',
-                content_name: 'Rica Spa Gift Voucher',
-              }],
             });
           }
           sessionStorage.setItem(firedKey, '1');
@@ -145,6 +134,19 @@ import { SERVICES } from "./voucher-services.js";
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
+    if (form.dataset.checkoutMode === 'assisted') {
+      const selected = serviceSelect.selectedOptions[0];
+      const amount = document.getElementById('valueInput').value;
+      const selection = currentType === 'service'
+        ? selected?.textContent
+        : 'KES ' + Number(amount).toLocaleString('en-KE');
+      const gifting = giftOthersCheckbox.checked ? ' This is a gift for someone else.' : '';
+      const url = new URL('https://wa.me/254703274416');
+      url.searchParams.set('text', "Hello Rica Spa, I'd like help purchasing a voucher" +
+        (selection ? ' for ' + selection : '') + '.' + gifting + ' Please confirm payment and delivery.');
+      window.location.assign(url.href);
+      return;
+    }
     const statusEl = document.getElementById('voucherStatus');
     const submitBtn = document.getElementById('voucherSubmitBtn');
     statusEl.textContent = '';

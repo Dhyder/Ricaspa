@@ -14,25 +14,8 @@ document.addEventListener('rica:form-success', function (event) {
   const action = event.detail && event.detail.action;
 
   if (action === '/api/book-session') {
-    if (typeof gtag === 'function') {
-      gtag('event', 'conversion', {
-        'send_to': 'AW-16973029826/R1P-CLaU3ugcEMLDr50_',
-        'value': 1.0,
-        'currency': 'USD',
-      });
-    }
-    if (typeof fbq === 'function') {
-      // 'Schedule' is Meta's standard event for booking an appointment —
-      // lets Meta's ad delivery optimize for actual bookings, not just clicks.
-      fbq('track', 'Schedule');
-    }
-    if (typeof ttq !== 'undefined' && ttq.track) {
-      // 'Schedule' is TikTok's own standard event for appointment bookings —
-      // same semantics as the Meta 'Schedule' event fired just above.
-      ttq.track('Schedule', {
-        contents: [{ content_id: 'booking-request', content_name: 'Booking Request' }],
-      });
-    }
+    // A booking request is engagement. Staff confirmation is a separate event.
+    if (typeof gtag === 'function') gtag('event', 'booking_request_submitted');
     return;
   }
 

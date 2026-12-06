@@ -38,6 +38,13 @@ async function isRateLimited(env, ip) {
 export async function onRequestPost(context) {
   const { request, env } = context;
 
+  if (env.ENABLE_ONLINE_VOUCHER_CHECKOUT !== "true") {
+    return json({ error: "Ask Rica Spa on WhatsApp to confirm payment and delivery." }, 503);
+  }
+  if (!env.DB || !env.VOUCHERS || !env.INTASEND_PUBLISHABLE_KEY || !env.INTASEND_WEBHOOK_CHALLENGE) {
+    return json({ error: "Online checkout is unavailable. Please contact Rica Spa." }, 503);
+  }
+
   const ip = request.headers.get("cf-connecting-ip") || "unknown";
   if (await isRateLimited(env, ip)) {
     return json({ error: "Too many attempts. Please wait a few minutes and try again." }, 429);
@@ -62,7 +69,7 @@ export async function onRequestPost(context) {
       { expirationTtl: 60 * 60 * 2 } // pending orders expire after 2 hours if unpaid
     );
   } catch (err) {
-    return json({ error: "Could not start order", detail: String(err) }, 500);
+    return json({ error: "Could not start order" }, 500);
   }
 
   try {
@@ -71,7 +78,7 @@ export async function onRequestPost(context) {
     // If D1 is configured, do not allow a payment attempt to proceed without
     // a ledger row. If D1 is not configured yet, recordOrderAttempt is a no-op.
     await env.VOUCHERS.delete(`pending:${ref}`);
-    return json({ error: "Could not record order", detail: String(err) }, 500);
+    return json({ error: "Could not record order" }, 500);
   }
 
   const description =

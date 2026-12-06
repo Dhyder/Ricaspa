@@ -1,0 +1,9 @@
+Event,Classification,Launch state
+Service viewed,Engagement,Deferred
+Service selected,Engagement,Deferred
+Booking initiated,Engagement,Deferred
+WhatsApp opened,Secondary candidate,No conversion configured
+Qualified enquiry,Primary candidate,Staff validation and account setup pending
+Confirmed appointment,Primary candidate,Staff confirmation and account setup pending
+Verified voucher purchase,Revenue conversion,Existing verified payment path only
+Completed payment,Revenue conversion,Deduplicate against voucher purchase by order reference

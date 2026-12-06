@@ -14,7 +14,11 @@ const occasion = query.get("occasion");
 if (message && !message.value && ["Birthday", "Anniversary", "Bridal", "Group spa day", "Other celebration"].includes(occasion)) {
   const parts = ["Occasion: " + occasion + "."];
   const guests = query.get("guests");
-  if (["1", "2", "3-5", "6+"].includes(guests)) parts.push("Guests: " + guests + ".");
+  if (["1", "2", "3-5", "6+"].includes(guests)) {
+    parts.push("Guests: " + guests + ".");
+    const selector = message.form.querySelector("[data-booking-guests]");
+    if (selector) selector.value = ["1", "2"].includes(guests) ? guests : "3 or more";
+  }
   const date = query.get("date");
   if (date && /^\d{4}-\d{2}-\d{2}$/.test(date)) document.querySelector('#reservation-form [name="date"]').value = date;
   try {

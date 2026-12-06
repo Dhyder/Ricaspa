@@ -12,6 +12,8 @@ export async function onRequest(context) {
   const url = new URL(context.request.url);
   const path = url.pathname.replace(/\/+$/, "") || "/";
 
+  if (/^\/ops(?:\/|$)/i.test(path)) return new Response("Not found", { status: 404 });
+
   if (path.startsWith("/dashboard/assets/") || path.startsWith("/dashboard/images/")) {
     return context.next();
   }
@@ -37,8 +39,5 @@ export async function onRequest(context) {
   return new HTMLRewriter()
     .on("head", { element(element) {
       element.append('<meta name="theme-color" content="#173d31">', { html: true });
-    }})
-    .on("body", { element(element) {
-      element.append('<script src="/assets/js/tiktok-events.js" defer></script>', { html: true });
     }}).transform(response);
 }

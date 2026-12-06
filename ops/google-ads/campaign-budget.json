@@ -1,0 +1,13 @@
+﻿{
+  "currency": "USD",
+  "monthlyCeiling": 1500,
+  "priorEnabledSearch": {"id": "22796414339", "configuredDaily": 14},
+  "preservePaused": ["22405978487", "23459003919"],
+  "campaigns": [
+    {"name":"RICA APEX — Westlands","status":"Paused","daily":25,"absoluteTopShare":90,"maxCpc":1},
+    {"name":"RICA ELITE — Luxury & Travel","status":"Paused","daily":10,"absoluteTopShare":85,"maxCpc":1.25},
+    {"name":"RICA GIFT — Vouchers","status":"Paused","daily":8,"absoluteTopShare":80,"maxCpc":0.80},
+    {"name":"RICA SHIELD — Brand Defence","status":"Paused","daily":2,"absoluteTopShare":95,"maxCpc":0.40},
+    {"name":"RICA — Competitor experiment","status":"Paused","activeAllocation":0}
+  ]
+}

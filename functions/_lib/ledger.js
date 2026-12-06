@@ -47,7 +47,7 @@ export async function markPaymentFailed(env, ref, reason) {
     UPDATE orders
     SET payment_state = 'failed', finalization_state = 'failed',
         failure_reason = ?, updated_at = ?
-    WHERE ref = ?
+    WHERE ref = ? AND payment_state != 'completed'
   `).bind(String(reason || 'FAILED'), now, ref).run();
 }
 

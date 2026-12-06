@@ -1,14 +1,17 @@
 // POST /api/create-voucher
-// TEST MODE ONLY — requires X-Test-Secret and testMode=true.
+// TEST MODE ONLY — localhost only, explicitly enabled, with X-Test-Secret and testMode=true.
 import { resolveVoucherOrder, finalizeVoucher, generateRef, json } from "../_lib/voucherCore.js";
 import { recordOrderAttempt, claimPaymentForFinalization, markFinalizationSuccess, markFinalizationFailed } from "../_lib/ledger.js";
-import { sendTikTokEvent } from "../_lib/tiktokEvents.js";
 
 export async function onRequestPost(context) {
   const { request, env } = context;
+  const hostname = new URL(request.url).hostname;
+  if (env.ENABLE_LOCAL_VOUCHER_TEST !== "true" || !["localhost", "127.0.0.1", "[::1]"].includes(hostname)) {
+    return json({ error: "Not found." }, 404);
+  }
   if (!env.TEST_MODE_SECRET || request.headers.get("X-Test-Secret") !== env.TEST_MODE_SECRET) return json({ error: "Not authorized" }, 401);
   let body; try { body = await request.json(); } catch { return json({ error: "Invalid request body" }, 400); }
-  if (!body.testMode) return json({ error: "This endpoint is test-mode only." }, 400);
+  if (body?.testMode !== true) return json({ error: "This endpoint is test-mode only." }, 400);
   const { error, order } = resolveVoucherOrder(body); if (error) return json({ error }, 400);
   const ref = generateRef();
   try {
@@ -19,7 +22,6 @@ export async function onRequestPost(context) {
     await env.VOUCHERS.put(`completed:${ref}`, JSON.stringify({ code, emailWarning: emailWarning || null }), { expirationTtl: 2592000 });
     await markFinalizationSuccess(env, ref, code, emailWarning);
     await env.VOUCHERS.delete(`pending:${ref}`); await env.VOUCHERS.delete(`failed:${ref}`);
-    await sendTikTokEvent(env, request, { event: "Purchase", eventId: ref, value: Number(order.value), currency: "KES", email: order.buyerEmail, phone: order.buyerPhone, externalId: ref, pageUrl: new URL("/vouchers.html", request.url).toString(), description: order.serviceName || `Gift voucher (${order.type})` }).catch(err => console.error("TikTok test Purchase failed", ref, String(err)));
     return json({ success: true, test: true, ref, code, emailWarning: emailWarning || null });
   } catch (err) {
     await markFinalizationFailed(env, ref, err);
