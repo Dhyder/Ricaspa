@@ -23,7 +23,6 @@
       || campaigns.filter(entry => entry.startDate <= today && today <= entry.endDate)
         .sort((a, b) => b.priority - a.priority || a.id.localeCompare(b.id))[0]
       || config.evergreen;
-    banner.dataset.seasonId = active.id || "evergreen";
     banner.querySelector("h2").textContent = active.headline;
     banner.querySelector("p").textContent = home ? active.copy : active.voucherPromotion || active.copy;
     if (home) {
@@ -63,6 +62,8 @@
       offer.hidden = !active.approvedPromotion;
       offer.textContent = active.approvedPromotion || "";
     }
+    banner.dispatchEvent(new Event("rica-season-changed", { bubbles: true }));
+    banner.dataset.seasonId = active.id || "evergreen";
   }
 
   fetch("/config/seasonal-campaigns.json")

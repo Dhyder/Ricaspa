@@ -9,13 +9,13 @@
     if (!link?.matches("a[href]")) return;
     const url = new URL(link.href);
     if (url.origin !== location.origin || !/^\/(?:mobile(?:\/|$)|treatments\/|vouchers(?:\.html)?$|experience(?:\/|$)|$)/.test(url.pathname)) return;
-    if (url.pathname === location.pathname && url.hash && !url.search) return;
     for (const [name, value] of parameters) {
       if (!url.searchParams.has(name)) url.searchParams.set(name, value);
     }
     if (url.href !== link.href) link.href = url.href;
   }
   document.querySelectorAll("a[href]").forEach(preserve);
+  document.addEventListener("rica-season-changed", ({ target }) => target.querySelectorAll("a[href]").forEach(preserve));
   for (const event of ["click", "auxclick", "contextmenu"]) {
     document.addEventListener(event, target => preserve(target.target.closest?.("a")), { capture: true });
   }
