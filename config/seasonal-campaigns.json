@@ -1,0 +1,60 @@
+{
+  "timezone": "Africa/Nairobi",
+  "enabled": true,
+  "override": null,
+  "evergreen": {
+    "headline": "A Moment of Calm",
+    "copy": "Take time for yourself or give someone a visit to Rica Spa.",
+    "primaryCta": { "label": "Explore gift vouchers", "destination": "/vouchers" }
+  },
+  "campaigns": [
+    {
+      "id": "festive-2026",
+      "occasion": "Christmas and Boxing Day",
+      "startDate": "2026-12-06",
+      "endDate": "2026-12-26",
+      "enabled": true,
+      "priority": 10,
+      "headline": "The Gift of Tranquility",
+      "copy": "Give someone a moment of calm, or make time for a festive massage in Westlands.",
+      "primaryCta": { "label": "Explore gift vouchers", "destination": "/vouchers" },
+      "image": "/assets/img/restaurant/misc-square-1.jpeg",
+      "featuredTreatments": [
+        { "label": "Aromatherapy", "destination": "/treatments/aromatherapy-massage" },
+        { "label": "Moroccan Bath", "destination": "/treatments/moroccan-bath-ritual" }
+      ],
+      "voucherPromotion": "Choose a treatment or set a gift amount. Rica Spa will confirm payment and delivery on WhatsApp."
+    },
+    {
+      "id": "jamhuri-2026",
+      "occasion": "Jamhuri Day",
+      "startDate": "2026-12-11",
+      "endDate": "2026-12-12",
+      "enabled": true,
+      "priority": 20,
+      "headline": "A Golden Moment of Calm",
+      "copy": "Make time for a massage in Westlands this Jamhuri Day, or give someone a Rica Spa voucher.",
+      "primaryCta": { "label": "Explore gift vouchers", "destination": "/vouchers" },
+      "featuredTreatments": [
+        { "label": "Swedish Massage", "destination": "/treatments/swedish-massage-1-hour" }
+      ],
+      "voucherPromotion": "Choose a gift amount or treatment and enquire on WhatsApp."
+    },
+    {
+      "id": "new-year-2027",
+      "occasion": "New Year's Eve and New Year's Day",
+      "startDate": "2026-12-27",
+      "endDate": "2027-01-03",
+      "enabled": true,
+      "priority": 10,
+      "headline": "Begin the New Year Renewed",
+      "copy": "Leave the holiday rush behind with a massage or spa ritual in Westlands.",
+      "primaryCta": { "label": "Request a reservation", "destination": "/mobile/book" },
+      "featuredTreatments": [
+        { "label": "Deep Tissue Massage", "destination": "/treatments/deep-tissue-massage-1-hour" },
+        { "label": "Moroccan Bath", "destination": "/treatments/moroccan-bath-ritual" }
+      ],
+      "voucherPromotion": "Give someone a fresh start with a Rica Spa voucher."
+    }
+  ]
+}

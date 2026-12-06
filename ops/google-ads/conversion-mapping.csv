@@ -3,6 +3,7 @@ Service viewed,Engagement,Deferred
 Service selected,Engagement,Deferred
 Booking initiated,Engagement,Deferred
 WhatsApp opened,Secondary candidate,No conversion configured
+Voucher enquiry,Secondary candidate,Assisted WhatsApp flow; no conversion configured
 Qualified enquiry,Primary candidate,Staff validation and account setup pending
 Confirmed appointment,Primary candidate,Staff confirmation and account setup pending
 Verified voucher purchase,Revenue conversion,Existing verified payment path only

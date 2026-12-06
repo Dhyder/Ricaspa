@@ -1,0 +1,29 @@
+{
+  "activation": "unpublished",
+  "callouts": [
+    "Westlands, Nairobi",
+    "Gift Vouchers",
+    "WhatsApp Booking",
+    "Couples Packages"
+  ],
+  "structuredSnippet": {
+    "header": "Service catalog",
+    "values": [
+      "Swedish Massage",
+      "Deep Tissue Massage",
+      "Aromatherapy",
+      "Moroccan Bath"
+    ]
+  },
+  "location": {
+    "name": "Rica Spa",
+    "address": "Reliable Towers, 10th Floor, Mogotio Road, Westlands, Nairobi",
+    "draftInstructions": "Verify and link the matching Business Profile from the Ads account."
+  },
+  "call": {
+    "country": "KE",
+    "number": "+254703274416",
+    "draftInstructions": "Verify asset eligibility and staffed response times in the Ads account."
+  },
+  "promotionAssets": []
+}

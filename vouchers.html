@@ -21,11 +21,15 @@
   <!-- End Meta Pixel Code -->
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <script src="/assets/js/rica-loader.js"></script>
+  <link rel="canonical" href="https://ricaspa.pages.dev/vouchers">
+  <link rel="stylesheet" href="/assets/css/rica-seasonal.css">
+  <script src="/assets/js/rica-seasonal.js" defer></script>
   <meta property="og:title" content="Rica Spa | Gift Vouchers">
   <meta property="og:description"
     content="Give the gift of rest. Buy a Rica Spa gift voucher online, delivered straight to your inbox.">
-  <meta property="og:image" content="https://www.ricaspa.beauty/assets/img/restaurant/banner1.jpeg">
-  <meta property="og:url" content="https://www.ricaspa.beauty/vouchers">
+  <meta property="og:image" content="https://ricaspa.pages.dev/assets/img/restaurant/banner1.jpeg">
+  <meta property="og:url" content="https://ricaspa.pages.dev/vouchers">
   <meta property="og:type" content="website">
   <title>Gift Vouchers | Rica Spa Westlands, Nairobi</title>
   <meta name="robots" content="noindex, nofollow">
@@ -37,7 +41,7 @@
   <!-- Favicons -->
   <link href="assets/img/favicon.png" rel="icon">
   <link href="/icons/icon-180.png" rel="apple-touch-icon">
-  <meta name="theme-color" content="#173d31">
+  <meta name="theme-color" content="#141414">
 
   <!-- Fonts -->
   <link href="https://fonts.googleapis.com" rel="preconnect">
@@ -149,12 +153,14 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
   <!-- End Meta Pixel Code -->
 
   <link rel="stylesheet" href="/assets/css/appkart-salon.css?v=2" media="(max-width: 767px)">
-  <link rel="stylesheet" href="/assets/css/rica-salon-theme.css?v=14" media="(max-width: 767px)">
+  <link rel="stylesheet" href="/assets/css/rica-salon-theme.css?v=15" media="(max-width: 767px)">
   <style>#voucherForm [hidden] { display: none !important; }</style>
+  <script src="/assets/js/rica-attribution.js" defer></script>
 </head>
 
 <body class="index-page salon salon-treatment salon-vouchers">
 
+  <div class="rica-loader" aria-hidden="true"><img src="/assets/img/logo.png" width="88" height="88" alt="" fetchpriority="high"></div>
   <header id="header" class="header d-flex align-items-center sticky-top">
     <div class="container position-relative d-flex align-items-center justify-content-between">
 
@@ -216,6 +222,11 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
               </div>
 
               <div id="voucherFormView">
+              <section class="rica-seasonal" data-seasonal="voucher" aria-label="Gift vouchers">
+  <h2>A Moment of Calm</h2>
+  <p>Choose a gift amount or treatment and enquire on WhatsApp.</p>
+  <p data-season-offer hidden></p>
+</section>
               <h2 class="text-center d-none d-md-block">Give a Rica Spa voucher</h2>
               <p class="voucher-intro text-center">Choose a gift amount or treatment.</p>
 
@@ -390,7 +401,7 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
 
 
   <!-- Preloader -->
-  <div id="preloader"></div>
+
 
   <!-- Vendor JS Files -->
   <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>

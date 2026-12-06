@@ -1,8 +1,8 @@
 /* Rica Spa brand layer for the Appkart salon screens. */
 body.salon {
-  --rica-background: #111211;
-  --rica-surface: #1c1d1b;
-  --rica-field: #252723;
+  --rica-background: #141414;
+  --rica-surface: #1c1c1c;
+  --rica-field: #242424;
   --rica-gold: #ceaf7f;
   --rica-text: #f4f7fa;
   --rica-muted: #d2ccc3;
@@ -10,13 +10,13 @@ body.salon {
   --theme-color: 206, 175, 127;
   --title-color: 244, 247, 250;
   --content-color: 210, 204, 195;
-  --bg-color: 37, 39, 35;
-  --white: 28, 29, 27;
-  --body-color: 17, 18, 17;
+  --bg-color: 36, 36, 36;
+  --white: 28, 28, 28;
+  --body-color: 20, 20, 20;
   --border-color: 73, 66, 56;
   color-scheme: dark;
   color: var(--rica-text);
-  background: linear-gradient(#111211b5, #111211ec), url("/assets/img/bg/abstract-bg-4.webp") center top / cover fixed;
+  background: linear-gradient(#141414b5, #141414ec), url("/assets/img/bg/abstract-bg-4.webp") center top / cover fixed;
   background-color: var(--rica-background);
   font-family: Poppins, system-ui, sans-serif;
 }
@@ -249,7 +249,7 @@ body.salon:not(.salon-treatment) { padding-bottom: calc(4.1rem + env(safe-area-i
   .salon-vouchers .type-toggle { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .4rem; }
   .salon-vouchers .rv-type { min-width: 0; min-height: 44px; padding: .4rem; font-size: .8rem; color: var(--rica-text); background: var(--rica-field); }
   .salon-vouchers .rv-type:disabled { display: none; }
-  .salon-vouchers .rv-type.active, .salon-vouchers .btn-submit { background: var(--rica-gold); border-color: var(--rica-gold); color: #111211; }
+  .salon-vouchers .rv-type.active, .salon-vouchers .btn-submit { background: var(--rica-gold); border-color: var(--rica-gold); color: #141414; }
   .salon-vouchers #voucherForm :is(input:not([type="checkbox"]),select,textarea) { background-color: var(--rica-field); color: var(--rica-text); border-color: var(--rica-border); font-size: 1rem; }
   .salon-vouchers .intasend-trust-badge img { max-width: 100%; height: auto; }
 }
@@ -453,9 +453,6 @@ body.salon:not(.salon-treatment) { padding-bottom: calc(4.1rem + env(safe-area-i
 .salon .salon-story-navigation [data-story-page]::before { content: ""; position: absolute; inset: 50% auto auto 50%; width: 6px; height: 6px; transform: translate(-50%, -50%); border-radius: 50%; background: #685b47; }
 .salon .salon-story-navigation [data-story-page][aria-current="true"]::before { background: var(--rica-gold); width: 8px; height: 8px; }
 .salon .salon-story-navigation [data-stories-pause] { min-width: 32px; min-height: 30px; }
-.salon .salon-sound { display: flex; align-items: center; gap: .45rem; margin: .35rem 0 .65rem; padding: .24rem .55rem; border-radius: .6rem; background: var(--rica-surface); color: var(--rica-muted); font-size: .73rem; }
-.salon .salon-sound button { width: 34px; height: 34px; padding: 0; border: 0; border-radius: 50%; background: var(--rica-gold); color: var(--rica-background); }
-.salon .salon-sound progress { flex: 1; min-width: 36px; height: .31rem; accent-color: var(--rica-gold); }
 .salon .rica-quiz-invite strong { font-size: .9rem; }
 .salon .rica-quiz-invite small { font-size: clamp(.65rem,2.7vw,.75rem); }
 .salon .quiz-guide { grid-template-columns: 42px minmax(0,1fr); }

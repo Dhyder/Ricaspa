@@ -1,5 +1,19 @@
 # Rica Apex Google Ads draft
 
+## Festive edition
+
+Use the existing four paused campaigns and add the six [paused seasonal ad groups](festive-ad-groups.csv) with their [exact and phrase keywords](festive-keywords.csv), [responsive ads](festive-responsive-search-ads.csv), [sitelinks](festive-sitelinks.csv) and [asset drafts](festive-asset-drafts.json). The [seasonal calendar](seasonal-calendar.json) identifies expiry, overlap and approval for each occasion. Date-confirmation holds apply to Eid and Diwali. Keep evergreen assets available when seasonal files expire.
+
+Use Search with Target Impression Share at Absolute Top. Retain experimental targets of 90%, 85%, 80% and 95% and CPC limits of $1.00, $1.25, $0.80 and $0.40 for APEX, ELITE, GIFT and SHIELD. The [festive proposal](festive-budget.json) redistributes the same $45/day toward vouchers. It remains unpublished and replaces any legacy $14/day allocation once authorized. Recheck month-to-date cost, current status and budget on the account before activating replacements.
+
+Use presence in the approved Westlands location and a starting 3 km radius. Review actual performance in Westlands, Riverside, Spring Valley and Parklands. Evaluate Gigiri, Village Market, Kitisuru, Muthaiga and Lavington separately before expanding beyond the approved radius. Use hospitality, business travel and wellness search intent and supported audiences in Observation. Check Search Partners, Display, AI Max, broad-match expansion, auto-tagging and targeting on the account before import.
+
+Keep competitor terms for Blossom Spa, Golden Bliss Spa and Spa Dreaming isolated in the existing unpublished experiment. Review search terms for irrelevant or inappropriate services, recruitment, training, equipment, voucher generators and abuse. Use scoped negatives supported by the search terms. Keep legitimate gifting and general massage queries eligible, and avoid competitor hotel affiliations in copy.
+
+Check the [Google Ads Editor mapping](https://support.google.com/google-ads/editor/answer/57747) using a local account export and its import preview. The CSVs passed local checks for character limits, campaign names and supported destinations. Editor import and account-side asset eligibility still require review. [RSA requirements](https://support.google.com/google-ads/answer/7684791) · [Sitelink requirements](https://support.google.com/google-ads/answer/2375416)
+
+## Evergreen package
+
 The draft includes four paused campaigns, ad groups, exact/phrase keywords, responsive ads, sitelinks, candidate negative categories and a separate competitor keyword file. Check the current account and approved landing pages before importing. Live activation and all campaign mutations require separate approval.
 
 - Use Google Ads Editor **Account > Import > From file**. Map columns against an account export and review the proposed changes. Import campaigns before groups, keywords and RSAs. Add sitelinks as assets, associate them to the intended campaigns, and review the wording and destinations. Candidate negatives are grouped for review and require mapping to shared lists or campaign negatives. Do not import the competitor keyword file until its separate paused campaign exists. No incremental active budget is assigned to it.

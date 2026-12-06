@@ -1,0 +1,16 @@
+{
+  "currency": "USD",
+  "status": "proposal-only",
+  "monthCeiling": 1500,
+  "replacesLegacyDaily": 14,
+  "dailyTotal": 45,
+  "budget30_4Days": 1368,
+  "dailyByCampaign": {
+    "RICA APEX — Westlands": 23,
+    "RICA ELITE — Luxury & Travel": 8,
+    "RICA GIFT — Vouchers": 12,
+    "RICA SHIELD — Brand Defence": 2
+  },
+  "biddingStrategy": "Target Impression Share, Absolute Top",
+  "retainOriginalCpcLimitsAndTargets": true
+}

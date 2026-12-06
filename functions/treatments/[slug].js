@@ -19,6 +19,7 @@ export function onRequestGet({ params }) {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${service} | Rica Spa</title>
+  <link rel="canonical" href="https://ricaspa.pages.dev/treatments/${escape(key)}">
   <meta name="description" content="${escape(summary)}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,8 +27,9 @@ export function onRequestGet({ params }) {
   <link rel="stylesheet" href="/assets/vendor/bootstrap/css/bootstrap.min.css">
   <link rel="stylesheet" href="/assets/vendor/bootstrap-icons/bootstrap-icons.css">
   <link rel="stylesheet" href="/assets/css/appkart-salon.css">
-  <link rel="stylesheet" href="/assets/css/rica-salon-theme.css?v=14">
+  <link rel="stylesheet" href="/assets/css/rica-salon-theme.css?v=15">
   <link rel="icon" href="/assets/img/favicon.png">
+  <script src="/assets/js/rica-attribution.js" defer></script>
 </head>
 <body class="salon lato-font salon-treatment">
   <header class="salon-main-header shop rica-guest-header">

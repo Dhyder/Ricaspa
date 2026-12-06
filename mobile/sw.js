@@ -1,6 +1,11 @@
-const key = "rica-mobile-offline-v1";
+const key = "rica-mobile-offline-v2";
 self.addEventListener("install", event => {
-  event.waitUntil(caches.open(key).then(cache => cache.add("/offline.html")));
+  event.waitUntil(caches.open(key).then(cache => cache.add("/offline.html")).then(() => self.skipWaiting()));
+});
+self.addEventListener("activate", event => {
+  event.waitUntil(caches.keys().then(keys => Promise.all(keys
+    .filter(name => name.startsWith("rica-mobile-offline-") && name !== key)
+    .map(name => caches.delete(name)))).then(() => self.clients.claim()));
 });
 self.addEventListener("fetch", event => {
   if (event.request.method !== "GET" || event.request.mode !== "navigate") return;

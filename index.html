@@ -2,6 +2,10 @@
 <html lang="en">
 
 <head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <script src="/assets/js/mobile-entry.js?v=2"></script>
+  <script src="/assets/js/rica-loader.js"></script>
   <!-- Meta Pixel Code -->
   <script>
   !function(f,b,e,v,n,t,s)
@@ -19,14 +23,15 @@
   src="https://www.facebook.com/tr?id=2326027024809294&ev=PageView&noscript=1"
   /></noscript>
   <!-- End Meta Pixel Code -->
-  <meta charset="utf-8">
-  <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <script src="/assets/js/mobile-entry.js"></script>
+  <link rel="canonical" href="https://ricaspa.pages.dev/">
+  <link rel="stylesheet" href="/assets/css/rica-seasonal.css">
+  <script src="/assets/js/rica-seasonal.js" defer></script>
+  <script src="/assets/js/salon-sound.js?v=2" defer></script>
   <meta property="og:title" content="Rica Spa | Massage & Wellness in Westlands, Nairobi">
   <meta property="og:description"
     content="Luxury massage and spa treatments in the heart of Westlands. Book your relaxation session today.">
-  <meta property="og:image" content="https://www.ricaspa.beauty/assets/img/restaurant/banner1.jpeg">
-  <meta property="og:url" content="https://www.ricaspa.beauty/">
+  <meta property="og:image" content="https://ricaspa.pages.dev/assets/img/restaurant/banner1.jpeg">
+  <meta property="og:url" content="https://ricaspa.pages.dev/">
   <meta property="og:type" content="website">
   <title>Rica Spa | Best Massage & Spa in Westlands, Nairobi</title>
   <meta name="description"
@@ -37,7 +42,7 @@
   <!-- Favicons -->
   <link href="assets/img/favicon.png" rel="icon">
   <link href="/icons/icon-180.png" rel="apple-touch-icon">
-  <meta name="theme-color" content="#173d31">
+  <meta name="theme-color" content="#141414">
 
   <!-- Fonts -->
   <link href="https://fonts.googleapis.com" rel="preconnect">
@@ -162,8 +167,8 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
   "@context": "https://schema.org",
   "@type": "DaySpa",
   "name": "Rica Spa",
-  "image": "https://www.ricaspa.beauty/assets/img/logo.png",
-  "url": "https://www.ricaspa.beauty/",
+  "image": "https://ricaspa.pages.dev/assets/img/logo.png",
+  "url": "https://ricaspa.pages.dev/",
   "telephone": "+254703274416",
   "priceRange": "KES 1500 - KES 20000",
   "address": {
@@ -196,10 +201,13 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
 
 
 
+  <script src="/assets/js/rica-attribution.js" defer></script>
 </head>
 
 <body class="index-page">
 
+  <div class="rica-loader" aria-hidden="true"><img src="/assets/img/logo.png" width="88" height="88" alt="" fetchpriority="high"></div>
+  <div class="rica-desktop-tunes" data-tunes-slot></div>
   <header id="header" class="header d-flex align-items-center sticky-top">
     <div class="container position-relative d-flex align-items-center justify-content-between">
 
@@ -307,6 +315,16 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
     </section><!-- /Hero Section -->
 
     <!-- About Section -->
+    <div class="container"><section class="rica-seasonal" data-seasonal="home" aria-label="Gifting and reservations">
+  <h2>A Moment of Calm</h2>
+  <p>Take time for yourself or give someone a visit to Rica Spa.</p>
+  <div class="rica-seasonal__actions">
+    <a data-season-primary href="/vouchers"><i class="bi bi-gift" aria-hidden="true"></i><span>Explore gift vouchers</span></a>
+    <a data-season-secondary href="/mobile/book"><i class="bi bi-calendar2-check" aria-hidden="true"></i><span>Book a Session</span></a>
+  </div>
+  <div class="rica-seasonal__treatments" data-season-treatments hidden></div>
+  <p data-season-offer hidden></p>
+</section></div>
     <section id="about" class="about section">
 
       <div class="container">
@@ -1463,11 +1481,12 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
       </div>
     </div>
 
+  <div class="container"><a class="rica-view-link" href="/?view=auto">Use automatic view</a></div>
   </footer>
 
 
   <!-- Preloader -->
-  <div id="preloader"></div>
+
 
   <!-- Vendor JS Files -->
   <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>

@@ -36,8 +36,15 @@ export async function onRequest(context) {
   const contentType = response.headers.get("content-type") || "";
   if (!contentType.includes("text/html")) return response;
 
+  let hasTheme = false;
   return new HTMLRewriter()
+    .on('meta[name="theme-color"]', { element(element) {
+      element.setAttribute("content", "#141414");
+      hasTheme = true;
+    } })
     .on("head", { element(element) {
-      element.append('<meta name="theme-color" content="#173d31">', { html: true });
-    }}).transform(response);
+      element.onEndTag(endTag => {
+        if (!hasTheme) endTag.before('<meta name="theme-color" content="#141414">', { html: true });
+      });
+    } }).transform(response);
 }
