@@ -55,7 +55,7 @@
   background: radial-gradient(ellipse at right top, #483510 0%, #191407 32%, #0a0a0a 68%);
   text-align: left;
 }
-.rica-seasonal[hidden], .rica-tunes[hidden] { display: none; }
+.rica-seasonal[hidden] { display: none; }
 .salon-browse .rica-seasonal { display: none; }
 .rica-seasonal h2 { font-size: clamp(1.25rem, 3vw, 2rem); margin: 0 0 .45rem; color: var(--season-gold); }
 .rica-seasonal p { max-inline-size: 48ch; margin: 0 0 .8rem; }
@@ -65,34 +65,7 @@
 .rica-seasonal a { color: #f0cd80; text-decoration: none; }
 .rica-seasonal__actions a { display: inline-flex; align-items: center; gap: .4rem; min-height: 40px; padding: .4rem .78rem; border-radius: .45rem; border: 1px solid #aa8745; font-weight: 600; }
 .rica-seasonal__actions a:first-child { background: linear-gradient(110deg, #d2a958, #f0d691); color: #14100a; }
-.rica-seasonal a:focus-visible, .rica-tunes :focus-visible { outline: 2px solid #e5c76b; outline-offset: 3px; }
-
-.rica-tunes {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: .35rem .5rem;
-  width: fit-content;
-  max-width: 100%;
-  padding: .25rem .55rem;
-  border: 1px solid #59492c;
-  border-radius: .6rem;
-  color: #ead6b0;
-  background: #141414;
-  font: .8rem/1.2 system-ui, sans-serif;
-}
-.rica-tunes button {
-  min-width: 34px;
-  min-height: 34px;
-  color: #e5c76b;
-  background: #221b10;
-  border: 1px solid #5c4928;
-  border-radius: .45rem;
-}
-.rica-tunes input { width: clamp(3rem, 14vw, 6rem); accent-color: #ceaf7f; }
-.rica-tunes progress { width: 2rem; height: .35rem; accent-color: #ceaf7f; }
-[data-tunes-slot] .rica-tunes { margin: .4rem 0 .65rem; }
-.rica-desktop-tunes { position: fixed; z-index: 1000; inset: auto auto max(1rem, env(safe-area-inset-bottom)) 1rem; }
+.rica-seasonal a:focus-visible { outline: 2px solid #e5c76b; outline-offset: 3px; }
 .rica-view-link { font-size: .82rem; }
 
 @media (prefers-reduced-motion: reduce) {

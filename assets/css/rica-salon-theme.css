@@ -20,6 +20,10 @@ body.salon {
   background-color: var(--rica-background);
   font-family: Poppins, system-ui, sans-serif;
 }
+.salon .salon-sound { display: flex; align-items: center; gap: .45rem; margin: .35rem 0 .65rem; padding: .24rem .55rem; border-radius: .6rem; background: var(--rica-surface); color: var(--rica-muted); font-size: .73rem; }
+.salon .salon-sound[hidden] { display: none; }
+.salon .salon-sound button { flex: 0 0 34px; width: 34px; height: 34px; padding: 0; border: 0; border-radius: 50%; background: var(--rica-gold); color: var(--rica-background); }
+.salon .salon-sound progress { flex: 1; min-width: 36px; height: .31rem; accent-color: var(--rica-gold); }
 .salon :is(h1,h2) { font-family: "Libre Baskerville", Georgia, serif; }
 .salon a { color: var(--rica-gold); }
 .salon :is(button,a,input,select,textarea):focus-visible { outline: 2px solid var(--rica-gold); outline-offset: 3px; }

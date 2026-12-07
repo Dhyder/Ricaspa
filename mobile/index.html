@@ -9,7 +9,7 @@
   <link rel="canonical" href="https://ricaspa.pages.dev/">
   <link rel="stylesheet" href="/assets/css/rica-seasonal.css">
   <script src="/assets/js/rica-seasonal.js" defer></script>
-  <script src="/assets/js/salon-sound.js?v=2" defer></script>
+  <script src="/assets/js/salon-sound.js?v=3" defer></script>
   <link rel="manifest" href="/mobile/manifest.webmanifest">
   <link rel="apple-touch-icon" href="/icons/icon-180.png">
   <link rel="icon" href="/assets/img/favicon.png">
@@ -19,7 +19,7 @@
   <link rel="stylesheet" href="/assets/vendor/bootstrap/css/bootstrap.min.css">
   <link rel="stylesheet" href="/assets/vendor/bootstrap-icons/bootstrap-icons.css">
   <link rel="stylesheet" href="/assets/css/appkart-salon.css?v=2">
-  <link rel="stylesheet" href="/assets/css/rica-salon-theme.css?v=15">
+  <link rel="stylesheet" href="/assets/css/rica-salon-theme.css?v=16">
   <script src="/assets/js/install-app.js" defer></script>
   <script src="/assets/js/mobile-salon.js?v=5" defer></script>
   <script src="/assets/js/rica-attribution.js" defer></script>
@@ -85,7 +85,6 @@
     <div class="custom-container2 salon-find-match">
       <a class="rica-quiz-invite" href="/front-desk/"><i class="bi bi-dice-5" aria-hidden="true"></i><span><strong>Not sure what you want?</strong><small>Find what suits you in three questions</small></span></a>
     </div>
-    <div class="custom-container2" data-tunes-slot></div>
     <section aria-label="Treatment categories" class="section-t-space hair-services-section">
 <div class="custom-container2">
 <div class="hair-title">
@@ -147,7 +146,12 @@
   <button type="button" data-story-page="2" aria-label="End of treatment categories"></button>
   <button type="button" data-stories-pause aria-label="Pause treatment carousel"><i class="bi bi-pause-fill" aria-hidden="true"></i></button>
 </div>
-
+<div class="salon-sound" data-salon-sound>
+  <button type="button" data-sound-toggle aria-label="Play Spa Tunes"><i class="bi bi-play-fill" aria-hidden="true"></i></button>
+  <span>Spa Tunes</span>
+  <progress value="0" max="27" aria-label="Spa Tunes progress"></progress>
+  <span data-sound-time>0:27</span>
+</div>
 </div>
 </section>
     <section class="custom-container2 salon-results" aria-label="Treatment search results" data-search-results hidden>

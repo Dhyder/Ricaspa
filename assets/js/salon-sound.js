@@ -1,7 +1,11 @@
 ﻿(() => {
-  const slot = document.querySelector("[data-tunes-slot]");
+  const player = document.querySelector("[data-salon-sound]");
   const Audio = window.AudioContext || window.webkitAudioContext;
-  if (!slot || !Audio || document.documentElement.dataset.ricaRouting) return;
+  if (!player) return;
+  if (!Audio) {
+    player.hidden = true;
+    return;
+  }
 
   const key = "rica-spa-tunes";
   const profiles = [[174.61, 261.63, 220], [146.83, 220, 293.66], [196, 293.66, 246.94]];
@@ -9,28 +13,20 @@
   let saved;
   try { saved = JSON.parse(localStorage.getItem(key)); } catch { /* Storage is optional. */ }
   const preferences = {
-    enabled: saved?.enabled !== false,
-    muted: saved?.muted === true,
-    volume: Number.isFinite(saved?.volume) ? Math.max(0, Math.min(1, saved.volume)) : .18,
+    enabled: saved?.enabled !== false && saved?.muted !== true && saved?.volume !== 0,
     profile: Number.isInteger(saved?.profile) && profiles[saved.profile] ? saved.profile : Math.floor(Math.random() * profiles.length),
   };
   const save = () => {
     try { localStorage.setItem(key, JSON.stringify(preferences)); } catch { /* Use in-memory preferences. */ }
   };
 
-  slot.innerHTML = '<div class="rica-tunes" aria-label="Spa Tunes">' +
-    '<strong>Spa Tunes</strong><button type="button" data-tune-play></button>' +
-    '<button type="button" data-tune-mute></button>' +
-    '<input type="range" min="0" max="100" aria-label="Spa Tunes volume">' +
-    '<progress max="27" value="0" aria-label="Spa Tunes loop progress"></progress></div>';
-  const play = slot.querySelector("[data-tune-play]");
-  const mute = slot.querySelector("[data-tune-mute]");
-  const volume = slot.querySelector("input");
-  const meter = slot.querySelector("progress");
-  volume.value = Math.round(preferences.volume * 100);
+  const play = player.querySelector("[data-sound-toggle]");
+  const meter = player.querySelector("progress");
+  const time = player.querySelector("[data-sound-time]");
 
   let context;
   let out;
+  let firstStart;
   let nextLoop;
   let scheduler;
   let frame;
@@ -40,10 +36,8 @@
   let playing = false;
 
   function render() {
-    play.ariaLabel = playing ? "Pause Spa Tunes" : "Play Spa Tunes";
-    play.textContent = playing ? "Ⅱ" : "▶";
-    mute.ariaLabel = preferences.muted ? "Unmute Spa Tunes" : "Mute Spa Tunes";
-    mute.textContent = preferences.muted ? "♩̸" : "♪";
+    play.setAttribute("aria-label", playing ? "Pause Spa Tunes" : "Play Spa Tunes");
+    play.firstElementChild.className = playing ? "bi bi-pause-fill" : "bi bi-play-fill";
   }
 
   function fade(target) {
@@ -62,6 +56,7 @@
     const now = context.currentTime;
     if (nextLoop > now + 1) return;
     const start = Math.max(nextLoop, now + .03);
+    firstStart ??= start;
     profiles[preferences.profile].forEach((note, index) => {
       const begin = start + index * 9;
       for (const [harmonic, level] of [[1, .55], [2.01, .15], [3.15, .055]]) {
@@ -80,7 +75,10 @@
   }
 
   function tick() {
-    meter.value = (context.currentTime - nextLoop + length) % length;
+    const elapsed = (context.currentTime - nextLoop) % length;
+    meter.value = context.currentTime < firstStart ? 0 : (elapsed + length) % length;
+    const remaining = "0:" + String(Math.ceil(length - meter.value)).padStart(2, "0");
+    if (time.textContent !== remaining) time.textContent = remaining;
     frame = requestAnimationFrame(tick);
   }
 
@@ -113,7 +111,7 @@
       schedule();
       scheduler = setInterval(schedule, 450);
       playing = true;
-      fade(preferences.muted ? 0 : preferences.volume);
+      fade(.18);
       tick();
       render();
     } catch {
@@ -136,7 +134,7 @@
   }
 
   function unlock(event) {
-    if (!event.isTrusted || interactionUsed || slot.contains(event.target) ||
+    if (!event.isTrusted || interactionUsed || player.contains(event.target) ||
         (event.type === "keydown" && ["Tab", "Escape", "Shift", "Control", "Alt", "Meta"].includes(event.key))) return;
     interactionUsed = true;
     if (preferences.enabled && !playing) start();
@@ -148,17 +146,6 @@
     save();
     if (preferences.enabled) start();
     else pause();
-  });
-  mute.addEventListener("click", () => {
-    preferences.muted = !preferences.muted;
-    save();
-    if (playing) fade(preferences.muted ? 0 : preferences.volume);
-    render();
-  });
-  volume.addEventListener("input", () => {
-    preferences.volume = Number(volume.value) / 100;
-    save();
-    if (playing) fade(preferences.muted ? 0 : preferences.volume);
   });
   document.addEventListener("click", unlock);
   document.addEventListener("keydown", unlock);
