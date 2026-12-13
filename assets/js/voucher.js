@@ -112,7 +112,6 @@ import { SERVICES } from "./voucher-services.js";
   const status = document.getElementById('voucherStatus');
   const submit = document.getElementById('voucherSubmitBtn');
 
-  let pending = false;
 
   form.querySelectorAll('.rv-type').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -137,45 +136,27 @@ import { SERVICES } from "./voucher-services.js";
     status.className = 'status-msg error';
   }
 
-  form.addEventListener('submit', async event => {
+  form.addEventListener('submit', event => {
     event.preventDefault();
-    if (pending) return;
-    const token = new FormData(form).get('cf-turnstile-response');
-    if (!token) {
-      showError('Complete the verification check first. If it does not load, reload the page or use the help link below.');
+    const amountText = amount.value;
+    const number = Number(amountText);
+    if (currentType === 'amount' && (!/^\d{1,12}(?:\.\d{1,2})?$/.test(amountText) || number < 500)) {
+      showError('Enter a valid gift amount of at least KES 500.');
       return;
     }
-
-    pending = submit.disabled = true;
-    status.textContent = 'Verifying your request…';
-    status.className = 'status-msg';
-    try {
-      const res = await fetch('/api/voucher-whatsapp', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          token,
-          type: currentType,
-          value: currentType === 'service' ? serviceSelect.value : amount.value,
-          gift: gift.checked,
-        }),
-        signal: AbortSignal.timeout(10000),
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        showError(data.error || 'Could not verify your request. Please try again.');
-        return;
-      }
-      const link = new URL(data.whatsappUrl);
-      if (link.origin !== 'https://wa.me' || link.pathname !== '/254703274416') throw new Error('Unexpected destination');
-      window.location.assign(link.href);
-      status.textContent = 'Review and send your request in WhatsApp. Our team will confirm payment and delivery.';
-    } catch {
-      showError('Could not open WhatsApp. Please try again or use the help link below.');
-    } finally {
-      pending = submit.disabled = false;
-      try { window.turnstile?.reset(); } catch { /* Widget may not have loaded. */ }
+    const selection = currentType === 'amount'
+      ? 'KES ' + number.toLocaleString('en-KE')
+      : serviceSelect.value;
+    if (!selection || (currentType === 'service' && !Object.hasOwn(SERVICES, selection))) {
+      showError('Choose a treatment.');
+      return;
     }
+    const url = new URL('https://wa.me/254703274416');
+    url.searchParams.set('text', "Hello Rica Spa, I'd like to request a voucher for " + selection +
+      '.' + (gift.checked ? ' This is a gift for someone else.' : '') + ' Please confirm payment and delivery.');
+    status.className = 'status-msg';
+    status.textContent = 'Review and send your request in WhatsApp. Our team will confirm payment and delivery.';
+    window.location.assign(url.href);
   });
   submit.disabled = false;
 })();
