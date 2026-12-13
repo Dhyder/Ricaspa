@@ -107,134 +107,75 @@ import { SERVICES } from "./voucher-services.js";
   }
   serviceSelect.addEventListener('change', updateServicePriceDisplay);
 
-  document.querySelectorAll('.rv-type').forEach((btn) => {
-    if (btn.disabled) return;
+  const amount = document.getElementById('valueInput');
+  const gift = document.getElementById('giftOthers');
+  const status = document.getElementById('voucherStatus');
+  const submit = document.getElementById('voucherSubmitBtn');
+
+  let pending = false;
+
+  form.querySelectorAll('.rv-type').forEach(btn => {
     btn.addEventListener('click', () => {
-      document.querySelectorAll('.rv-type').forEach((b) => b.classList.remove('active'));
-      btn.classList.add('active');
+      form.querySelectorAll('.rv-type').forEach(option => {
+        option.classList.toggle('active', option === btn);
+        option.setAttribute('aria-pressed', String(option === btn));
+      });
       currentType = btn.dataset.type;
-
-      document.getElementById('amountField').style.display = currentType === 'amount' ? '' : 'none';
-      document.getElementById('serviceField').style.display = currentType === 'service' ? '' : 'none';
-
-      if (currentType === 'service') updateServicePriceDisplay();
+      const isAmount = currentType === 'amount';
+      amount.disabled = !isAmount;
+      serviceSelect.disabled = isAmount;
+      document.getElementById('amountField').hidden = !isAmount;
+      document.getElementById('serviceField').style.display = isAmount ? 'none' : '';
+      updateServicePriceDisplay();
     });
   });
+  serviceSelect.disabled = true;
   updateServicePriceDisplay();
 
-  const giftOthersCheckbox = document.getElementById('giftOthers');
-  const recipientFields = document.getElementById('recipientFields');
-
-  function updateGiftMode() {
-    recipientFields.style.display = giftOthersCheckbox.checked ? '' : 'none';
-    document.getElementById('toName').required = giftOthersCheckbox.checked;
+  function showError(message) {
+    status.textContent = message;
+    status.className = 'status-msg error';
   }
-  giftOthersCheckbox.addEventListener('change', updateGiftMode);
-  updateGiftMode();
 
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    if (form.dataset.checkoutMode === 'assisted') {
-      const selected = serviceSelect.selectedOptions[0];
-      const amount = document.getElementById('valueInput').value;
-      const selection = currentType === 'service'
-        ? selected?.textContent
-        : 'KES ' + Number(amount).toLocaleString('en-KE');
-      const gifting = giftOthersCheckbox.checked ? ' This is a gift for someone else.' : '';
-      const url = new URL('https://wa.me/254703274416');
-      url.searchParams.set('text', "Hello Rica Spa, I'd like help purchasing a voucher" +
-        (selection ? ' for ' + selection : '') + '.' + gifting + ' Please confirm payment and delivery.');
-      window.location.assign(url.href);
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (pending) return;
+    const token = new FormData(form).get('cf-turnstile-response');
+    if (!token) {
+      showError('Complete the verification check first. If it does not load, reload the page or use the help link below.');
       return;
     }
-    const statusEl = document.getElementById('voucherStatus');
-    const submitBtn = document.getElementById('voucherSubmitBtn');
-    statusEl.textContent = '';
-    statusEl.className = 'status-msg';
-    submitBtn.disabled = true;
 
-    const buyerName = document.getElementById('buyerName').value;
-    const giftingOthers = giftOthersCheckbox.checked;
-
-    const payload = {
-      type: currentType,
-      value: currentType === 'service' ? serviceSelect.value : document.getElementById('valueInput').value,
-      buyerName,
-      buyerEmail: document.getElementById('buyerEmail').value,
-      buyerPhone: document.getElementById('buyerPhone').value,
-      giftingOthers,
-      toName: giftingOthers ? document.getElementById('toName').value : buyerName,
-      recipientEmail: giftingOthers ? document.getElementById('recipientEmail').value : '',
-      fromName: giftingOthers ? buyerName : 'Rica Spa',
-      message: document.getElementById('voucherMessage').value,
-    };
-
+    pending = submit.disabled = true;
+    status.textContent = 'Verifying your request…';
+    status.className = 'status-msg';
     try {
-      submitBtn.textContent = 'Preparing checkout...';
-      const res = await fetch('/api/initiate-payment', {
+      const res = await fetch('/api/voucher-whatsapp', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
+        body: JSON.stringify({
+          token,
+          type: currentType,
+          value: currentType === 'service' ? serviceSelect.value : amount.value,
+          gift: gift.checked,
+        }),
+        signal: AbortSignal.timeout(10000),
       });
       const data = await res.json();
-
       if (!res.ok) {
-        statusEl.classList.add('error');
-        statusEl.textContent = data.error || 'Could not start payment.';
-        submitBtn.disabled = false;
-        submitBtn.textContent = 'Get voucher';
+        showError(data.error || 'Could not verify your request. Please try again.');
         return;
       }
-
-      submitBtn.textContent = 'Opening checkout...';
-
-      const cp = data.checkoutPayload;
-      const trigger = document.getElementById('intasendTrigger');
-      trigger.setAttribute('data-amount', cp.amount);
-      trigger.setAttribute('data-currency', cp.currency);
-      trigger.setAttribute('data-email', cp.email);
-      trigger.setAttribute('data-phone_number', cp.phone_number || '');
-      trigger.setAttribute('data-first_name', cp.first_name || '');
-      trigger.setAttribute('data-api_ref', cp.api_ref);
-
-      if (typeof ttq !== 'undefined' && ttq.track) {
-        ttq.track('InitiateCheckout', {
-          value: typeof cp.amount === 'number' ? cp.amount : Number(cp.amount) || 0,
-          currency: cp.currency || 'KES',
-          content_type: 'product',
-          contents: [{
-            content_id: 'rica-spa-gift-voucher',
-            content_name: 'Rica Spa Gift Voucher',
-          }],
-        });
-      }
-
-      const isLive = data.publishableKey && data.publishableKey.startsWith('ISPubKey_live_');
-
-      new window.IntaSend({
-        publicAPIKey: data.publishableKey,
-        live: isLive,
-      })
-        .on('COMPLETE', () => {
-          window.location.href = `/vouchers?ref=${encodeURIComponent(data.ref)}`;
-        })
-        .on('FAILED', () => {
-          statusEl.classList.add('error');
-          statusEl.textContent = 'Payment did not go through. You can try again.';
-          submitBtn.disabled = false;
-          submitBtn.textContent = 'Get voucher';
-        })
-        .on('IN-PROGRESS', () => {
-          submitBtn.textContent = 'Payment in progress...';
-        });
-
-      trigger.click();
-      return; // IntaSend's checkout popup takes over from here
-    } catch (err) {
-      statusEl.classList.add('error');
-      statusEl.textContent = 'Network error, please try again.';
-      submitBtn.disabled = false;
-      submitBtn.textContent = 'Get voucher';
+      const link = new URL(data.whatsappUrl);
+      if (link.origin !== 'https://wa.me' || link.pathname !== '/254703274416') throw new Error('Unexpected destination');
+      window.location.assign(link.href);
+      status.textContent = 'Review and send your request in WhatsApp. Our team will confirm payment and delivery.';
+    } catch {
+      showError('Could not open WhatsApp. Please try again or use the help link below.');
+    } finally {
+      pending = submit.disabled = false;
+      try { window.turnstile?.reset(); } catch { /* Widget may not have loaded. */ }
     }
   });
+  submit.disabled = false;
 })();
