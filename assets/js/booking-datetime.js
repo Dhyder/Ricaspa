@@ -10,7 +10,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const time = form.querySelector('select[name="time"]');
   const service = form.querySelector('select[name="service"]');
   const thumbnail = form.querySelector("[data-service-thumbnail]");
-  const whatsapp = form.querySelector("[data-booking-whatsapp]");
+  const whatsapp = document.querySelector("[data-booking-whatsapp]");
   const guests = form.querySelector("[data-booking-guests]");
   const catalog = new Map(Object.values(treatments).map(item => [item.name, item]));
   let reference;

@@ -490,13 +490,31 @@ body.salon :is(a,button,summary), body.salon .quiz-secondary { text-decoration: 
 
 
 .salon-booking .booking-next { width: 100%; min-height: 44px; color: var(--rica-gold); border: 1px solid var(--rica-border); }
-.salon-booking .booking-whatsapp-link { background: var(--rica-gold); color: var(--rica-background); font-weight: 700; }
+.salon-booking .booking-whatsapp-link {
+  display: flex;
+  margin: .9rem 0 0;
+  padding: .45rem .75rem;
+  background: var(--rica-gold);
+  color: var(--rica-background);
+  font-weight: 700;
+  text-align: center;
+}
+.salon-booking .booking-whatsapp-link[hidden] { display: none; }
 
 
 .salon-booking .booking-contact { display: block; }
 .salon-booking .booking-contact-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; margin-top: .5rem; }
 .salon-booking .booking-contact-actions a { display: flex; min-height: 2.65rem; padding: .35rem .25rem; gap: .3rem; align-items: center; justify-content: center; text-align: center; background: var(--rica-surface); border-radius: .55rem; box-shadow: 0 2px 7px #0004; }
+.rica-desktop-header { display: none; }
 @media (min-width: 768px) {
+  .salon .rica-desktop-header { display: block; background: var(--rica-background); border-bottom: 1px solid var(--rica-border); }
+  .rica-desktop-bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: min(94%, 76rem); margin-inline: auto; padding-block: .75rem; }
+  .rica-desktop-brand { display: flex; align-items: center; gap: .5rem; font: 700 1rem "Libre Baskerville", Georgia, serif; }
+  .rica-desktop-brand img { border-radius: 50%; }
+  .rica-desktop-bar nav { display: flex; align-items: center; flex-wrap: wrap; justify-content: center; gap: .3rem clamp(.7rem, 2vw, 1.5rem); }
+  .rica-desktop-bar nav a { color: var(--rica-text); }
+  .rica-desktop-bar nav a:is(:hover, :focus-visible, [aria-current]) { color: var(--rica-gold); }
+  .rica-desktop-bar > a { flex-shrink: 0; white-space: nowrap; }
   .salon:is(.salon-quiz, .rica-experience) > main { display: grid; grid-template-columns: 1fr minmax(24rem, 1.15fr); gap: clamp(1rem, 4vw, 3rem); align-items: start; width: min(94%, 68rem); margin: 2.5rem auto; }
   .salon:is(.salon-quiz, .rica-experience) .rica-festive-banner { min-height: 24rem; margin: 0; }
   .salon:is(.salon-quiz, .rica-experience) :is(.rica-experience-form, .salon-quiz-panel) { margin: 0; padding: clamp(1.15rem, 2.8vw, 2rem); }
