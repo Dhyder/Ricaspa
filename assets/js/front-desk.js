@@ -80,9 +80,7 @@ function showResult() {
   select("reason").textContent = finding + " " + reason;
   select("detail").href = "/treatments/" + slug;
   const query = new URLSearchParams({service: name});
-  select("book").href = window.matchMedia("(max-width: 767px)").matches
-    ? "/mobile/book?" + query
-    : "/?" + query + "#reservation-form";
+  select("book").href = "/?" + query + "#reservation-form";
   show(result);
   title.focus();
 }

@@ -491,3 +491,17 @@ body.salon :is(a,button,summary), body.salon .quiz-secondary { text-decoration: 
 
 .salon-booking .booking-next { width: 100%; min-height: 44px; color: var(--rica-gold); border: 1px solid var(--rica-border); }
 .salon-booking .booking-whatsapp-link { background: var(--rica-gold); color: var(--rica-background); font-weight: 700; }
+
+
+.salon-booking .booking-contact { display: block; }
+.salon-booking .booking-contact-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; margin-top: .5rem; }
+.salon-booking .booking-contact-actions a { display: flex; min-height: 2.65rem; padding: .35rem .25rem; gap: .3rem; align-items: center; justify-content: center; text-align: center; background: var(--rica-surface); border-radius: .55rem; box-shadow: 0 2px 7px #0004; }
+@media (min-width: 768px) {
+  .salon:is(.salon-quiz, .rica-experience) > main { display: grid; grid-template-columns: 1fr minmax(24rem, 1.15fr); gap: clamp(1rem, 4vw, 3rem); align-items: start; width: min(94%, 68rem); margin: 2.5rem auto; }
+  .salon:is(.salon-quiz, .rica-experience) .rica-festive-banner { min-height: 24rem; margin: 0; }
+  .salon:is(.salon-quiz, .rica-experience) :is(.rica-experience-form, .salon-quiz-panel) { margin: 0; padding: clamp(1.15rem, 2.8vw, 2rem); }
+  .salon.salon-quiz .quiz-welcome h1 { font-size: clamp(1.65rem, 2.9vw, 2.4rem); }
+}
+.salon .rica-mobile-tour { padding-block: .75rem; color: var(--rica-gold); scroll-margin-top: 6rem; }
+.salon .rica-mobile-tour video { display: block; width: 100%; max-height: 26rem; margin-top: .55rem; background: #14110d; border-radius: .65rem; }
+.salon-browse .rica-mobile-tour { display: none; }

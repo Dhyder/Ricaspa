@@ -41,14 +41,17 @@ document.addEventListener("DOMContentLoaded", () => {
     const selected = time.value;
     const placeholder = !date.value ? "Pick a date"
       : options.length ? "Select time" : "No times";
-    time.replaceChildren(new Option(placeholder, ""), ...options.map(slot => new Option(slot, slot)));
+    if ([...time.options].map(option => option.value).join() !== ["", ...options].join()
+      || time.options[0]?.textContent !== placeholder) {
+      time.replaceChildren(new Option(placeholder, ""), ...options.map(slot => new Option(slot, slot)));
+    }
     if (options.includes(selected)) time.value = selected;
     if (thumbnail) {
       const image = service.selectedOptions[0]?.dataset.image;
       thumbnail.hidden = !image;
       if (image) thumbnail.src = image;
     }
-    if (guests || !whatsapp.hidden) showWhatsApp();
+    if (guests || (whatsapp && !whatsapp.hidden)) showWhatsApp();
   }
 
   for (const field of [date, service]) field.addEventListener("change", refresh);

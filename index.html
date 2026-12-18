@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <script src="/assets/js/mobile-entry.js?v=2"></script>
+  <script src="/assets/js/mobile-entry.js?v=3"></script>
   <script src="/assets/js/rica-loader.js"></script>
   <!-- Meta Pixel Code -->
   <script>
@@ -24,8 +24,9 @@
   /></noscript>
   <!-- End Meta Pixel Code -->
   <link rel="canonical" href="https://ricaspa.pages.dev/">
-  <link rel="stylesheet" href="/assets/css/rica-seasonal.css">
-  <script src="/assets/js/rica-seasonal.js" defer></script>
+  <link rel="stylesheet" href="/assets/css/rica-seasonal.css?v=2">
+  <script src="/assets/js/rica-seasonal.js?v=2" defer></script>
+  <script src="/assets/js/salon-sound.js?v=4" defer></script>
   <meta property="og:title" content="Rica Spa | Massage & Wellness in Westlands, Nairobi">
   <meta property="og:description"
     content="Luxury massage and spa treatments in the heart of Westlands. Book your relaxation session today.">
@@ -220,10 +221,9 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
           <li><a href="#about">About</a></li>
           <li><a href="#services">Services</a></li>
           <li class="d-sm-none"><a href="/#reservation-form">Book a Session</a></li>
-          <li><a href="#packages">Packages</a></li>
+          <li><a href="/#packages">Packages</a></li>
           <li><a href="/vouchers.html">Gift Vouchers</a></li>
           <li><a href="/front-desk/">Rica Concierge</a></li>
-          <li class="d-lg-none"><a href="/mobile/">Mobile Spa</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
         <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
@@ -252,7 +252,6 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
               <div class="opening-hours">
                 <i class="bi bi-clock"></i>
                 <span>Open Daily: 08:00&ndash;00:00</span>
-                <a class="d-lg-none" href="/mobile/">Open Mobile Spa</a>
               </div>
 
               <div class="btn-group">
@@ -318,7 +317,7 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
   <p>Take time for yourself or give someone a visit to Rica Spa.</p>
   <div class="rica-seasonal__actions">
     <a data-season-primary href="/vouchers"><i class="bi bi-gift" aria-hidden="true"></i><span>Explore gift vouchers</span></a>
-    <a data-season-secondary href="/mobile/book"><i class="bi bi-calendar2-check" aria-hidden="true"></i><span>Book a Session</span></a>
+    <a data-season-secondary href="/#reservation-form"><i class="bi bi-calendar2-check" aria-hidden="true"></i><span>Book a Session</span></a>
   </div>
   <div class="rica-seasonal__treatments" data-season-treatments hidden></div>
   <p data-season-offer hidden></p>
@@ -336,8 +335,13 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
                 We believe self-care is essential, not optional. Every treatment, product, and ritual is thoughtfully
                 chosen to help you reconnect with yourself, unwind deeply, and leave feeling renewed, confident, and
                 radiant.</p>
-              <p>From everyday relaxation to special pampering moments, Rica Spa is where your wellness story continues.
-              </p>
+              <p>From everyday relaxation to special pampering moments, Rica Spa is where your wellness story continues.</p>
+              <div class="salon-sound desktop-spa-tunes" data-salon-sound data-sound-opt-in>
+  <button type="button" data-sound-toggle aria-label="Play Spa Tunes"><i class="bi bi-play-fill" aria-hidden="true"></i></button>
+  <span>Spa Tunes</span>
+  <progress value="0" max="27" aria-label="Spa Tunes progress"></progress>
+  <span data-sound-time>0:27</span>
+</div>
 
               <div class="chef-signature mt-4">
                 <div class="row align-items-center">
@@ -356,13 +360,13 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
           </div>
 
           <div class="col-lg-6">
-            <div class="about-image-wrapper">
-              <img src="assets/img/restaurant/head.png" class="img-fluid main-image shadow" alt="Spa Interior">
-              <img src="assets/img/restaurant/woman-936549_640.jpg" class="img-fluid accent-image shadow"
-                alt="Chef Preparing Food">
-              <span class="establishment-year d-flex align-items-center justify-content-center text-center">Est.
-                2023</span>
-            </div>
+            <figure class="rica-spa-tour">
+              <video controls playsinline preload="none" poster="/assets/img/restaurant/head.png" aria-label="Video tour of Rica Spa">
+                <source src="/assets/img/restaurant/bannervideo.mp4" type="video/mp4">
+                <a href="/assets/img/restaurant/bannervideo.mp4">Watch the Rica Spa tour</a>
+              </video>
+              <figcaption>Inside Rica Spa, Westlands</figcaption>
+            </figure>
           </div>
         </div>
 
@@ -1122,7 +1126,7 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
                     <input type="text" name="website" id="booking-website" tabindex="-1" autocomplete="off">
                   </div>
 
-                  <div class="cf-turnstile mt-3" data-sitekey="0x4AAAAAAEcnrbs179lUlLpV"></div>
+                  <div class="cf-turnstile mt-3" data-sitekey="0x4AAAAAAEcnrbs179lUlLpV" data-refresh-expired="auto" data-refresh-timeout="auto"></div>
                 </div>
 
                 <div class="my-3">
@@ -1229,12 +1233,17 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
       <div class="container">
 
         <div class="intro-text text-center mb-5">
-          <h2>Your Escape into Calm & Care</h2>
+          <h2>Featured Offers</h2>
           <p>Book your session today and let us create a personalized wellness experience tailored to your needs.</p>
         </div>
 
 
 
+        <div class="rica-offers-grid mb-5">
+          <a class="rica-offer" href="/treatments/swedish-massage-body-scrub-steam-bath-and-facial"><img src="/catalog-images/massage-scrub-steam-bath-facial.png" alt="" loading="lazy"><span><strong>Clean Chic Massage, Scrub, Steam &amp; Facial</strong><small>KES 10,000</small></span><i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+          <a class="rica-offer" href="/treatments/couples-deep-tissue-massage-body-scrub-and-steam-bath"><img src="/catalog-images/deep-tissue-massage.png" alt="" loading="lazy"><span><strong>Couples Deep Tissue, Scrub &amp; Steam</strong><small>KES 16,000</small></span><i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+          <a class="rica-offer" href="/treatments/moroccan-bath-ritual"><img src="/catalog-images/moroccan-bath-hammam-massage.png" alt="" loading="lazy"><span><strong>Moroccan Bath Ritual</strong><small>KES 12,000</small></span><i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+        </div>
         <div class="gallery-showcase">
           <div class="row g-3">
             <div class="col-lg-8">
@@ -1394,7 +1403,7 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
                   </div>
 
                   <div class="col-12">
-                    <div class="cf-turnstile" data-sitekey="0x4AAAAAAEcnrbs179lUlLpV"></div>
+                    <div class="cf-turnstile" data-sitekey="0x4AAAAAAEcnrbs179lUlLpV" data-refresh-expired="auto" data-refresh-timeout="auto"></div>
                   </div>
 
                   <div class="col-12">
@@ -1440,9 +1449,9 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
         <div class="col-lg-2 col-6 footer-links">
           <h4>Useful Links</h4>
           <ul>
-            <li><a href="#">Home</a></li>
-            <li><a href="#">About us</a></li>
-            <li><a href="#">Services</a></li>
+            <li><a href="/">Home</a></li>
+            <li><a href="/#about">About us</a></li>
+            <li><a href="/#services">Services</a></li>
             <li><a href="/journal/">Journal</a></li>
             <li><a href="#">Terms of service</a></li>
             <li><a href="#">Privacy policy</a></li>
@@ -1474,12 +1483,8 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
 
     <div class="container copyright text-center mt-4">
       <p>© <span>Copyright</span> <strong class="px-1 sitename">Rica Spa</strong> <span>All Rights Reserved</span></p>
-      <div class="credits">
-        Designed by <a href="https://www.victorwachira.com/">Muse & Mural</a>
-      </div>
     </div>
 
-  <div class="container"><a class="rica-view-link" href="/?view=auto">Use automatic view</a></div>
   </footer>
 
 
@@ -1488,7 +1493,7 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
 
   <!-- Vendor JS Files -->
   <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/vendor/php-email-form/validate.js?v=2"></script>
+  <script src="assets/vendor/php-email-form/validate.js?v=4"></script>
   <script src="assets/js/ads-conversions.js"></script>
   <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
   <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
@@ -1496,11 +1501,11 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
   <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
 
   <!-- Main JS File -->
-  <script src="assets/js/main.js?v=3"></script>
-  <script type="module" src="/assets/js/booking-datetime.js?v=3"></script>
+  <script src="assets/js/main.js?v=5"></script>
+  <script type="module" src="/assets/js/booking-datetime.js?v=5"></script>
 
   <script src="/assets/js/customer-site.js" defer></script>
-  <script src="/assets/js/conferbot.js?v=4" defer></script>
+  <script src="/assets/js/conferbot.js?v=5" defer></script>
 </body>
 
 </html>

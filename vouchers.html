@@ -27,14 +27,14 @@
   <script src="/assets/js/rica-seasonal.js" defer></script>
   <meta property="og:title" content="Rica Spa | Gift Vouchers">
   <meta property="og:description"
-    content="Choose a Rica Spa treatment or gift amount. Request your voucher on WhatsApp and our team will confirm payment and delivery.">
+    content="Give a Rica Spa treatment or a gift amount with a Rica Spa voucher.">
   <meta property="og:image" content="https://ricaspa.pages.dev/assets/img/restaurant/banner1.jpeg">
   <meta property="og:url" content="https://ricaspa.pages.dev/vouchers">
   <meta property="og:type" content="website">
   <title>Gift Vouchers | Rica Spa Westlands, Nairobi</title>
   <meta name="robots" content="noindex, nofollow">
   <meta name="description"
-    content="Choose a Rica Spa treatment or gift amount. Request your voucher on WhatsApp and our team will confirm payment and delivery.">
+    content="Give a Rica Spa treatment or a gift amount with a Rica Spa voucher.">
   <meta name="keywords"
     content="rica spa voucher, spa gift voucher nairobi, massage gift card westlands, spa gift westlands">
 
@@ -57,7 +57,7 @@
 
   <!-- Main CSS File -->
   <link href="assets/css/main.css" rel="stylesheet">
-  <link href="assets/css/voucher.css" rel="stylesheet">
+  <link href="assets/css/voucher.css?v=2" rel="stylesheet">
 
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8475032650598395"
      crossorigin="anonymous"></script>
@@ -171,29 +171,26 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
 
       <nav id="navmenu" class="navmenu">
         <ul>
-          <li><a href="index.html#hero">Home</a></li>
-          <li><a href="index.html#about">About</a></li>
-          <li><a href="index.html#services">Services</a></li>
-          <li><a
-              href="https://wa.me/254703274416?text=Hey!%20I%20saw%20your%20website%2C%20I%27d%20like%20to%20book%20a%20session%2C%20what%27s%20available%3F"
-              target="_blank">Book a Session</a></li>
-          <li><a href="index.html#packages">Packages</a></li>
+          <li><a href="/#hero">Home</a></li>
+          <li><a href="/#about">About</a></li>
+          <li><a href="/#services">Services</a></li>
+          <li class="d-sm-none"><a href="/#reservation-form">Book a Session</a></li>
+          <li><a href="/#packages">Packages</a></li>
           <li><a href="/vouchers" class="active">Vouchers</a></li>
-          <li><a href="index.html#contact">Contact</a></li>
+          <li><a href="/front-desk/">Concierge</a></li>
+          <li><a href="/#contact">Contact</a></li>
         </ul>
         <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
       </nav>
 
-      <a class="btn-getstarted d-none d-sm-block"
-        href="https://wa.me/254703274416?text=Hey!%20I%20saw%20your%20website%2C%20I%27d%20like%20to%20book%20a%20session%2C%20what%27s%20available%3F">Book
-        a Session</a>
+      <a class="btn-getstarted d-none d-sm-block" href="/#reservation-form">Book a Session</a>
 
     </div>
   </header>
 
   <header class="salon-main-header shop rica-guest-header d-md-none">
     <div class="custom-container rica-guest-bar">
-      <a class="rica-guest-icon" href="/mobile/" aria-label="Back to Rica Spa home"><i class="bi bi-arrow-left" aria-hidden="true"></i></a>
+      <a class="rica-guest-icon" href="/" aria-label="Back to Rica Spa home"><i class="bi bi-arrow-left" aria-hidden="true"></i></a>
       <div class="rica-guest-brand"><img src="/assets/img/logo.png" alt="" width="30" height="30"><span>Gift Vouchers</span></div>
       <a class="rica-guest-icon rica-help-glow" href="/front-desk/" aria-label="Open Rica Concierge"><i class="bi bi-question-lg" aria-hidden="true"></i></a>
     </div>
@@ -205,7 +202,7 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
     <div class="page-title dark-background">
       <div class="container position-relative">
         <h1>Gift Vouchers</h1>
-        <p>Give the gift of rest. Choose a treatment or gift amount and request your voucher on WhatsApp.</p>
+        <p>Give someone time to unwind in Westlands, Nairobi.</p>
       </div>
     </div><!-- End Page Title -->
 
@@ -214,7 +211,7 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
 
       <div class="container">
         <div class="row justify-content-center">
-          <div class="col-lg-8">
+          <div class="col-12">
             <div class="voucher-wrapper">
               <div id="paymentStatusView" style="display:none;text-align:center;">
                 <h2>Checking your payment...</h2>
@@ -224,13 +221,12 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
               <div id="voucherFormView">
               <section class="rica-seasonal" data-seasonal="voucher" aria-label="Gift vouchers">
   <h2>A Moment of Calm</h2>
-  <p>Choose a gift amount or treatment and enquire on WhatsApp.</p>
+  <p>Choose a gift amount or send a treatment they’ll love.</p>
   <p data-season-offer hidden></p>
 </section>
-              <h2 class="text-center d-none d-md-block">Give a Rica Spa voucher</h2>
-              <p class="voucher-intro text-center">Our team confirms payment and delivery on WhatsApp.</p>
 
-              <form id="voucherForm" data-checkout-mode="assisted">
+
+              <form id="voucherForm">
         <details class="rica-checkout-summary" data-checkout-summary hidden>
           <summary>
             <img width="32" height="32" alt="" hidden>
@@ -256,8 +252,21 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
                 <label class="test-mode-row">
                   <input id="giftOthers" type="checkbox"> This voucher is a gift for someone else
                 </label>
+                <fieldset id="voucherCheckoutDetails" hidden disabled>
+                  <legend>Voucher delivery</legend>
+                  <div class="voucher-fields">
+                    <div class="form-group"><label for="buyerName">Your name</label><input class="form-control" id="buyerName" autocomplete="name" required maxlength="120"></div>
+                    <div class="form-group"><label for="buyerEmail">Your email</label><input class="form-control" id="buyerEmail" type="email" autocomplete="email" required></div>
+                    <div class="form-group"><label for="buyerPhone">Phone for M-Pesa (optional)</label><input class="form-control" id="buyerPhone" type="tel" autocomplete="tel"></div>
+                  </div>
+                  <div id="recipientFields" class="voucher-fields" hidden>
+                    <div class="form-group"><label for="toName">Recipient’s name</label><input class="form-control" id="toName" maxlength="120"></div>
+                    <div class="form-group"><label for="recipientEmail">Recipient’s email (optional)</label><input class="form-control" id="recipientEmail" type="email"></div>
+                    <div class="form-group"><label for="voucherMessage">Gift message (optional)</label><input class="form-control" id="voucherMessage" maxlength="240"></div>
+                  </div>
+                </fieldset>
                 <div class="voucher-step-actions">
-                  <button class="btn-submit" id="voucherSubmitBtn" type="submit" disabled><i class="bi bi-gift" aria-hidden="true"></i> Continue to WhatsApp</button>
+                  <button class="btn-submit" id="voucherSubmitBtn" type="submit" disabled><i class="bi bi-gift" aria-hidden="true"></i> <span>Checking payment options…</span></button>
                 </div>
                 <p class="status-msg" id="voucherStatus" role="status"></p>
                 <p><a href="https://wa.me/254703274416?text=Hello%20Rica%20Spa%2C%20I%27d%20like%20help%20purchasing%20a%20gift%20voucher.%20Please%20confirm%20the%20available%20options%20and%20payment%20steps.">Get help buying a voucher on WhatsApp</a>. Staff will confirm payment and delivery.</p>
@@ -295,21 +304,22 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
           <h4>Useful Links</h4>
           <ul>
             <li><a href="index.html">Home</a></li>
-            <li><a href="index.html#about">About us</a></li>
-            <li><a href="index.html#services">Services</a></li>
+            <li><a href="/#about">About us</a></li>
+            <li><a href="/#services">Services</a></li>
             <li><a href="/vouchers">Gift Vouchers</a></li>
-            <li><a href="index.html#contact">Contact</a></li>
+            <li><a href="/front-desk/">Concierge</a></li>
+          <li><a href="/#contact">Contact</a></li>
           </ul>
         </div>
 
         <div class="col-lg-2 col-6 footer-links">
           <h4>Our Services</h4>
           <ul>
-            <li><a href="index.html#services">Facials & Skincare</a></li>
-            <li><a href="index.html#services">Massages & Body Therapy</a></li>
-            <li><a href="index.html#services">Product Management</a></li>
-            <li><a href="index.html#services">Beauty & Wellness</a></li>
-            <li><a href="index.html#services">Makeup & Special Occasion Beauty</a></li>
+            <li><a href="/#services">Facials & Skincare</a></li>
+            <li><a href="/#services">Massages & Body Therapy</a></li>
+            <li><a href="/#services">Product Management</a></li>
+            <li><a href="/#services">Beauty & Wellness</a></li>
+            <li><a href="/#services">Makeup & Special Occasion Beauty</a></li>
           </ul>
         </div>
 
@@ -327,9 +337,6 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
 
     <div class="container copyright text-center mt-4">
       <p>© <span>Copyright</span> <strong class="px-1 sitename">Rica Spa</strong> <span>All Rights Reserved</span></p>
-      <div class="credits">
-        Designed by <a href="https://www.victorwachira.com/">Muse & Mural</a>
-      </div>
     </div>
 
   </footer>
@@ -347,12 +354,12 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
   <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
 
   <!-- Main JS File -->
-  <script src="assets/js/main.js?v=3"></script>
+  <script src="assets/js/main.js?v=5"></script>
   <script type="module" src="/assets/js/voucher.js?v=assisted3"></script>
 
   <nav class="bottom-navbar rica-mobile-dock d-md-none" aria-label="Mobile Spa navigation" data-rica-dock></nav>
   <script src="/assets/js/mobile-dock.js?v=2" defer></script>
-  <script src="/assets/js/conferbot.js?v=4" defer></script>
+  <script src="/assets/js/conferbot.js?v=5" defer></script>
   <script type="module" src="/assets/js/checkout-summary.js"></script>
 </body>
 

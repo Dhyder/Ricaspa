@@ -8,6 +8,7 @@
   script.src = "https://cdn.conferbot.com/dist/v1/widget.min.js";
   script.charset = "UTF-8";
   script.addEventListener("load", () => {
+    if (typeof window.ConferbotWidget !== "function") return;
     const widget = window.ConferbotWidget("6affd0a8bbad567d63bf89fa", "live_chat");
     if (widget && document.querySelector(".bottom-navbar")) keepLauncherAboveDock(widget);
   }, { once: true });

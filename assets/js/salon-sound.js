@@ -13,7 +13,7 @@
   let saved;
   try { saved = JSON.parse(localStorage.getItem(key)); } catch { /* Storage is optional. */ }
   const preferences = {
-    enabled: saved?.enabled !== false && saved?.muted !== true && saved?.volume !== 0,
+    enabled: saved ? saved.enabled !== false && saved.muted !== true && saved.volume !== 0 : !player.hasAttribute("data-sound-opt-in"),
     profile: Number.isInteger(saved?.profile) && profiles[saved.profile] ? saved.profile : Math.floor(Math.random() * profiles.length),
   };
   const save = () => {

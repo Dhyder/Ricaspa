@@ -3,7 +3,7 @@
   if (!banner) return;
 
   const home = banner.dataset.seasonal === "home";
-  const desktop = home && location.pathname === "/";
+  const desktop = home && !location.pathname.startsWith("/mobile/");
   const shopLink = banner.querySelector("[data-season-primary]");
   const secondLink = banner.querySelector("[data-season-secondary]");
 

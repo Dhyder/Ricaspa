@@ -35,13 +35,22 @@ async function isRateLimited(env, ip) {
   return false;
 }
 
+function checkoutAvailable(env) {
+  return env.ENABLE_ONLINE_VOUCHER_CHECKOUT === "true"
+    && Boolean(env.DB && env.VOUCHERS && env.INTASEND_PUBLISHABLE_KEY?.startsWith("ISPubKey_live_")
+      && env.INTASEND_WEBHOOK_CHALLENGE && env.RESEND_API_KEY);
+}
+
+export function onRequestGet({ env }) {
+  return Response.json({ available: checkoutAvailable(env) }, {
+    headers: { "Cache-Control": "no-store" },
+  });
+}
+
 export async function onRequestPost(context) {
   const { request, env } = context;
 
-  if (env.ENABLE_ONLINE_VOUCHER_CHECKOUT !== "true") {
-    return json({ error: "Ask Rica Spa on WhatsApp to confirm payment and delivery." }, 503);
-  }
-  if (!env.DB || !env.VOUCHERS || !env.INTASEND_PUBLISHABLE_KEY || !env.INTASEND_WEBHOOK_CHALLENGE) {
+  if (!checkoutAvailable(env)) {
     return json({ error: "Online checkout is unavailable. Please contact Rica Spa." }, 503);
   }
 

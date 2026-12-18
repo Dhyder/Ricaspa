@@ -23,7 +23,7 @@ export async function onRequestPost(context) {
   const turnstileResult = await verifyTurnstile(env, turnstileToken, ip);
   if (!turnstileResult.ok) {
     if (turnstileResult.reason === "missing-token") return ok("Please complete the verification check, or book via WhatsApp.");
-    return ok("Verification check failed or expired — please refresh the page and try again.");
+    return ok("The security check expired or failed. Complete the refreshed check and try again.");
   }
 
   const name = (form.get("name") || "").toString().trim();

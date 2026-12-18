@@ -111,6 +111,35 @@ import { SERVICES } from "./voucher-services.js";
   const gift = document.getElementById('giftOthers');
   const status = document.getElementById('voucherStatus');
   const submit = document.getElementById('voucherSubmitBtn');
+  const submitLabel = submit.querySelector('span');
+  const details = document.getElementById('voucherCheckoutDetails');
+  const recipient = document.getElementById('recipientFields');
+  const recipientName = document.getElementById('toName');
+  let online = false;
+
+  function updateGiftMode() {
+    recipient.hidden = !gift.checked;
+    recipientName.required = gift.checked;
+    for (const input of recipient.querySelectorAll('input')) input.disabled = !gift.checked;
+  }
+  gift.addEventListener('change', updateGiftMode);
+  updateGiftMode();
+
+  const label = () => online ? 'Continue to IntaSend' : 'Request on WhatsApp';
+  let checkoutSdk;
+  function loadCheckoutSdk() {
+    checkoutSdk ??= new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = 'https://unpkg.com/intasend-inlinejs-sdk@4.0.5/build/intasend-inline.js';
+      script.onload = () => {
+        if (typeof window.IntaSend === 'function') resolve();
+        else { script.remove(); reject(new Error('IntaSend checkout could not load.')); }
+      };
+      script.onerror = () => { script.remove(); reject(new Error('IntaSend checkout could not load.')); };
+      document.head.append(script);
+    }).catch(error => { checkoutSdk = undefined; throw error; });
+    return checkoutSdk;
+  }
 
 
   form.querySelectorAll('.rv-type').forEach(btn => {
@@ -136,8 +165,9 @@ import { SERVICES } from "./voucher-services.js";
     status.className = 'status-msg error';
   }
 
-  form.addEventListener('submit', event => {
+  form.addEventListener('submit', async event => {
     event.preventDefault();
+    if (submit.disabled) return;
     const amountText = amount.value;
     const number = Number(amountText);
     if (currentType === 'amount' && (!/^\d{1,12}(?:\.\d{1,2})?$/.test(amountText) || number < 500)) {
@@ -151,6 +181,52 @@ import { SERVICES } from "./voucher-services.js";
       showError('Choose a treatment.');
       return;
     }
+    if (online) {
+      submit.disabled = true;
+      submitLabel.textContent = 'Opening IntaSend…';
+      status.textContent = '';
+      try {
+        await loadCheckoutSdk();
+        const buyerName = document.getElementById('buyerName').value.trim();
+        const payload = {
+          type: currentType,
+          value: currentType === 'amount' ? amountText : selection,
+          buyerName,
+          buyerEmail: document.getElementById('buyerEmail').value,
+          buyerPhone: document.getElementById('buyerPhone').value,
+          giftingOthers: gift.checked,
+          toName: gift.checked ? recipientName.value : buyerName,
+          recipientEmail: gift.checked ? document.getElementById('recipientEmail').value : '',
+          fromName: gift.checked ? buyerName : 'Rica Spa',
+          message: gift.checked ? document.getElementById('voucherMessage').value : '',
+        };
+        const response = await fetch('/api/initiate-payment', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || 'Could not start checkout.');
+        const { redirect_url: redirectURL, ...checkout } = data.checkoutPayload;
+        new window.IntaSend({ publicAPIKey: data.publishableKey, redirectURL, live: true })
+          .on('COMPLETE', () => window.location.assign(redirectURL))
+          .on('FAILED', () => showError('Payment did not go through. You can try again or ask us for help.'))
+          .run(checkout);
+        window.ttq?.track?.('InitiateCheckout', {
+          value: checkout.amount,
+          currency: checkout.currency,
+          content_type: 'product',
+          contents: [{ content_id: 'rica-spa-gift-voucher', content_name: 'Rica Spa Gift Voucher' }],
+        });
+      } catch (error) {
+        showError(error.message || 'Could not start checkout. Please try again.');
+      } finally {
+        submit.disabled = false;
+        submitLabel.textContent = label();
+      }
+      return;
+    }
+
     const url = new URL('https://wa.me/254703274416');
     url.searchParams.set('text', "Hello Rica Spa, I'd like to request a voucher for " + selection +
       '.' + (gift.checked ? ' This is a gift for someone else.' : '') + ' Please confirm payment and delivery.');
@@ -158,5 +234,15 @@ import { SERVICES } from "./voucher-services.js";
     status.textContent = 'Review and send your request in WhatsApp. Our team will confirm payment and delivery.';
     window.location.assign(url.href);
   });
-  submit.disabled = false;
+  fetch('/api/initiate-payment', { signal: AbortSignal.timeout(5000) })
+    .then(response => response.ok ? response.json() : null)
+    .then(config => {
+      online = config?.available === true;
+      details.disabled = details.hidden = !online;
+    })
+    .catch(() => { /* Assisted checkout remains available. */ })
+    .finally(() => {
+      submitLabel.textContent = label();
+      submit.disabled = false;
+    });
 })();

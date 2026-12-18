@@ -72,3 +72,23 @@
   .rica-loader { transition: none; }
   .rica-loading .rica-loader::before, .rica-loading .rica-loader img { animation: none; }
 }
+
+
+.desktop-spa-tunes { display: flex; align-items: center; gap: .7rem; max-width: 19rem; padding: .35rem .7rem .35rem .35rem; border: 1px solid #caa97859; border-radius: 2rem; color: #eadac2; font-size: .82rem; }
+.desktop-spa-tunes[hidden] { display: none; }
+.desktop-spa-tunes button { width: 2rem; height: 2rem; border: 0; border-radius: 50%; color: #171411; background: #caa978; }
+.desktop-spa-tunes progress { flex: 1; min-width: 2rem; accent-color: #caa978; height: .45rem; }
+.rica-offers-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1rem; }
+.rica-offer { display: grid; grid-template-columns: 3.5rem 1fr auto; gap: .8rem; align-items: center; padding: .9rem; background: var(--surface-color); border-radius: .8rem; color: var(--heading-color); box-shadow: 0 3px 12px #0003; }
+.rica-offer img { width: 3.5rem; height: 3.5rem; object-fit: cover; border-radius: .5rem; }
+.rica-offer small { display: block; color: var(--accent-color); margin-top: .3rem; }
+.rica-offer:hover { color: var(--accent-color); }
+@media (min-width: 768px) {
+  .index-page .rica-seasonal[data-seasonal="home"] { padding: 1rem 1.5rem; }
+  .index-page .rica-seasonal[data-seasonal="home"] h2 { font-size: clamp(1.35rem, 2.4vw, 1.85rem); }
+}
+.rica-spa-tour { margin: 0 auto; width: min(100%, 24rem); text-align: center; }
+.rica-spa-tour video { display: block; width: 100%; margin-bottom: .55rem; height: clamp(20rem, 45vw, 28rem); object-fit: contain; background: #14110d; border-radius: .85rem; }
+.rica-spa-tour figcaption { color: var(--accent-color); font-size: .85rem; }
+
+:root:has(#reservation-form:target) { scroll-behavior: auto; }

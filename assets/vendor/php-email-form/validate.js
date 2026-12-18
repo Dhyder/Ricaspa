@@ -15,6 +15,12 @@
       let thisForm = this;
 
       let action = thisForm.getAttribute('action');
+      if (thisForm.dataset.submitting) return;
+      const widget = thisForm.querySelector('.cf-turnstile');
+      if (widget && !new FormData(thisForm).get('cf-turnstile-response')) {
+        displayError(thisForm, 'Complete the security check above, then try again.');
+        return;
+      }
       let recaptcha = thisForm.getAttribute('data-recaptcha-site-key');
       
       if( ! action ) {
@@ -50,17 +56,18 @@
   });
 
   function php_email_form_submit(thisForm, action, formData) {
+    thisForm.dataset.submitting = 'true';
     fetch(action, {
       method: 'POST',
       body: formData,
       headers: {'X-Requested-With': 'XMLHttpRequest'}
     })
-    .then(response => {
-      if( response.ok ) {
-        return response.text();
-      } else {
-        throw new Error(`${response.status} ${response.statusText} ${response.url}`); 
-      }
+    .then(async response => {
+      const message = await response.text();
+      if (response.ok) return message;
+      const isPlainText = response.headers.get('Content-Type')?.startsWith('text/plain');
+      throw new Error(isPlainText && message.length < 300 && message
+        || 'We could not send your request. Please try again.');
     })
     .then(data => {
       thisForm.querySelector('.loading').classList.remove('d-block');
@@ -78,7 +85,14 @@
       }
     })
     .catch((error) => {
-      displayError(thisForm, error);
+      displayError(thisForm, error.message || 'We could not send your request. Please try again.');
+    })
+    .finally(() => {
+      delete thisForm.dataset.submitting;
+      const widget = thisForm.querySelector('.cf-turnstile');
+      if (widget?.querySelector('iframe, [name="cf-turnstile-response"]')) {
+        window.turnstile?.reset(widget);
+      }
     });
   }
 

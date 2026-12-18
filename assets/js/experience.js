@@ -20,6 +20,5 @@ form.addEventListener("submit", event => {
   } catch {
     // Booking still works when storage is unavailable.
   }
-  const mobile = matchMedia("(max-width: 767px)").matches;
-  location.assign((mobile ? "/mobile/book?" : "/?") + parameters + (mobile ? "" : "#reservation-form"));
+  location.assign("/?" + parameters + "#reservation-form");
 });
