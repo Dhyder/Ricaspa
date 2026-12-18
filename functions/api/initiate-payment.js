@@ -94,7 +94,7 @@ export async function onRequestPost(context) {
       amount: Number(order.value),
       currency: "KES",
       api_ref: ref,
-      redirect_url: `https://ricaspa.beauty/vouchers?ref=${ref}`,
+      redirect_url: `https://ricaspa.pages.dev/vouchers?ref=${ref}`,
       email: order.buyerEmail,
       phone_number: order.buyerPhone || "",
       first_name: order.buyerName,
